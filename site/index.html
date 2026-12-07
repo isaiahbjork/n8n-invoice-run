@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n-invoice-run: invoices checked to the cent, approved, sent and chased</title>
+<meta name="description" content="Open-source n8n workflows for monthly invoicing: every line checked to the cent, bad rows held with the reason, one approval email, gapless numbers, PDFs, Stripe payments and reminders. A recorded quarter on n8n 3.4.4.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://isaiahbjork.github.io/n8n-invoice-run/">
+<meta property="og:title" content="n8n-invoice-run: invoices checked to the cent, approved, sent and chased">
+<meta property="og:description" content="110 invoices with no gaps, 148 of 148 lines tied to the sheet to the cent, 5 of 5 planted errors held, 25 of 25 reminders on the right day. A recorded quarter on n8n 3.4.4.">
+<meta property="og:image" content="https://isaiahbjork.github.io/n8n-invoice-run/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="n8n-invoice-run: invoices checked to the cent, approved, sent and chased">
+<meta name="twitter:description" content="110 invoices with no gaps, 148 of 148 lines tied to the sheet to the cent, 5 of 5 planted errors held, 25 of 25 reminders on the right day.">
+<meta name="twitter:image" content="https://isaiahbjork.github.io/n8n-invoice-run/og.png"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%23ec5c13'/></svg>">
+<style>
+@font-face{font-family:"Display";src:url(fonts/BjorkGroteskDisplay-Semibold-v3.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Display";src:url(fonts/BjorkGroteskDisplay-Italic-v3.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/BjorkGroteskAlpha-Regular-v13.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/BjorkGroteskAlpha-Medium-v13.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Mono";src:url(fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#111;--panel:#151515;--line:#242424;--text:#ededed;--muted:#9b9b9b;--faint:#5c5c5c;--accent:#ec5c13;--ok:#4ade80}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Body,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:3px}a:hover{text-decoration-color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:13px Mono,ui-monospace,monospace;letter-spacing:.06em}
+nav .name{display:flex;align-items:center;gap:10px}nav .name i{width:10px;height:10px;border-radius:2px;background:var(--accent)}
+nav .links{display:flex;gap:22px;color:var(--muted)}
+header{padding:64px 0 24px}
+.k{font:12px Mono,ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.k:before{content:"";width:9px;height:9px;border-radius:2px;background:var(--accent);flex:none}
+h1{font:600 clamp(40px,6vw,76px)/1.0 Display,sans-serif;letter-spacing:-.035em;margin:0;max-width:16ch}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{max-width:64ch;color:#cfcfcf;font-size:19px;margin:26px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:28px;font:14px Mono,ui-monospace,monospace}
+.cta a{text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:3px}.cta a:hover{border-color:var(--accent)}
+figure{margin:0}
+video,.shot{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#000}
+.hero{margin:44px 0 8px}
+video{aspect-ratio:16/9}
+figcaption{margin-top:12px;color:var(--muted);font:12px Mono,ui-monospace,monospace;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:56px 0 0;border-top:1px solid var(--line)}
+.stats div{padding:22px 22px 4px 0}
+.stats b{display:block;font:600 clamp(28px,3.4vw,40px)/1 Display,sans-serif;letter-spacing:-.03em}
+.stats span{display:block;margin-top:10px;color:var(--muted);font-size:15px;max-width:24ch}
+section{padding:64px 0;border-top:1px solid var(--line);margin-top:56px}
+section+section{margin-top:0}
+h2{font:600 clamp(28px,4vw,44px)/1.08 Display,sans-serif;letter-spacing:-.03em;margin:0 0 18px;max-width:22ch}
+section p{max-width:66ch;color:#cfcfcf}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.split.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.split.flip>figure{order:-1}
+ul.held{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+ul.held li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.held b{font-weight:500}ul.held span{display:block;color:var(--muted);font:13px Mono,ui-monospace,monospace;margin-top:3px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:12px Mono,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td.n{font:14px Mono,ui-monospace,monospace;text-align:right;white-space:nowrap}th.n{text-align:right}
+td.d{font:13px Mono,ui-monospace,monospace;white-space:nowrap;color:var(--muted)}
+.scroll{overflow-x:auto}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px}
+.why div{padding:20px 0;border-bottom:1px solid var(--line)}
+.why b{display:block;font-weight:500;margin-bottom:6px}.why p{margin:0;color:var(--muted);font-size:15.5px}
+.note{color:var(--muted);font-size:14px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:56px 0 72px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:0}
+footer img{height:44px;display:block}footer p{margin:10px 0 0;font:12px Mono,ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
+@media (max-width:900px){.split,.split.flip{grid-template-columns:1fr;gap:28px}.split.flip>figure{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.three,.why{grid-template-columns:1fr}}
+@media (max-width:760px){header{padding:36px 0 16px}nav .links a.hide{display:none}}
+@media (max-width:420px){.wrap{padding:0 16px}}
+</style></head><body>
+<div class="wrap">
+<nav><span class="name"><i></i>n8n-invoice-run</span><span class="links"><a class="hide" href="#quarter">The quarter</a><a class="hide" href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/make-zapier.md">Make and Zapier</a><a href="https://github.com/isaiahbjork/n8n-invoice-run">GitHub</a></span></nav>
+<header>
+<p class="k">Open source · n8n 3.4.4 · recorded run</p>
+<h1>Invoices checked to the cent, approved, <em>sent and chased.</em></h1>
+<p class="lede">Four n8n workflows for monthly invoicing. A billing sheet goes in; every line is priced in integer cents and tied to the sheet; any invoice with a bad row is held, with the reason; finance approves one email; then each client gets a numbered PDF. Stripe payments mark invoices paid, and reminders go out at 7, 14 and 30 days.</p>
+<p class="cta"><a href="https://github.com/isaiahbjork/n8n-invoice-run">Code on GitHub</a><a href="#quarter">The recorded quarter</a><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/executions/executions.json">All 204 executions</a></p>
+<figure class="hero"><video src="media/demo.mp4" poster="media/demo.jpg" controls playsinline preload="none"></video>
+<figcaption>46 s · the October run in n8n and Mailpit, unedited apart from the cuts and captions</figcaption></figure>
+<div class="stats">
+<div><b>110 invoices</b><span>MF-0001 to MF-0110: no gaps, none created twice over 3 re-runs</span></div>
+<div><b>148 of 148</b><span>invoiced lines tie to the billing sheet to the cent</span></div>
+<div><b>5 of 5</b><span>planted sheet errors held, each with the row and the reason</span></div>
+<div><b>25 of 25</b><span>reminders sent on the day they fell due; none after payment</span></div>
+</div>
+</header>
+
+<section class="split">
+<div><p class="k">One approval</p><h2>Finance reads <em>one email.</em></h2>
+<p>Totals per currency, the pounds total at the run's locked ECB rate, every held row with what is wrong, and all drafts in one PDF. Approve resumes the same n8n execution; decline ends it. Nothing has a number until that click.</p>
+<ul class="held">
+<li><b>Canyon Row Coffee</b><span>row 158: repeats row 157</span></li>
+<li><b>Granite Lane Capital</b><span>row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)</span></li>
+<li><b>Ollerton Logistics</b><span>row 156: no rate for "Remote usability sessions"</span></li>
+<li><b>Saltmarsh Foods</b><span>row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00</span></li>
+<li><b>Tidewell Energy</b><span>row 46: VAT code GB-20 is not in the VAT table</span></li>
+</ul></div>
+<figure><img class="shot" src="media/approval.png" alt="The approval email in Mailpit: Billing run, October 2026. 36 invoices ready, 5 held. 9 in USD $76,265.00, 15 in GBP £87,449.76, 12 in EUR €65,829.50, total in GBP £199,301.77. Held, not invoiced, with five reasons. Open all 36 drafts. Decline and Approve and send buttons." loading="lazy"><figcaption>The October approval email, as it arrived in Mailpit</figcaption></figure>
+</section>
+
+<section class="split flip">
+<div><p class="k">The invoice</p><h2>Every client gets a <em>numbered PDF.</em></h2>
+<p>Lines, discounts and VAT per code, computed in integer cents and rendered by Chromium from the same template the drafts use. This one mixes 20% and zero-rated VAT. The invoice row in n8n keeps the exact document it was rendered from, so it can be printed again identically.</p>
+<p><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/samples">Sample PDFs from the recorded run</a></p></div>
+<figure><img class="shot" src="media/invoice.png" alt="Invoice MF-0079 from Marlow Finch to Brightwell Analytics: final payment for October 2026, product design final delivery £6,000.00 at 20% VAT and 25 printed brand guidelines at £18.40 zero-rated; total £7,660.00." loading="lazy"><figcaption>MF-0079, from the recorded run</figcaption></figure>
+</section>
+
+<section>
+<p class="k">In n8n</p><h2>The whole run is <em>one execution.</em></h2>
+<p>Read the month, lock the rates, check and price, ask finance, wait for the click, number, render, send. The logic that matters is plain JavaScript in <code>src/</code>, unit-tested outside n8n and inlined into the Code nodes by a build script, so the exported workflow runs in any n8n with nothing extra installed.</p>
+<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Invoice run workflow in the n8n editor: three rows. Read and check, Ask finance, Number, render, send." loading="lazy"><figcaption>workflows/invoice-run.json in the n8n 3.4.4 editor, 33 nodes</figcaption></figure>
+</section>
+
+<section id="quarter">
+<p class="k">The recorded quarter</p><h2>1 September to 4 December, <em>day by day.</em></h2>
+<p>A script plays the sample quarter through the real workflows: each day's billing run (approved or declined from the email, as a person would), sheet edits, Stripe events and the reminders run. Then it checks the tables and the inbox against expectations worked out from the timeline alone. CI plays it again on every push.</p>
+<div class="scroll"><table>
+<thead><tr><th>Day</th><th>Month</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td class="d">1 Sep</td><td class="d">Aug</td><td>36 invoices approved and sent, MF-0001 to MF-0036</td></tr>
+<tr><td class="d">1 Oct</td><td class="d">Sep</td><td>Declined: a timesheet was missing. Nothing numbered.</td></tr>
+<tr><td class="d">2 Oct</td><td class="d">Sep</td><td>Timesheet row added; 37 sent, MF-0037 to MF-0073</td></tr>
+<tr><td class="d">2 Nov</td><td class="d">Oct</td><td>36 sent, MF-0074 to MF-0109; 5 held</td></tr>
+<tr><td class="d">3 Nov</td><td class="d">Oct</td><td>Missing rate filled in; 1 sent, MF-0110. The other 4 stay held.</td></tr>
+<tr><td class="d">4, 5 Nov</td><td class="d">Oct</td><td>Nothing new: 0 invoices</td></tr>
+</tbody></table></div>
+<div class="three">
+<div class="scroll"><table><thead><tr><th>Stripe events</th><th class="n">#</th></tr></thead><tbody>
+<tr><td>Applied, marked paid</td><td class="n">97</td></tr>
+<tr><td>Same event again, ignored</td><td class="n">2</td></tr>
+<tr><td>Wrong amount, finance emailed</td><td class="n">1</td></tr>
+<tr><td>Unknown invoice, finance emailed</td><td class="n">1</td></tr>
+<tr><td>Forged signature, 400</td><td class="n">1</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Reminders</th><th class="n">Expected</th><th class="n">Sent</th></tr></thead><tbody>
+<tr><td>7 days</td><td class="n">16</td><td class="n">16</td></tr>
+<tr><td>14 days</td><td class="n">7</td><td class="n">7</td></tr>
+<tr><td>30 days</td><td class="n">2</td><td class="n">2</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Email sent</th><th class="n">#</th></tr></thead><tbody>
+<tr><td>Invoices and receipts</td><td class="n">110</td></tr>
+<tr><td>Approval requests</td><td class="n">5</td></tr>
+<tr><td>Reminders</td><td class="n">25</td></tr>
+<tr><td>Monday digests</td><td class="n">13</td></tr>
+<tr><td>Payment alerts</td><td class="n">2</td></tr>
+</tbody></table></div>
+</div>
+<p class="note">One client's due date moves after its first reminder, and its reminders start again from the new date. The quarter's calendar is simulated: each day is one execution with its date set. Names, figures and addresses are illustrative.</p>
+</section>
+
+<section>
+<p class="k">Why it's built this way</p><h2>Where invoicing <em>goes wrong,</em> handled in the flow</h2>
+<div class="why">
+<div><b>Cents, never floats</b><p>2.5 hours at £10.27 is £25.68. In floating point it rounds to £25.67. Every amount here is an integer.</p></div>
+<div><b>A bad row holds the whole invoice</b><p>Part of an invoice is still a wrong document. The reason names the row; fix the sheet and run the month again.</p></div>
+<div><b>Numbers after approval, in one place</b><p>Drafts, held rows and declined runs never take a number, so the sequence has no gaps.</p></div>
+<div><b>Re-runs are keyed</b><p>Client + month + stage. Run a month as often as you like; only what is new is invoiced.</p></div>
+<div><b>Payments stored before the 200</b><p>Signature checked on the raw body, each event once, the event recorded before Stripe is told it arrived.</p></div>
+<div><b>Reminders keyed by due date</b><p>Never twice per stage, nothing once paid, and a moved due date starts the stages again.</p></div>
+</div>
+</section>
+
+<section>
+<p class="k">Real, and stand-ins</p><h2>What ran for real</h2>
+<p>n8n 3.4.4 in Docker and every node of the four workflows, the Data Tables, the send-and-wait approval, SMTP to a local inbox (Mailpit), the PDFs (Chromium) and the historical ECB rate for each run date. The Stripe events are built from Stripe's documented shape and signed with a test secret; no Stripe account was used. The billing sheet is an n8n Data Table loaded from CSV, standing in for Google Sheets.</p>
+</section>
+
+<footer>
+<div><img src="signature.svg" alt="Isaiah Bjorklund"><p>Built by Isaiah Bjorklund</p></div>
+<div class="links"><a href="https://github.com/isaiahbjork/n8n-invoice-run">GitHub</a><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/make-zapier.md">Make and Zapier</a><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/LICENSE">MIT</a></div>
+</footer>
+</div>
+</body></html>
