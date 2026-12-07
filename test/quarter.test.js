@@ -25,8 +25,26 @@ test('every planted error was held with its reason', () => {
   assert.equal(q.planted.find((p) => p.fixed_on).invoiced_after_fix, true);
 });
 
-test('re-runs only invoice what is new', () => {
-  assert.deepEqual(q.reruns_of_october.map((r) => r.new_invoices), [1, 0, 0]);
+test('re-runs only invoice what is new, and a run that failed after numbering is finished by the next', () => {
+  assert.deepEqual(
+    q.reruns_of_october.map((r) => [r.new_invoices, r.unsent_from_earlier, r.status]),
+    [
+      [1, 0, 'failed'],
+      [0, 1, 'sent'],
+      [0, 0, 'nothing_new'],
+    ],
+  );
+  assert.equal(q.unsent_at_end, 0);
+});
+
+test('a second run while one waits for approval is refused', () => {
+  assert.equal(q.blocked_second_run.response, 409);
+  assert.equal(q.mail.blocked_run_notices, 1);
+});
+
+test('a row added to an invoice already sent is held, not dropped', () => {
+  assert.equal(q.added_after_issue.length, 1);
+  assert.match(q.added_after_issue[0].reasons[0], /added after MF-\d{4} was issued/);
 });
 
 test('a declined run numbered nothing', () => {
@@ -46,6 +64,9 @@ test('forged and duplicate payment events changed nothing', () => {
   assert.equal(q.payments.deliveries.filter((d) => d.outcome === 'duplicate').length, 2);
 });
 
-test('every recorded execution succeeded', () => {
-  assert.equal(runs.filter((r) => r.status !== 'success').length, 0);
+test('the only failed execution is the run whose PDF service was stopped on purpose', () => {
+  const failed = runs.filter((r) => r.status !== 'success');
+  assert.equal(failed.length, 1);
+  assert.equal(failed[0].execution_id, q.failed_run.execution_id);
+  assert.equal(q.mail.failure_alerts, 1);
 });
