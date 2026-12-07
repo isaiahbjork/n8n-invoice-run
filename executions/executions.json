@@ -1,39 +1,39 @@
 [
   {
-    "execution_id": "218",
+    "execution_id": "938",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:18.424Z",
-    "node_ms": 3026,
+    "started": "2026-12-07T01:25:29.109Z",
+    "node_ms": 3418,
     "path": [
       "POST /invoice-run (0 ms)",
-      "Run settings (43 ms)",
-      "Runs waiting for approval (6 ms)",
-      "Another run waiting? (2 ms)",
-      "Billing sheet rows (7 ms)",
-      "Clients (3 ms)",
-      "VAT codes (2 ms)",
-      "Already invoiced (6 ms)",
-      "Lock exchange rates (ECB) (191 ms)",
-      "Check and price (29 ms)",
+      "Run settings (20 ms)",
+      "Runs waiting for approval (10 ms)",
+      "Another run waiting? (3 ms)",
+      "Billing sheet rows (16 ms)",
+      "Clients (6 ms)",
+      "VAT codes (4 ms)",
+      "Already invoiced (8 ms)",
+      "Lock exchange rates (ECB) (111 ms)",
+      "Check and price (20 ms)",
       "Anything new to invoice? (1 ms)",
-      "Run record: awaiting approval (12 ms)",
-      "Log run: awaiting approval (10 ms)",
-      "202: waiting for approval (1 ms)",
-      "Render drafts (one PDF) (210 ms)",
-      "Approval email (25 ms)",
+      "Run record: awaiting approval (34 ms)",
+      "Log run: awaiting approval (59 ms)",
+      "202: waiting for approval (4 ms)",
+      "Render drafts (one PDF) (230 ms)",
+      "Approval email (15 ms)",
       "Ask finance to approve (1 ms)",
-      "Approved? (2 ms)",
-      "Highest invoice number (27 ms)",
-      "Number invoices (14 ms)",
-      "Save invoices (26 ms)",
-      "Render invoice PDF (1447 ms)",
-      "Invoice email (55 ms)",
-      "Email the client (422 ms)",
-      "Mark sent (430 ms)",
+      "Approved? (6 ms)",
+      "Highest invoice number (56 ms)",
+      "Number invoices (50 ms)",
+      "Save invoices (76 ms)",
+      "Render invoice PDF (1576 ms)",
+      "Invoice email (62 ms)",
+      "Email the client (455 ms)",
+      "Mark sent (576 ms)",
       "Run summary (8 ms)",
-      "Log run: sent (46 ms)"
+      "Log run: sent (11 ms)"
     ],
     "outcome": {
       "period": "2026-08",
@@ -47,18 +47,18 @@
     }
   },
   {
-    "execution_id": "219",
+    "execution_id": "939",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:21.848Z",
-    "node_ms": 50,
+    "started": "2026-12-07T01:25:33.042Z",
+    "node_ms": 33,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (15 ms)",
-      "Open invoices (16 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (16 ms)"
+      "Clock (8 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-01",
@@ -67,18 +67,18 @@
     }
   },
   {
-    "execution_id": "220",
+    "execution_id": "940",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:21.923Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:25:33.099Z",
+    "node_ms": 32,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (13 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (8 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-02",
@@ -87,18 +87,18 @@
     }
   },
   {
-    "execution_id": "221",
+    "execution_id": "941",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:21.975Z",
-    "node_ms": 28,
+    "started": "2026-12-07T01:25:33.150Z",
+    "node_ms": 32,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (5 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (11 ms)"
+      "Open invoices (16 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-03",
@@ -107,18 +107,18 @@
     }
   },
   {
-    "execution_id": "222",
+    "execution_id": "942",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.023Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:25:33.229Z",
+    "node_ms": 38,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (4 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (2 ms)",
-      "What is due today (17 ms)"
+      "POST /reminders (0 ms)",
+      "Clock (12 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-04",
@@ -127,18 +127,18 @@
     }
   },
   {
-    "execution_id": "223",
+    "execution_id": "943",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.076Z",
-    "node_ms": 54,
+    "started": "2026-12-07T01:25:33.290Z",
+    "node_ms": 27,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (24 ms)",
-      "Reminder log (6 ms)",
-      "What is due today (18 ms)"
+      "Clock (7 ms)",
+      "Open invoices (9 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-05",
@@ -147,25 +147,25 @@
     }
   },
   {
-    "execution_id": "224",
+    "execution_id": "944",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.162Z",
-    "node_ms": 139,
+    "started": "2026-12-07T01:25:33.344Z",
+    "node_ms": 75,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (18 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (17 ms)",
-      "Already processed? (2 ms)",
-      "Payment record (11 ms)",
-      "Store the event (14 ms)",
-      "200: received (7 ms)",
-      "What happened? (7 ms)",
-      "Mark invoice paid (43 ms)"
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_634ab41003d51a01f27da65e",
@@ -175,18 +175,18 @@
     }
   },
   {
-    "execution_id": "225",
+    "execution_id": "945",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.439Z",
-    "node_ms": 44,
+    "started": "2026-12-07T01:25:33.542Z",
+    "node_ms": 26,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (8 ms)",
-      "Open invoices (13 ms)",
+      "Clock (6 ms)",
+      "Open invoices (8 ms)",
       "Reminder log (3 ms)",
-      "What is due today (20 ms)"
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-06",
@@ -195,20 +195,20 @@
     }
   },
   {
-    "execution_id": "226",
+    "execution_id": "946",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.513Z",
-    "node_ms": 65,
+    "started": "2026-12-07T01:25:33.588Z",
+    "node_ms": 37,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (12 ms)",
+      "Clock (6 ms)",
       "Open invoices (11 ms)",
-      "Reminder log (6 ms)",
-      "What is due today (20 ms)",
-      "Reminder or digest? (5 ms)",
-      "Send digest (11 ms)"
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)",
+      "Reminder or digest? (3 ms)",
+      "Send digest (5 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-07",
@@ -217,25 +217,25 @@
     }
   },
   {
-    "execution_id": "227",
+    "execution_id": "947",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.620Z",
-    "node_ms": 93,
+    "started": "2026-12-07T01:25:33.647Z",
+    "node_ms": 79,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (16 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (14 ms)",
+      "Verify Stripe signature (9 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (9 ms)",
       "Find the invoice (9 ms)",
-      "Decide (6 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (11 ms)",
-      "200: received (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (8 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_f1479875ee3909af67c3ec85",
@@ -245,18 +245,18 @@
     }
   },
   {
-    "execution_id": "228",
+    "execution_id": "948",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.848Z",
-    "node_ms": 42,
+    "started": "2026-12-07T01:25:33.853Z",
+    "node_ms": 32,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (10 ms)",
-      "Open invoices (19 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (10 ms)"
+      "Clock (5 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-08",
@@ -265,25 +265,25 @@
     }
   },
   {
-    "execution_id": "229",
+    "execution_id": "949",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:22.919Z",
-    "node_ms": 103,
+    "started": "2026-12-07T01:25:33.911Z",
+    "node_ms": 75,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (11 ms)",
-      "Signed by Stripe? (5 ms)",
-      "Seen this event? (14 ms)",
-      "Find the invoice (13 ms)",
-      "Decide (7 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (11 ms)",
+      "Payment record (4 ms)",
+      "Store the event (8 ms)",
       "200: received (2 ms)",
-      "What happened? (6 ms)",
-      "Mark invoice paid (28 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_c1c73ecc727d176cedda20a5",
@@ -293,18 +293,18 @@
     }
   },
   {
-    "execution_id": "230",
+    "execution_id": "950",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.159Z",
-    "node_ms": 36,
+    "started": "2026-12-07T01:25:34.107Z",
+    "node_ms": 29,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)"
+      "Clock (5 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-09",
@@ -313,26 +313,26 @@
     }
   },
   {
-    "execution_id": "231",
+    "execution_id": "951",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.225Z",
-    "node_ms": 101,
+    "started": "2026-12-07T01:25:34.158Z",
+    "node_ms": 59,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (5 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (16 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (9 ms)",
-      "Already processed? (2 ms)",
-      "Payment record (7 ms)",
-      "Store the event (14 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (4 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (5 ms)",
-      "Payment alert (21 ms)",
-      "Email finance (10 ms)"
+      "What happened? (4 ms)",
+      "Payment alert (7 ms)",
+      "Email finance (9 ms)"
     ],
     "outcome": {
       "event_id": "evt_2e82edf7cffb440508ccaa53",
@@ -342,18 +342,18 @@
     }
   },
   {
-    "execution_id": "232",
+    "execution_id": "952",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.462Z",
-    "node_ms": 63,
+    "started": "2026-12-07T01:25:34.352Z",
+    "node_ms": 29,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (37 ms)",
-      "Reminder log (8 ms)",
-      "What is due today (11 ms)"
+      "Clock (5 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-10",
@@ -362,25 +362,25 @@
     }
   },
   {
-    "execution_id": "233",
+    "execution_id": "953",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.558Z",
-    "node_ms": 110,
+    "started": "2026-12-07T01:25:34.400Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (13 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (25 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (14 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (12 ms)",
-      "200: received (2 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_da0fa5f1fec5dde7a7bbcc6f",
@@ -390,18 +390,18 @@
     }
   },
   {
-    "execution_id": "234",
+    "execution_id": "954",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.804Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:25:34.597Z",
+    "node_ms": 69,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (15 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (9 ms)",
+      "Open invoices (24 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (31 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-11",
@@ -410,25 +410,25 @@
     }
   },
   {
-    "execution_id": "235",
+    "execution_id": "955",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:23.889Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:25:34.716Z",
+    "node_ms": 94,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (13 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (5 ms)",
-      "Find the invoice (5 ms)",
-      "Decide (5 ms)",
+      "Verify Stripe signature (12 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (12 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (6 ms)",
+      "Payment record (5 ms)",
+      "Store the event (7 ms)",
       "200: received (2 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (25 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (32 ms)"
     ],
     "outcome": {
       "event_id": "evt_3c2121dd66f0d70e075a544e",
@@ -438,25 +438,25 @@
     }
   },
   {
-    "execution_id": "236",
+    "execution_id": "956",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.084Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:34.935Z",
+    "node_ms": 79,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (9 ms)",
       "Decide (5 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "Already processed? (1 ms)",
+      "Payment record (5 ms)",
+      "Store the event (8 ms)",
+      "200: received (2 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_8aa8e80c9853e6a447366e71",
@@ -466,18 +466,18 @@
     }
   },
   {
-    "execution_id": "237",
+    "execution_id": "957",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.274Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:35.137Z",
+    "node_ms": 30,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (6 ms)",
-      "Open invoices (14 ms)",
+      "POST /reminders (0 ms)",
+      "Clock (7 ms)",
+      "Open invoices (12 ms)",
       "Reminder log (3 ms)",
-      "What is due today (9 ms)"
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-12",
@@ -486,25 +486,25 @@
     }
   },
   {
-    "execution_id": "238",
+    "execution_id": "958",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.329Z",
-    "node_ms": 68,
+    "started": "2026-12-07T01:25:35.199Z",
+    "node_ms": 75,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (2 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (3 ms)",
       "Seen this event? (8 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (4 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (6 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_b1a99782c3330a79b92e9129",
@@ -514,25 +514,25 @@
     }
   },
   {
-    "execution_id": "239",
+    "execution_id": "959",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.528Z",
-    "node_ms": 83,
+    "started": "2026-12-07T01:25:35.394Z",
+    "node_ms": 78,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (3 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (10 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (9 ms)",
       "Decide (6 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (9 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (29 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_d195eeb68461eec146c0d99c",
@@ -542,18 +542,18 @@
     }
   },
   {
-    "execution_id": "240",
+    "execution_id": "960",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.731Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:25:35.601Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (8 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)"
+      "Open invoices (9 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-13",
@@ -562,24 +562,24 @@
     }
   },
   {
-    "execution_id": "241",
+    "execution_id": "961",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.784Z",
+    "started": "2026-12-07T01:25:35.650Z",
     "node_ms": 70,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (7 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (6 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
+      "What happened? (3 ms)",
       "Mark invoice paid (24 ms)"
     ],
     "outcome": {
@@ -590,20 +590,20 @@
     }
   },
   {
-    "execution_id": "242",
+    "execution_id": "962",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:24.972Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:35.847Z",
+    "node_ms": 40,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)",
-      "Reminder or digest? (2 ms)",
-      "Send digest (4 ms)"
+      "Clock (6 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (9 ms)",
+      "Reminder or digest? (3 ms)",
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-14",
@@ -612,18 +612,18 @@
     }
   },
   {
-    "execution_id": "243",
+    "execution_id": "963",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.026Z",
-    "node_ms": 32,
+    "started": "2026-12-07T01:25:35.925Z",
+    "node_ms": 60,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "Clock (22 ms)",
+      "Open invoices (18 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (15 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-15",
@@ -632,18 +632,18 @@
     }
   },
   {
-    "execution_id": "244",
+    "execution_id": "964",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.077Z",
-    "node_ms": 25,
+    "started": "2026-12-07T01:25:36.027Z",
+    "node_ms": 37,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)"
+      "Clock (13 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-16",
@@ -652,18 +652,18 @@
     }
   },
   {
-    "execution_id": "245",
+    "execution_id": "965",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.124Z",
-    "node_ms": 28,
+    "started": "2026-12-07T01:25:36.093Z",
+    "node_ms": 38,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (9 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)"
+      "Clock (6 ms)",
+      "Open invoices (15 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (13 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-17",
@@ -672,18 +672,18 @@
     }
   },
   {
-    "execution_id": "246",
+    "execution_id": "966",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.173Z",
-    "node_ms": 31,
+    "started": "2026-12-07T01:25:36.156Z",
+    "node_ms": 38,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (5 ms)",
-      "Open invoices (11 ms)",
+      "Open invoices (19 ms)",
       "Reminder log (5 ms)",
-      "What is due today (10 ms)"
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-18",
@@ -692,25 +692,25 @@
     }
   },
   {
-    "execution_id": "247",
+    "execution_id": "967",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.221Z",
-    "node_ms": 73,
+    "started": "2026-12-07T01:25:36.381Z",
+    "node_ms": 230,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (7 ms)",
+      "Verify Stripe signature (38 ms)",
+      "Signed by Stripe? (10 ms)",
+      "Seen this event? (107 ms)",
+      "Find the invoice (27 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (6 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (25 ms)"
+      "Store the event (9 ms)",
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_92731f0e7a3e6bd86c63c780",
@@ -720,17 +720,17 @@
     }
   },
   {
-    "execution_id": "248",
+    "execution_id": "968",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.423Z",
-    "node_ms": 25,
+    "started": "2026-12-07T01:25:36.785Z",
+    "node_ms": 35,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (7 ms)",
-      "Reminder log (3 ms)",
+      "POST /reminders (1 ms)",
+      "Clock (6 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (5 ms)",
       "What is due today (10 ms)"
     ],
     "outcome": {
@@ -740,18 +740,18 @@
     }
   },
   {
-    "execution_id": "249",
+    "execution_id": "969",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.473Z",
-    "node_ms": 26,
+    "started": "2026-12-07T01:25:36.849Z",
+    "node_ms": 47,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (6 ms)",
-      "Open invoices (7 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (9 ms)"
+      "POST /reminders (0 ms)",
+      "Clock (14 ms)",
+      "Open invoices (19 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-20",
@@ -760,25 +760,25 @@
     }
   },
   {
-    "execution_id": "250",
+    "execution_id": "970",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.522Z",
-    "node_ms": 68,
+    "started": "2026-12-07T01:25:36.916Z",
+    "node_ms": 89,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (4 ms)",
+      "Seen this event? (13 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (8 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
+      "Payment record (6 ms)",
       "Store the event (7 ms)",
-      "200: received (1 ms)",
-      "What happened? (5 ms)",
-      "Mark invoice paid (23 ms)"
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (29 ms)"
     ],
     "outcome": {
       "event_id": "evt_a1d01d4e5b961c1652173030",
@@ -788,17 +788,17 @@
     }
   },
   {
-    "execution_id": "251",
+    "execution_id": "971",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.716Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:25:37.125Z",
+    "node_ms": 36,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
+      "Verify Stripe signature (9 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (9 ms)",
       "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
@@ -812,20 +812,20 @@
     }
   },
   {
-    "execution_id": "252",
+    "execution_id": "972",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.788Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:25:37.225Z",
+    "node_ms": 51,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (4 ms)",
-      "Open invoices (8 ms)",
+      "POST /reminders (0 ms)",
+      "Clock (5 ms)",
+      "Open invoices (23 ms)",
       "Reminder log (3 ms)",
-      "What is due today (10 ms)",
-      "Reminder or digest? (3 ms)",
-      "Send digest (5 ms)"
+      "What is due today (8 ms)",
+      "Reminder or digest? (2 ms)",
+      "Send digest (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-21",
@@ -834,25 +834,25 @@
     }
   },
   {
-    "execution_id": "253",
+    "execution_id": "973",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:25.841Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:25:37.297Z",
+    "node_ms": 133,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (7 ms)",
+      "Verify Stripe signature (9 ms)",
+      "Signed by Stripe? (5 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (22 ms)",
+      "Decide (9 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "Payment record (5 ms)",
+      "Store the event (40 ms)",
+      "200: received (2 ms)",
+      "What happened? (5 ms)",
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_9919ba306b86b23a204eeb07",
@@ -862,20 +862,20 @@
     }
   },
   {
-    "execution_id": "254",
+    "execution_id": "974",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.045Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:25:37.606Z",
+    "node_ms": 31,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
       "Seen this event? (7 ms)",
-      "Find the invoice (11 ms)",
-      "Decide (6 ms)",
-      "Already processed? (1 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
       "200: duplicate (1 ms)"
     ],
     "outcome": {
@@ -886,22 +886,22 @@
     }
   },
   {
-    "execution_id": "255",
+    "execution_id": "975",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.115Z",
-    "node_ms": 140,
+    "started": "2026-12-07T01:25:37.673Z",
+    "node_ms": 121,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (9 ms)",
-      "Open invoices (73 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (13 ms)",
-      "Reminder or digest? (5 ms)",
-      "Send reminder (20 ms)",
-      "Reminder log row (7 ms)",
-      "Log reminder (8 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (8 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)",
+      "Reminder or digest? (7 ms)",
+      "Send reminder (51 ms)",
+      "Reminder log row (10 ms)",
+      "Log reminder (20 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-22",
@@ -914,25 +914,25 @@
     }
   },
   {
-    "execution_id": "256",
+    "execution_id": "976",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.276Z",
-    "node_ms": 82,
+    "started": "2026-12-07T01:25:37.818Z",
+    "node_ms": 81,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (9 ms)",
+      "Verify Stripe signature (10 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (10 ms)",
       "Decide (5 ms)",
-      "Already processed? (1 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Store the event (10 ms)",
       "200: received (2 ms)",
-      "What happened? (6 ms)",
-      "Mark invoice paid (25 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_a48667403e720a3dc3648de9",
@@ -942,18 +942,18 @@
     }
   },
   {
-    "execution_id": "257",
+    "execution_id": "977",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.485Z",
-    "node_ms": 30,
+    "started": "2026-12-07T01:25:38.033Z",
+    "node_ms": 41,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (2 ms)",
-      "What is due today (11 ms)"
+      "Clock (7 ms)",
+      "Open invoices (18 ms)",
+      "Reminder log (8 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-23",
@@ -962,25 +962,25 @@
     }
   },
   {
-    "execution_id": "258",
+    "execution_id": "978",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.589Z",
-    "node_ms": 85,
+    "started": "2026-12-07T01:25:38.163Z",
+    "node_ms": 74,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (15 ms)",
+      "Verify Stripe signature (5 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (11 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
-      "Store the event (7 ms)",
+      "Payment record (4 ms)",
+      "Store the event (8 ms)",
       "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (30 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_8a8d38e997487083c7dfb76e",
@@ -990,25 +990,25 @@
     }
   },
   {
-    "execution_id": "259",
+    "execution_id": "979",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.786Z",
-    "node_ms": 65,
+    "started": "2026-12-07T01:25:38.368Z",
+    "node_ms": 85,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (12 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
+      "Payment record (5 ms)",
       "Store the event (8 ms)",
       "200: received (2 ms)",
-      "What happened? (2 ms)",
-      "Mark invoice paid (22 ms)"
+      "What happened? (5 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_acbf684a46f1ceedbae96595",
@@ -1018,18 +1018,18 @@
     }
   },
   {
-    "execution_id": "260",
+    "execution_id": "980",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:26.978Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:38.583Z",
+    "node_ms": 30,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (14 ms)",
+      "POST /reminders (1 ms)",
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-24",
@@ -1038,25 +1038,25 @@
     }
   },
   {
-    "execution_id": "261",
+    "execution_id": "981",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.035Z",
-    "node_ms": 80,
+    "started": "2026-12-07T01:25:38.672Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (6 ms)",
+      "Verify Stripe signature (12 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (9 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "Payment record (4 ms)",
+      "Store the event (6 ms)",
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_bc2da1e3e7db815fcd8d7d6e",
@@ -1066,18 +1066,18 @@
     }
   },
   {
-    "execution_id": "262",
+    "execution_id": "982",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.246Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:38.868Z",
+    "node_ms": 27,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "Clock (6 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-25",
@@ -1086,18 +1086,18 @@
     }
   },
   {
-    "execution_id": "263",
+    "execution_id": "983",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.302Z",
-    "node_ms": 28,
+    "started": "2026-12-07T01:25:38.915Z",
+    "node_ms": 38,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (10 ms)"
+      "Clock (5 ms)",
+      "Open invoices (18 ms)",
+      "Reminder log (6 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-26",
@@ -1106,24 +1106,24 @@
     }
   },
   {
-    "execution_id": "264",
+    "execution_id": "984",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.356Z",
-    "node_ms": 100,
+    "started": "2026-12-07T01:25:38.974Z",
+    "node_ms": 72,
     "path": [
-      "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
+      "POST /stripe (1 ms)",
+      "Verify Stripe signature (10 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (6 ms)",
-      "Already processed? (0 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
       "Payment record (3 ms)",
-      "Store the event (33 ms)",
-      "200: received (2 ms)",
-      "What happened? (4 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
+      "What happened? (3 ms)",
       "Mark invoice paid (21 ms)"
     ],
     "outcome": {
@@ -1134,18 +1134,18 @@
     }
   },
   {
-    "execution_id": "265",
+    "execution_id": "985",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.585Z",
-    "node_ms": 39,
+    "started": "2026-12-07T01:25:39.173Z",
+    "node_ms": 32,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (13 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (8 ms)",
-      "What is due today (8 ms)"
+      "Clock (8 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-27",
@@ -1154,20 +1154,20 @@
     }
   },
   {
-    "execution_id": "266",
+    "execution_id": "986",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.646Z",
+    "started": "2026-12-07T01:25:39.226Z",
     "node_ms": 38,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)",
+      "Clock (5 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)",
       "Reminder or digest? (3 ms)",
-      "Send digest (6 ms)"
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-28",
@@ -1176,25 +1176,25 @@
     }
   },
   {
-    "execution_id": "267",
+    "execution_id": "987",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.704Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:39.284Z",
+    "node_ms": 74,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
       "Seen this event? (7 ms)",
-      "Find the invoice (8 ms)",
+      "Find the invoice (7 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
+      "Payment record (5 ms)",
       "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_cb39cc27fb63de9ac4e66b07",
@@ -1204,22 +1204,22 @@
     }
   },
   {
-    "execution_id": "268",
+    "execution_id": "988",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.895Z",
-    "node_ms": 43,
+    "started": "2026-12-07T01:25:39.485Z",
+    "node_ms": 66,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)",
-      "Reminder or digest? (2 ms)",
-      "Send reminder (4 ms)",
+      "Clock (7 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (13 ms)",
+      "Reminder or digest? (4 ms)",
+      "Send reminder (13 ms)",
       "Reminder log row (6 ms)",
-      "Log reminder (7 ms)"
+      "Log reminder (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-29",
@@ -1230,25 +1230,25 @@
     }
   },
   {
-    "execution_id": "269",
+    "execution_id": "989",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:27.958Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:25:39.575Z",
+    "node_ms": 79,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
       "Seen this event? (13 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (4 ms)",
-      "Already processed? (1 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
       "Payment record (3 ms)",
       "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_63604b03c2867ec4cdde1cb9",
@@ -1258,25 +1258,25 @@
     }
   },
   {
-    "execution_id": "270",
+    "execution_id": "990",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:28.152Z",
-    "node_ms": 67,
+    "started": "2026-12-07T01:25:39.777Z",
+    "node_ms": 81,
     "path": [
-      "POST /stripe (1 ms)",
+      "POST /stripe (0 ms)",
       "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (10 ms)",
       "Decide (5 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (3 ms)",
-      "Store the event (8 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (12 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (19 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_05ca46b23ee2deca14901a03",
@@ -1286,18 +1286,18 @@
     }
   },
   {
-    "execution_id": "271",
+    "execution_id": "991",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:28.355Z",
-    "node_ms": 46,
+    "started": "2026-12-07T01:25:39.982Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (26 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (8 ms)",
+      "Open invoices (8 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (11 ms)"
     ],
     "outcome": {
       "as_of": "2026-09-30",
@@ -1306,32 +1306,32 @@
     }
   },
   {
-    "execution_id": "272",
+    "execution_id": "992",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:28.436Z",
-    "node_ms": 514,
+    "started": "2026-12-07T01:25:40.047Z",
+    "node_ms": 522,
     "path": [
       "POST /invoice-run (0 ms)",
       "Run settings (15 ms)",
-      "Runs waiting for approval (10 ms)",
+      "Runs waiting for approval (13 ms)",
       "Another run waiting? (2 ms)",
-      "Billing sheet rows (13 ms)",
-      "Clients (5 ms)",
-      "VAT codes (4 ms)",
-      "Already invoiced (9 ms)",
-      "Lock exchange rates (ECB) (148 ms)",
-      "Check and price (18 ms)",
-      "Anything new to invoice? (2 ms)",
-      "Run record: awaiting approval (9 ms)",
-      "Log run: awaiting approval (13 ms)",
-      "202: waiting for approval (2 ms)",
-      "Render drafts (one PDF) (211 ms)",
-      "Approval email (15 ms)",
-      "Ask finance to approve (0 ms)",
+      "Billing sheet rows (9 ms)",
+      "Clients (4 ms)",
+      "VAT codes (3 ms)",
+      "Already invoiced (8 ms)",
+      "Lock exchange rates (ECB) (154 ms)",
+      "Check and price (13 ms)",
+      "Anything new to invoice? (1 ms)",
+      "Run record: awaiting approval (10 ms)",
+      "Log run: awaiting approval (11 ms)",
+      "202: waiting for approval (1 ms)",
+      "Render drafts (one PDF) (223 ms)",
+      "Approval email (13 ms)",
+      "Ask finance to approve (1 ms)",
       "Approved? (2 ms)",
-      "Log run: declined (36 ms)"
+      "Log run: declined (39 ms)"
     ],
     "outcome": {
       "period": "2026-09",
@@ -1344,25 +1344,25 @@
     }
   },
   {
-    "execution_id": "273",
+    "execution_id": "993",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:29.454Z",
+    "started": "2026-12-07T01:25:41.082Z",
     "node_ms": 88,
     "path": [
-      "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "POST /stripe (1 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (10 ms)",
+      "Seen this event? (13 ms)",
+      "Find the invoice (7 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (11 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (5 ms)",
-      "Mark invoice paid (27 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (35 ms)"
     ],
     "outcome": {
       "event_id": "evt_b0a08a83147df8f16fe5ef99",
@@ -1372,18 +1372,18 @@
     }
   },
   {
-    "execution_id": "274",
+    "execution_id": "994",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:29.689Z",
-    "node_ms": 165,
+    "started": "2026-12-07T01:25:41.291Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (25 ms)",
-      "Open invoices (51 ms)",
-      "Reminder log (21 ms)",
-      "What is due today (68 ms)"
+      "Clock (6 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-01",
@@ -1392,39 +1392,39 @@
     }
   },
   {
-    "execution_id": "275",
+    "execution_id": "995",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:29.950Z",
-    "node_ms": 4193,
+    "started": "2026-12-07T01:25:41.377Z",
+    "node_ms": 2891,
     "path": [
       "POST /invoice-run (0 ms)",
-      "Run settings (22 ms)",
-      "Runs waiting for approval (16 ms)",
+      "Run settings (11 ms)",
+      "Runs waiting for approval (11 ms)",
       "Another run waiting? (2 ms)",
-      "Billing sheet rows (12 ms)",
-      "Clients (5 ms)",
-      "VAT codes (8 ms)",
-      "Already invoiced (13 ms)",
-      "Lock exchange rates (ECB) (197 ms)",
-      "Check and price (21 ms)",
+      "Billing sheet rows (10 ms)",
+      "Clients (4 ms)",
+      "VAT codes (4 ms)",
+      "Already invoiced (7 ms)",
+      "Lock exchange rates (ECB) (164 ms)",
+      "Check and price (13 ms)",
       "Anything new to invoice? (1 ms)",
-      "Run record: awaiting approval (13 ms)",
-      "Log run: awaiting approval (15 ms)",
+      "Run record: awaiting approval (24 ms)",
+      "Log run: awaiting approval (18 ms)",
       "202: waiting for approval (2 ms)",
-      "Render drafts (one PDF) (162 ms)",
-      "Approval email (20 ms)",
+      "Render drafts (one PDF) (141 ms)",
+      "Approval email (10 ms)",
       "Ask finance to approve (0 ms)",
       "Approved? (2 ms)",
-      "Highest invoice number (37 ms)",
-      "Number invoices (18 ms)",
-      "Save invoices (39 ms)",
-      "Render invoice PDF (2426 ms)",
-      "Invoice email (62 ms)",
-      "Email the client (470 ms)",
-      "Mark sent (606 ms)",
-      "Run summary (12 ms)",
+      "Highest invoice number (17 ms)",
+      "Number invoices (16 ms)",
+      "Save invoices (26 ms)",
+      "Render invoice PDF (1415 ms)",
+      "Invoice email (44 ms)",
+      "Email the client (479 ms)",
+      "Mark sent (449 ms)",
+      "Run summary (9 ms)",
       "Log run: sent (12 ms)"
     ],
     "outcome": {
@@ -1439,25 +1439,25 @@
     }
   },
   {
-    "execution_id": "276",
+    "execution_id": "996",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:34.382Z",
-    "node_ms": 82,
+    "started": "2026-12-07T01:25:44.599Z",
+    "node_ms": 87,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (14 ms)",
-      "Decide (6 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (18 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (7 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (10 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_bef069eef5357a2266341a0c",
@@ -1467,18 +1467,18 @@
     }
   },
   {
-    "execution_id": "277",
+    "execution_id": "997",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:34.594Z",
-    "node_ms": 27,
+    "started": "2026-12-07T01:25:44.812Z",
+    "node_ms": 32,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (5 ms)",
-      "Open invoices (8 ms)",
+      "Open invoices (15 ms)",
       "Reminder log (3 ms)",
-      "What is due today (11 ms)"
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-02",
@@ -1487,25 +1487,25 @@
     }
   },
   {
-    "execution_id": "278",
+    "execution_id": "998",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:34.643Z",
-    "node_ms": 75,
+    "started": "2026-12-07T01:25:44.865Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (5 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (12 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
       "Payment record (5 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_c102f1b2137b9b7e101fb906",
@@ -1515,18 +1515,18 @@
     }
   },
   {
-    "execution_id": "279",
+    "execution_id": "999",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:34.837Z",
-    "node_ms": 37,
+    "started": "2026-12-07T01:25:45.063Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (9 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)"
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-03",
@@ -1535,25 +1535,25 @@
     }
   },
   {
-    "execution_id": "280",
+    "execution_id": "1000",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:34.896Z",
-    "node_ms": 76,
+    "started": "2026-12-07T01:25:45.114Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (7 ms)",
-      "Already processed? (0 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (9 ms)",
-      "200: received (2 ms)",
+      "Store the event (11 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (19 ms)"
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_4d2f36451660587be35ba727",
@@ -1563,25 +1563,25 @@
     }
   },
   {
-    "execution_id": "281",
+    "execution_id": "1001",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.097Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:25:45.316Z",
+    "node_ms": 83,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (10 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (7 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (13 ms)",
+      "Payment record (9 ms)",
+      "Store the event (11 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (24 ms)"
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_c5f262fbf036d520d237fc8f",
@@ -1591,23 +1591,23 @@
     }
   },
   {
-    "execution_id": "282",
+    "execution_id": "1002",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.296Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:45.523Z",
+    "node_ms": 66,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (5 ms)",
-      "Already processed? (0 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (7 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (4 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
       "Store the event (7 ms)",
-      "200: received (1 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
       "Mark invoice paid (21 ms)"
     ],
@@ -1619,18 +1619,18 @@
     }
   },
   {
-    "execution_id": "283",
+    "execution_id": "1003",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.493Z",
-    "node_ms": 44,
+    "started": "2026-12-07T01:25:45.714Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (11 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (16 ms)"
+      "Clock (5 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-04",
@@ -1639,20 +1639,20 @@
     }
   },
   {
-    "execution_id": "284",
+    "execution_id": "1004",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.564Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:45.769Z",
+    "node_ms": 40,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (7 ms)",
-      "Reminder log (4 ms)",
+      "Clock (7 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (3 ms)",
       "What is due today (9 ms)",
       "Reminder or digest? (3 ms)",
-      "Send digest (6 ms)"
+      "Send digest (5 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-05",
@@ -1661,25 +1661,25 @@
     }
   },
   {
-    "execution_id": "285",
+    "execution_id": "1005",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.622Z",
-    "node_ms": 66,
+    "started": "2026-12-07T01:25:45.829Z",
+    "node_ms": 77,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (1 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (6 ms)",
-      "Decide (7 ms)",
-      "Already processed? (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (7 ms)",
+      "Store the event (11 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_8d2d5e58ce29175a3dbd52c6",
@@ -1689,25 +1689,25 @@
     }
   },
   {
-    "execution_id": "286",
+    "execution_id": "1006",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:35.816Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:25:46.035Z",
+    "node_ms": 71,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (5 ms)",
-      "Signed by Stripe? (2 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (4 ms)",
       "Seen this event? (9 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (9 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Store the event (6 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_ac920c0bd79bac2b8bcfadbf",
@@ -1717,25 +1717,25 @@
     }
   },
   {
-    "execution_id": "287",
+    "execution_id": "1007",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.011Z",
-    "node_ms": 78,
+    "started": "2026-12-07T01:25:46.234Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (10 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (9 ms)",
       "Decide (5 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (5 ms)",
-      "Store the event (9 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
       "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_d553de9ab8567109ed0853c9",
@@ -1745,18 +1745,18 @@
     }
   },
   {
-    "execution_id": "288",
+    "execution_id": "1008",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.211Z",
-    "node_ms": 26,
+    "started": "2026-12-07T01:25:46.437Z",
+    "node_ms": 35,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (4 ms)",
-      "Open invoices (8 ms)",
+      "POST /reminders (0 ms)",
+      "Clock (7 ms)",
+      "Open invoices (14 ms)",
       "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-06",
@@ -1765,25 +1765,25 @@
     }
   },
   {
-    "execution_id": "289",
+    "execution_id": "1009",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.256Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:25:46.493Z",
+    "node_ms": 104,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (5 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (10 ms)",
+      "Signed by Stripe? (5 ms)",
+      "Seen this event? (36 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "Payment record (5 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (20 ms)"
     ],
     "outcome": {
       "event_id": "evt_6c6bb682760a4e16fa874bad",
@@ -1793,25 +1793,25 @@
     }
   },
   {
-    "execution_id": "290",
+    "execution_id": "1010",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.454Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:25:46.725Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (1 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (6 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (9 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (29 ms)"
     ],
     "outcome": {
       "event_id": "evt_128321a62f2e843be33399e6",
@@ -1821,18 +1821,18 @@
     }
   },
   {
-    "execution_id": "291",
+    "execution_id": "1011",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.650Z",
-    "node_ms": 29,
+    "started": "2026-12-07T01:25:46.927Z",
+    "node_ms": 22,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (4 ms)",
+      "Open invoices (9 ms)",
+      "Reminder log (2 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-07",
@@ -1841,22 +1841,22 @@
     }
   },
   {
-    "execution_id": "292",
+    "execution_id": "1012",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.698Z",
-    "node_ms": 79,
+    "started": "2026-12-07T01:25:46.969Z",
+    "node_ms": 62,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (7 ms)",
-      "Open invoices (11 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)",
       "Reminder or digest? (4 ms)",
-      "Send reminder (21 ms)",
-      "Reminder log row (7 ms)",
-      "Log reminder (14 ms)"
+      "Send reminder (13 ms)",
+      "Reminder log row (6 ms)",
+      "Log reminder (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-08",
@@ -1871,25 +1871,25 @@
     }
   },
   {
-    "execution_id": "293",
+    "execution_id": "1013",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:36.807Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:25:47.051Z",
+    "node_ms": 80,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (6 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (13 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
-      "Store the event (8 ms)",
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_a5dfd85d240e6c3ec83756f4",
@@ -1899,18 +1899,18 @@
     }
   },
   {
-    "execution_id": "294",
+    "execution_id": "1014",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.001Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:47.261Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (5 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (6 ms)",
-      "What is due today (10 ms)"
+      "Open invoices (13 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-09",
@@ -1919,25 +1919,25 @@
     }
   },
   {
-    "execution_id": "295",
+    "execution_id": "1015",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.056Z",
-    "node_ms": 107,
+    "started": "2026-12-07T01:25:47.312Z",
+    "node_ms": 74,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (19 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (30 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (9 ms)",
-      "Already processed? (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
       "Payment record (3 ms)",
       "Store the event (10 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_bbf998262a437d0da0a05605",
@@ -1947,25 +1947,25 @@
     }
   },
   {
-    "execution_id": "296",
+    "execution_id": "1016",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.292Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:25:47.514Z",
+    "node_ms": 69,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (6 ms)",
-      "Already processed? (1 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
       "Store the event (7 ms)",
       "200: received (2 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (21 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_6bc9a110c43ce033d84a2e24",
@@ -1975,25 +1975,25 @@
     }
   },
   {
-    "execution_id": "297",
+    "execution_id": "1017",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.491Z",
-    "node_ms": 80,
+    "started": "2026-12-07T01:25:47.706Z",
+    "node_ms": 78,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (9 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (10 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (3 ms)",
-      "Store the event (12 ms)",
+      "Store the event (6 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_14c525a6f05e940394a5e83e",
@@ -2003,18 +2003,18 @@
     }
   },
   {
-    "execution_id": "298",
+    "execution_id": "1018",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.695Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:47.908Z",
+    "node_ms": 28,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (10 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (6 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-10",
@@ -2023,25 +2023,25 @@
     }
   },
   {
-    "execution_id": "299",
+    "execution_id": "1019",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.750Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:25:47.955Z",
+    "node_ms": 81,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (4 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
       "Seen this event? (8 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (4 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (3 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "Find the invoice (11 ms)",
+      "Decide (6 ms)",
+      "Already processed? (0 ms)",
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
+      "What happened? (6 ms)",
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_6adaed8556b429387d2728e7",
@@ -2051,25 +2051,25 @@
     }
   },
   {
-    "execution_id": "300",
+    "execution_id": "1020",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:37.943Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:48.160Z",
+    "node_ms": 90,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (4 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Verify Stripe signature (9 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (10 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (6 ms)",
+      "Store the event (12 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (24 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_568752cce38770910bd000f4",
@@ -2079,25 +2079,25 @@
     }
   },
   {
-    "execution_id": "301",
+    "execution_id": "1021",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.137Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:25:48.375Z",
+    "node_ms": 66,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
+      "Verify Stripe signature (5 ms)",
+      "Signed by Stripe? (1 ms)",
       "Seen this event? (8 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (5 ms)",
-      "Already processed? (1 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Store the event (11 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (19 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_8dc218d487bff2107bcaef08",
@@ -2107,18 +2107,18 @@
     }
   },
   {
-    "execution_id": "302",
+    "execution_id": "1022",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.332Z",
-    "node_ms": 31,
+    "started": "2026-12-07T01:25:48.567Z",
+    "node_ms": 37,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
+      "Clock (5 ms)",
       "Open invoices (14 ms)",
       "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "What is due today (14 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-11",
@@ -2127,20 +2127,20 @@
     }
   },
   {
-    "execution_id": "303",
+    "execution_id": "1023",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.382Z",
-    "node_ms": 38,
+    "started": "2026-12-07T01:25:48.635Z",
+    "node_ms": 65,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (9 ms)",
+      "Clock (12 ms)",
+      "Open invoices (16 ms)",
+      "Reminder log (15 ms)",
+      "What is due today (12 ms)",
       "Reminder or digest? (3 ms)",
-      "Send digest (6 ms)"
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-12",
@@ -2149,25 +2149,25 @@
     }
   },
   {
-    "execution_id": "304",
+    "execution_id": "1024",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.439Z",
-    "node_ms": 68,
+    "started": "2026-12-07T01:25:48.733Z",
+    "node_ms": 123,
     "path": [
-      "POST /stripe (0 ms)",
-      "Verify Stripe signature (12 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (4 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (3 ms)",
+      "POST /stripe (1 ms)",
+      "Verify Stripe signature (13 ms)",
+      "Signed by Stripe? (10 ms)",
+      "Seen this event? (28 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (7 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (6 ms)",
       "Store the event (8 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (19 ms)"
+      "200: received (2 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (32 ms)"
     ],
     "outcome": {
       "event_id": "evt_fa373a650d206dbcd0bdaa52",
@@ -2177,18 +2177,18 @@
     }
   },
   {
-    "execution_id": "305",
+    "execution_id": "1025",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.630Z",
-    "node_ms": 31,
+    "started": "2026-12-07T01:25:48.980Z",
+    "node_ms": 34,
     "path": [
-      "POST /reminders (0 ms)",
+      "POST /reminders (1 ms)",
       "Clock (6 ms)",
       "Open invoices (11 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (10 ms)"
+      "Reminder log (9 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-13",
@@ -2197,25 +2197,25 @@
     }
   },
   {
-    "execution_id": "306",
+    "execution_id": "1026",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.694Z",
-    "node_ms": 81,
+    "started": "2026-12-07T01:25:49.033Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (4 ms)",
-      "Already processed? (3 ms)",
-      "Payment record (5 ms)",
-      "Store the event (14 ms)",
-      "200: received (2 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "Seen this event? (10 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (8 ms)",
+      "200: received (1 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_ba78e9d8cbaac39fd9e9af7e",
@@ -2225,16 +2225,16 @@
     }
   },
   {
-    "execution_id": "307",
+    "execution_id": "1027",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.924Z",
+    "started": "2026-12-07T01:25:49.266Z",
     "node_ms": 13,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (3 ms)",
+      "Verify Stripe signature (10 ms)",
+      "Signed by Stripe? (2 ms)",
       "400: bad signature (1 ms)"
     ],
     "outcome": {
@@ -2242,18 +2242,18 @@
     }
   },
   {
-    "execution_id": "308",
+    "execution_id": "1028",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:38.967Z",
-    "node_ms": 27,
+    "started": "2026-12-07T01:25:49.311Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (5 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (2 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-14",
@@ -2262,22 +2262,22 @@
     }
   },
   {
-    "execution_id": "309",
+    "execution_id": "1029",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.013Z",
-    "node_ms": 54,
+    "started": "2026-12-07T01:25:49.360Z",
+    "node_ms": 72,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (3 ms)",
+      "Clock (5 ms)",
+      "Open invoices (15 ms)",
+      "Reminder log (5 ms)",
       "What is due today (9 ms)",
-      "Reminder or digest? (4 ms)",
-      "Send reminder (10 ms)",
+      "Reminder or digest? (3 ms)",
+      "Send reminder (16 ms)",
       "Reminder log row (6 ms)",
-      "Log reminder (8 ms)"
+      "Log reminder (13 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-15",
@@ -2289,22 +2289,22 @@
     }
   },
   {
-    "execution_id": "310",
+    "execution_id": "1030",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.088Z",
-    "node_ms": 50,
+    "started": "2026-12-07T01:25:49.456Z",
+    "node_ms": 47,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (8 ms)",
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (4 ms)",
       "What is due today (8 ms)",
       "Reminder or digest? (3 ms)",
       "Send reminder (5 ms)",
-      "Reminder log row (7 ms)",
-      "Log reminder (8 ms)"
+      "Reminder log row (5 ms)",
+      "Log reminder (6 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-16",
@@ -2315,25 +2315,25 @@
     }
   },
   {
-    "execution_id": "311",
+    "execution_id": "1031",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.157Z",
-    "node_ms": 76,
+    "started": "2026-12-07T01:25:49.527Z",
+    "node_ms": 77,
     "path": [
-      "POST /stripe (0 ms)",
+      "POST /stripe (1 ms)",
       "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (17 ms)",
-      "Find the invoice (6 ms)",
-      "Decide (7 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (6 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (22 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_71ca6c0e20d2eac72cc3e0b9",
@@ -2343,25 +2343,25 @@
     }
   },
   {
-    "execution_id": "312",
+    "execution_id": "1032",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.398Z",
-    "node_ms": 159,
+    "started": "2026-12-07T01:25:49.730Z",
+    "node_ms": 99,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (10 ms)",
       "Signed by Stripe? (3 ms)",
-      "Seen this event? (43 ms)",
-      "Find the invoice (14 ms)",
-      "Decide (14 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (20 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
+      "Payment record (7 ms)",
+      "Store the event (8 ms)",
       "200: received (2 ms)",
-      "What happened? (6 ms)",
-      "Mark invoice paid (46 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (42 ms)"
     ],
     "outcome": {
       "event_id": "evt_8f2d52169b55ac97dc8a83c8",
@@ -2371,18 +2371,18 @@
     }
   },
   {
-    "execution_id": "313",
+    "execution_id": "1033",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.705Z",
-    "node_ms": 38,
+    "started": "2026-12-07T01:25:49.945Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (12 ms)",
-      "Open invoices (14 ms)",
+      "Clock (8 ms)",
+      "Open invoices (9 ms)",
       "Reminder log (3 ms)",
-      "What is due today (9 ms)"
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-17",
@@ -2391,25 +2391,25 @@
     }
   },
   {
-    "execution_id": "314",
+    "execution_id": "1034",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.771Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:49.998Z",
+    "node_ms": 82,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (3 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (5 ms)",
-      "Already processed? (1 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (6 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (7 ms)",
-      "200: received (2 ms)",
+      "Store the event (8 ms)",
+      "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "Mark invoice paid (28 ms)"
     ],
     "outcome": {
       "event_id": "evt_20ed26913caf3fdf65634d6e",
@@ -2419,18 +2419,18 @@
     }
   },
   {
-    "execution_id": "315",
+    "execution_id": "1035",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:39.964Z",
-    "node_ms": 56,
+    "started": "2026-12-07T01:25:50.208Z",
+    "node_ms": 29,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (10 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (27 ms)"
+      "POST /reminders (0 ms)",
+      "Clock (9 ms)",
+      "Open invoices (9 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-18",
@@ -2439,25 +2439,25 @@
     }
   },
   {
-    "execution_id": "316",
+    "execution_id": "1036",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.079Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:50.279Z",
+    "node_ms": 81,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
+      "Verify Stripe signature (10 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
+      "Payment record (6 ms)",
       "Store the event (8 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_ee239b0187912fd0c9172e05",
@@ -2467,24 +2467,24 @@
     }
   },
   {
-    "execution_id": "317",
+    "execution_id": "1037",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.275Z",
+    "started": "2026-12-07T01:25:50.486Z",
     "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (9 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (7 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
+      "Payment record (3 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
+      "What happened? (3 ms)",
       "Mark invoice paid (22 ms)"
     ],
     "outcome": {
@@ -2495,25 +2495,25 @@
     }
   },
   {
-    "execution_id": "318",
+    "execution_id": "1038",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.470Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:25:50.683Z",
+    "node_ms": 80,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (10 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (13 ms)",
       "Decide (5 ms)",
-      "Already processed? (0 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (10 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_6a62e45e022ea8313e121bac",
@@ -2523,20 +2523,20 @@
     }
   },
   {
-    "execution_id": "319",
+    "execution_id": "1039",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.667Z",
-    "node_ms": 46,
+    "started": "2026-12-07T01:25:50.893Z",
+    "node_ms": 75,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (16 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)",
-      "Reminder or digest? (3 ms)",
-      "Send digest (6 ms)"
+      "Clock (10 ms)",
+      "Open invoices (15 ms)",
+      "Reminder log (6 ms)",
+      "What is due today (11 ms)",
+      "Reminder or digest? (10 ms)",
+      "Send digest (23 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-19",
@@ -2545,25 +2545,25 @@
     }
   },
   {
-    "execution_id": "320",
+    "execution_id": "1040",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.735Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:25:51.003Z",
+    "node_ms": 90,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (13 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (13 ms)",
-      "Find the invoice (6 ms)",
+      "Seen this event? (16 ms)",
+      "Find the invoice (11 ms)",
       "Decide (6 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (9 ms)",
-      "200: received (2 ms)",
+      "Payment record (5 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_2968b3039020fc685810df8a",
@@ -2573,26 +2573,26 @@
     }
   },
   {
-    "execution_id": "321",
+    "execution_id": "1041",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:40.946Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:25:51.225Z",
+    "node_ms": 75,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
+      "Seen this event? (12 ms)",
       "Find the invoice (9 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (11 ms)",
-      "200: received (2 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Payment alert (10 ms)",
-      "Email finance (8 ms)"
+      "Payment alert (8 ms)",
+      "Email finance (14 ms)"
     ],
     "outcome": {
       "event_id": "evt_b23a6a8439c0dde5515893e7",
@@ -2602,18 +2602,18 @@
     }
   },
   {
-    "execution_id": "322",
+    "execution_id": "1042",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.150Z",
-    "node_ms": 32,
+    "started": "2026-12-07T01:25:51.444Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (6 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Open invoices (10 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-20",
@@ -2622,25 +2622,25 @@
     }
   },
   {
-    "execution_id": "323",
+    "execution_id": "1043",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.213Z",
-    "node_ms": 76,
+    "started": "2026-12-07T01:25:51.495Z",
+    "node_ms": 71,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (7 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
       "Store the event (8 ms)",
-      "200: received (2 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "200: received (1 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_98e68eca7ab4eb09087bbb1f",
@@ -2650,18 +2650,18 @@
     }
   },
   {
-    "execution_id": "324",
+    "execution_id": "1044",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.413Z",
-    "node_ms": 24,
+    "started": "2026-12-07T01:25:51.694Z",
+    "node_ms": 44,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)"
+      "Clock (7 ms)",
+      "Open invoices (21 ms)",
+      "Reminder log (7 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-21",
@@ -2670,18 +2670,18 @@
     }
   },
   {
-    "execution_id": "325",
+    "execution_id": "1045",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.456Z",
-    "node_ms": 32,
+    "started": "2026-12-07T01:25:51.761Z",
+    "node_ms": 37,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (12 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (11 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-22",
@@ -2690,25 +2690,25 @@
     }
   },
   {
-    "execution_id": "326",
+    "execution_id": "1046",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.510Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:25:51.825Z",
+    "node_ms": 74,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (13 ms)",
       "Find the invoice (8 ms)",
       "Decide (5 ms)",
-      "Already processed? (1 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (19 ms)"
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_725e1d443481927f88d767ba",
@@ -2718,22 +2718,22 @@
     }
   },
   {
-    "execution_id": "327",
+    "execution_id": "1047",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.704Z",
-    "node_ms": 52,
+    "started": "2026-12-07T01:25:52.023Z",
+    "node_ms": 62,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (8 ms)",
-      "Open invoices (10 ms)",
-      "Reminder log (3 ms)",
+      "Clock (9 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (10 ms)",
       "What is due today (9 ms)",
-      "Reminder or digest? (2 ms)",
+      "Reminder or digest? (3 ms)",
       "Send reminder (5 ms)",
       "Reminder log row (5 ms)",
-      "Log reminder (10 ms)"
+      "Log reminder (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-23",
@@ -2744,25 +2744,25 @@
     }
   },
   {
-    "execution_id": "328",
+    "execution_id": "1048",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.781Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:25:52.108Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (1 ms)",
-      "Seen this event? (10 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (9 ms)",
       "Find the invoice (8 ms)",
-      "Decide (7 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (3 ms)",
-      "Store the event (8 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_cfb4d0556e68b165e80bce09",
@@ -2772,18 +2772,18 @@
     }
   },
   {
-    "execution_id": "329",
+    "execution_id": "1049",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:41.978Z",
-    "node_ms": 29,
+    "started": "2026-12-07T01:25:52.307Z",
+    "node_ms": 33,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (11 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (5 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-24",
@@ -2792,25 +2792,25 @@
     }
   },
   {
-    "execution_id": "330",
+    "execution_id": "1050",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.029Z",
-    "node_ms": 65,
+    "started": "2026-12-07T01:25:52.361Z",
+    "node_ms": 73,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
+      "Seen this event? (12 ms)",
       "Find the invoice (8 ms)",
       "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
+      "Payment record (3 ms)",
       "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_f55154d7e1fb540a6f5d0bb7",
@@ -2820,25 +2820,25 @@
     }
   },
   {
-    "execution_id": "331",
+    "execution_id": "1051",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.218Z",
-    "node_ms": 68,
+    "started": "2026-12-07T01:25:52.560Z",
+    "node_ms": 78,
     "path": [
-      "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (9 ms)",
+      "POST /stripe (1 ms)",
+      "Verify Stripe signature (12 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (6 ms)",
       "Decide (6 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (4 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (5 ms)",
       "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_aa919472abe3231888bdacec",
@@ -2848,18 +2848,18 @@
     }
   },
   {
-    "execution_id": "332",
+    "execution_id": "1052",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.406Z",
-    "node_ms": 28,
+    "started": "2026-12-07T01:25:52.766Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "Clock (8 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-25",
@@ -2868,20 +2868,20 @@
     }
   },
   {
-    "execution_id": "333",
+    "execution_id": "1053",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.457Z",
-    "node_ms": 32,
+    "started": "2026-12-07T01:25:52.818Z",
+    "node_ms": 44,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)",
+      "Clock (7 ms)",
+      "Open invoices (16 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)",
       "Reminder or digest? (2 ms)",
-      "Send digest (5 ms)"
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-26",
@@ -2890,18 +2890,18 @@
     }
   },
   {
-    "execution_id": "334",
+    "execution_id": "1054",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.512Z",
-    "node_ms": 24,
+    "started": "2026-12-07T01:25:52.883Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (8 ms)",
+      "Clock (6 ms)",
+      "Open invoices (13 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-27",
@@ -2910,18 +2910,18 @@
     }
   },
   {
-    "execution_id": "335",
+    "execution_id": "1055",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.555Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:25:52.938Z",
+    "node_ms": 33,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (16 ms)",
+      "Clock (8 ms)",
+      "Open invoices (13 ms)",
       "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-28",
@@ -2930,18 +2930,18 @@
     }
   },
   {
-    "execution_id": "336",
+    "execution_id": "1056",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.613Z",
-    "node_ms": 24,
+    "started": "2026-12-07T01:25:52.994Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (2 ms)",
-      "What is due today (8 ms)"
+      "Clock (4 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-29",
@@ -2950,25 +2950,25 @@
     }
   },
   {
-    "execution_id": "337",
+    "execution_id": "1057",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.659Z",
-    "node_ms": 75,
+    "started": "2026-12-07T01:25:53.040Z",
+    "node_ms": 84,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (7 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (5 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (3 ms)",
+      "Seen this event? (15 ms)",
+      "Find the invoice (10 ms)",
+      "Decide (4 ms)",
+      "Already processed? (0 ms)",
+      "Payment record (4 ms)",
       "Store the event (8 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "200: received (2 ms)",
+      "What happened? (5 ms)",
+      "Mark invoice paid (28 ms)"
     ],
     "outcome": {
       "event_id": "evt_a5381ff644b9f30cdf8ad3ec",
@@ -2978,25 +2978,25 @@
     }
   },
   {
-    "execution_id": "338",
+    "execution_id": "1058",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:42.859Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:25:53.266Z",
+    "node_ms": 136,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (5 ms)",
-      "Already processed? (0 ms)",
+      "Verify Stripe signature (13 ms)",
+      "Signed by Stripe? (15 ms)",
+      "Seen this event? (35 ms)",
+      "Find the invoice (14 ms)",
+      "Decide (11 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (7 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (24 ms)"
+      "Store the event (10 ms)",
+      "200: received (2 ms)",
+      "What happened? (5 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_d7d5ee8dd9feaee110649424",
@@ -3006,17 +3006,17 @@
     }
   },
   {
-    "execution_id": "339",
+    "execution_id": "1059",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.051Z",
-    "node_ms": 25,
+    "started": "2026-12-07T01:25:53.533Z",
+    "node_ms": 36,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
+      "Clock (7 ms)",
+      "Open invoices (16 ms)",
+      "Reminder log (5 ms)",
       "What is due today (8 ms)"
     ],
     "outcome": {
@@ -3026,25 +3026,25 @@
     }
   },
   {
-    "execution_id": "340",
+    "execution_id": "1060",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.100Z",
-    "node_ms": 80,
+    "started": "2026-12-07T01:25:53.596Z",
+    "node_ms": 79,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (10 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (10 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
+      "Payment record (5 ms)",
       "Store the event (9 ms)",
       "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_9b7da1d85212a496988621e5",
@@ -3054,18 +3054,18 @@
     }
   },
   {
-    "execution_id": "341",
+    "execution_id": "1061",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.308Z",
-    "node_ms": 31,
+    "started": "2026-12-07T01:25:53.852Z",
+    "node_ms": 38,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
+      "Clock (9 ms)",
       "Open invoices (13 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "Reminder log (7 ms)",
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-10-31",
@@ -3074,25 +3074,25 @@
     }
   },
   {
-    "execution_id": "342",
+    "execution_id": "1062",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.362Z",
-    "node_ms": 68,
+    "started": "2026-12-07T01:25:53.924Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (7 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (7 ms)",
+      "Find the invoice (6 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (6 ms)",
-      "200: received (1 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (19 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_b38421f04cc0fde9378a0bf3",
@@ -3102,25 +3102,25 @@
     }
   },
   {
-    "execution_id": "343",
+    "execution_id": "1063",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.558Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:25:54.122Z",
+    "node_ms": 70,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (6 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_6b2e9f8ab5656e75475dca24",
@@ -3130,18 +3130,18 @@
     }
   },
   {
-    "execution_id": "344",
+    "execution_id": "1064",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.754Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:25:54.325Z",
+    "node_ms": 48,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (15 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (7 ms)",
+      "Open invoices (20 ms)",
+      "Reminder log (8 ms)",
+      "What is due today (12 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-01",
@@ -3150,47 +3150,47 @@
     }
   },
   {
-    "execution_id": "345",
+    "execution_id": "1065",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:43.819Z",
-    "node_ms": 3837,
+    "started": "2026-12-07T01:25:54.406Z",
+    "node_ms": 3002,
     "path": [
-      "POST /invoice-run (1 ms)",
-      "Run settings (14 ms)",
-      "Runs waiting for approval (17 ms)",
-      "Another run waiting? (2 ms)",
-      "Billing sheet rows (9 ms)",
-      "Clients (4 ms)",
-      "VAT codes (4 ms)",
-      "Already invoiced (9 ms)",
-      "Lock exchange rates (ECB) (158 ms)",
-      "Check and price (14 ms)",
+      "POST /invoice-run (0 ms)",
+      "Run settings (16 ms)",
+      "Runs waiting for approval (6 ms)",
+      "Another run waiting? (3 ms)",
+      "Billing sheet rows (7 ms)",
+      "Clients (3 ms)",
+      "VAT codes (3 ms)",
+      "Already invoiced (8 ms)",
+      "Lock exchange rates (ECB) (209 ms)",
+      "Check and price (17 ms)",
       "Anything new to invoice? (1 ms)",
-      "Run record: awaiting approval (7 ms)",
-      "Log run: awaiting approval (10 ms)",
-      "202: waiting for approval (2 ms)",
-      "Render drafts (one PDF) (199 ms)",
-      "Approval email (12 ms)",
-      "Ask finance to approve (0 ms)",
-      "Approved? (3 ms)",
-      "Highest invoice number (44 ms)",
-      "Number invoices (14 ms)",
-      "Save invoices (28 ms)",
-      "Render invoice PDF (2316 ms)",
-      "Invoice email (60 ms)",
-      "Email the client (417 ms)",
-      "Mark sent (457 ms)",
-      "Run summary (8 ms)",
-      "Log run: sent (27 ms)"
+      "Run record: awaiting approval (8 ms)",
+      "Log run: awaiting approval (8 ms)",
+      "202: waiting for approval (1 ms)",
+      "Render drafts (one PDF) (182 ms)",
+      "Approval email (11 ms)",
+      "Ask finance to approve (1 ms)",
+      "Approved? (1 ms)",
+      "Highest invoice number (25 ms)",
+      "Number invoices (15 ms)",
+      "Save invoices (34 ms)",
+      "Render invoice PDF (1435 ms)",
+      "Invoice email (46 ms)",
+      "Email the client (453 ms)",
+      "Mark sent (486 ms)",
+      "Run summary (11 ms)",
+      "Log run: sent (12 ms)"
     ],
     "outcome": {
       "period": "2026-10",
       "as_of": "2026-11-02",
       "new_invoices": 36,
       "held": [
-        "Canyon Row Coffee: row 158: row 158 repeats row 157",
+        "Canyon Row Coffee: row 158: repeats row 157",
         "Granite Lane Capital: row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)",
         "Ollerton Logistics: row 156: no rate for \"Remote usability sessions\"",
         "Saltmarsh Foods: row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00",
@@ -3203,25 +3203,25 @@
     }
   },
   {
-    "execution_id": "346",
+    "execution_id": "1066",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:47.979Z",
-    "node_ms": 89,
+    "started": "2026-12-07T01:25:57.636Z",
+    "node_ms": 349,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (14 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (6 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (9 ms)",
-      "200: received (2 ms)",
+      "Verify Stripe signature (10 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (75 ms)",
+      "Decide (59 ms)",
+      "Already processed? (8 ms)",
+      "Payment record (62 ms)",
+      "Store the event (93 ms)",
+      "200: received (5 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (27 ms)"
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_6708448e01560e429bcdfc3b",
@@ -3231,25 +3231,25 @@
     }
   },
   {
-    "execution_id": "347",
+    "execution_id": "1067",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:48.228Z",
-    "node_ms": 89,
+    "started": "2026-12-07T01:25:58.116Z",
+    "node_ms": 85,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (15 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (6 ms)",
-      "Decide (8 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (14 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (5 ms)",
       "Already processed? (0 ms)",
       "Payment record (5 ms)",
-      "Store the event (9 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (31 ms)"
+      "Mark invoice paid (29 ms)"
     ],
     "outcome": {
       "event_id": "evt_8cc472e8d7e1187803a67190",
@@ -3259,25 +3259,25 @@
     }
   },
   {
-    "execution_id": "348",
+    "execution_id": "1068",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:48.434Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:25:58.335Z",
+    "node_ms": 83,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (8 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (3 ms)",
       "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (32 ms)"
     ],
     "outcome": {
       "event_id": "evt_a3a03664f21c6567289290f2",
@@ -3287,20 +3287,20 @@
     }
   },
   {
-    "execution_id": "349",
+    "execution_id": "1069",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:48.639Z",
-    "node_ms": 61,
+    "started": "2026-12-07T01:25:58.539Z",
+    "node_ms": 48,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (10 ms)",
-      "Open invoices (16 ms)",
+      "Clock (6 ms)",
+      "Open invoices (17 ms)",
       "Reminder log (4 ms)",
-      "What is due today (22 ms)",
+      "What is due today (11 ms)",
       "Reminder or digest? (3 ms)",
-      "Send digest (6 ms)"
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-02",
@@ -3309,47 +3309,47 @@
     }
   },
   {
-    "execution_id": "350",
+    "execution_id": "1070",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:48.751Z",
-    "node_ms": 633,
+    "started": "2026-12-07T01:25:58.642Z",
+    "node_ms": 835,
     "path": [
       "POST /invoice-run (0 ms)",
-      "Run settings (9 ms)",
-      "Runs waiting for approval (9 ms)",
-      "Another run waiting? (1 ms)",
-      "Billing sheet rows (12 ms)",
+      "Run settings (19 ms)",
+      "Runs waiting for approval (45 ms)",
+      "Another run waiting? (2 ms)",
+      "Billing sheet rows (14 ms)",
       "Clients (4 ms)",
-      "VAT codes (4 ms)",
-      "Already invoiced (9 ms)",
-      "Lock exchange rates (ECB) (193 ms)",
-      "Check and price (19 ms)",
-      "Anything new to invoice? (0 ms)",
-      "Run record: awaiting approval (9 ms)",
+      "VAT codes (2 ms)",
+      "Already invoiced (7 ms)",
+      "Lock exchange rates (ECB) (437 ms)",
+      "Check and price (14 ms)",
+      "Anything new to invoice? (1 ms)",
+      "Run record: awaiting approval (6 ms)",
       "Log run: awaiting approval (9 ms)",
-      "202: waiting for approval (2 ms)",
-      "Render drafts (one PDF) (97 ms)",
-      "Approval email (16 ms)",
+      "202: waiting for approval (1 ms)",
+      "Render drafts (one PDF) (89 ms)",
+      "Approval email (8 ms)",
       "Ask finance to approve (0 ms)",
       "Approved? (2 ms)",
-      "Highest invoice number (22 ms)",
-      "Number invoices (12 ms)",
-      "Save invoices (34 ms)",
-      "Render invoice PDF (89 ms)",
-      "Invoice email (24 ms)",
-      "Email the client (15 ms)",
-      "Mark sent (24 ms)",
-      "Run summary (7 ms)",
-      "Log run: sent (11 ms)"
+      "Highest invoice number (17 ms)",
+      "Number invoices (6 ms)",
+      "Save invoices (15 ms)",
+      "Render invoice PDF (86 ms)",
+      "Invoice email (10 ms)",
+      "Email the client (11 ms)",
+      "Mark sent (14 ms)",
+      "Run summary (6 ms)",
+      "Log run: sent (10 ms)"
     ],
     "outcome": {
       "period": "2026-10",
       "as_of": "2026-11-03",
       "new_invoices": 1,
       "held": [
-        "Canyon Row Coffee: row 158: row 158 repeats row 157",
+        "Canyon Row Coffee: row 158: repeats row 157",
         "Granite Lane Capital: row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)",
         "Saltmarsh Foods: row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00",
         "Tidewell Energy: row 46: VAT code GB-20 is not in the VAT table"
@@ -3361,25 +3361,25 @@
     }
   },
   {
-    "execution_id": "351",
+    "execution_id": "1071",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:49.780Z",
-    "node_ms": 67,
+    "started": "2026-12-07T01:25:59.754Z",
+    "node_ms": 86,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (5 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (5 ms)",
-      "Find the invoice (5 ms)",
-      "Decide (5 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (10 ms)",
-      "200: received (1 ms)",
+      "Store the event (15 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (30 ms)"
     ],
     "outcome": {
       "event_id": "evt_641de0dd476f5911d067c60c",
@@ -3389,25 +3389,25 @@
     }
   },
   {
-    "execution_id": "352",
+    "execution_id": "1072",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:49.972Z",
-    "node_ms": 87,
+    "started": "2026-12-07T01:25:59.966Z",
+    "node_ms": 81,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (2 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (4 ms)",
       "Seen this event? (9 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (6 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (15 ms)",
-      "200: received (3 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "Payment record (3 ms)",
+      "Store the event (13 ms)",
+      "200: received (1 ms)",
+      "What happened? (5 ms)",
+      "Mark invoice paid (27 ms)"
     ],
     "outcome": {
       "event_id": "evt_fdd172345a398c9d79f27ffc",
@@ -3417,25 +3417,25 @@
     }
   },
   {
-    "execution_id": "353",
+    "execution_id": "1073",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:50.185Z",
-    "node_ms": 123,
+    "started": "2026-12-07T01:26:00.175Z",
+    "node_ms": 84,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (10 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (14 ms)",
-      "Find the invoice (30 ms)",
-      "Decide (10 ms)",
-      "Already processed? (1 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (9 ms)",
+      "Already processed? (2 ms)",
       "Payment record (5 ms)",
-      "Store the event (8 ms)",
+      "Store the event (10 ms)",
       "200: received (1 ms)",
       "What happened? (5 ms)",
-      "Mark invoice paid (35 ms)"
+      "Mark invoice paid (20 ms)"
     ],
     "outcome": {
       "event_id": "evt_bd1beac7c7649143be3507d3",
@@ -3445,25 +3445,25 @@
     }
   },
   {
-    "execution_id": "354",
+    "execution_id": "1074",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:50.429Z",
-    "node_ms": 236,
+    "started": "2026-12-07T01:26:00.391Z",
+    "node_ms": 110,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (14 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (4 ms)",
-      "Seen this event? (35 ms)",
-      "Find the invoice (25 ms)",
-      "Decide (16 ms)",
+      "Seen this event? (28 ms)",
+      "Find the invoice (15 ms)",
+      "Decide (7 ms)",
       "Already processed? (1 ms)",
-      "Payment record (12 ms)",
-      "Store the event (39 ms)",
-      "200: received (2 ms)",
-      "What happened? (11 ms)",
-      "Mark invoice paid (77 ms)"
+      "Payment record (7 ms)",
+      "Store the event (12 ms)",
+      "200: received (3 ms)",
+      "What happened? (5 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_01e3b7ca32649464db2bc926",
@@ -3473,25 +3473,25 @@
     }
   },
   {
-    "execution_id": "355",
+    "execution_id": "1075",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:50.797Z",
-    "node_ms": 160,
+    "started": "2026-12-07T01:26:00.629Z",
+    "node_ms": 67,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (21 ms)",
-      "Signed by Stripe? (5 ms)",
-      "Seen this event? (51 ms)",
-      "Find the invoice (15 ms)",
-      "Decide (5 ms)",
+      "Verify Stripe signature (5 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (6 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (20 ms)",
-      "200: received (2 ms)",
-      "What happened? (5 ms)",
-      "Mark invoice paid (30 ms)"
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_d4c258e6a3da38d744690f3a",
@@ -3501,18 +3501,18 @@
     }
   },
   {
-    "execution_id": "356",
+    "execution_id": "1076",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:51.103Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:26:00.820Z",
+    "node_ms": 34,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (18 ms)",
-      "Open invoices (20 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (34 ms)"
+      "Clock (7 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (7 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-03",
@@ -3521,34 +3521,34 @@
     }
   },
   {
-    "execution_id": "357",
+    "execution_id": "1077",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:51.225Z",
-    "node_ms": 406,
+    "started": "2026-12-07T01:26:00.881Z",
+    "node_ms": 552,
     "path": [
       "POST /invoice-run (0 ms)",
-      "Run settings (30 ms)",
-      "Runs waiting for approval (25 ms)",
-      "Another run waiting? (5 ms)",
-      "Billing sheet rows (21 ms)",
-      "Clients (15 ms)",
-      "VAT codes (12 ms)",
-      "Already invoiced (23 ms)",
-      "Lock exchange rates (ECB) (242 ms)",
-      "Check and price (13 ms)",
+      "Run settings (10 ms)",
+      "Runs waiting for approval (12 ms)",
+      "Another run waiting? (1 ms)",
+      "Billing sheet rows (7 ms)",
+      "Clients (3 ms)",
+      "VAT codes (3 ms)",
+      "Already invoiced (8 ms)",
+      "Lock exchange rates (ECB) (480 ms)",
+      "Check and price (11 ms)",
       "Anything new to invoice? (1 ms)",
-      "Run record: nothing new (8 ms)",
-      "Log run: nothing new (9 ms)",
-      "200: nothing new (2 ms)"
+      "Run record: nothing new (7 ms)",
+      "Log run: nothing new (8 ms)",
+      "200: nothing new (1 ms)"
     ],
     "outcome": {
       "period": "2026-10",
       "as_of": "2026-11-04",
       "new_invoices": 0,
       "held": [
-        "Canyon Row Coffee: row 158: row 158 repeats row 157",
+        "Canyon Row Coffee: row 158: repeats row 157",
         "Granite Lane Capital: row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)",
         "Saltmarsh Foods: row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00",
         "Tidewell Energy: row 46: VAT code GB-20 is not in the VAT table"
@@ -3559,18 +3559,18 @@
     }
   },
   {
-    "execution_id": "358",
+    "execution_id": "1078",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:51.785Z",
-    "node_ms": 166,
+    "started": "2026-12-07T01:26:01.519Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (14 ms)",
-      "Open invoices (70 ms)",
-      "Reminder log (52 ms)",
-      "What is due today (30 ms)"
+      "Clock (7 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-04",
@@ -3579,34 +3579,34 @@
     }
   },
   {
-    "execution_id": "359",
+    "execution_id": "1079",
     "workflow": "Invoice run",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:52.003Z",
-    "node_ms": 296,
+    "started": "2026-12-07T01:26:01.582Z",
+    "node_ms": 491,
     "path": [
       "POST /invoice-run (0 ms)",
-      "Run settings (9 ms)",
-      "Runs waiting for approval (9 ms)",
+      "Run settings (8 ms)",
+      "Runs waiting for approval (12 ms)",
       "Another run waiting? (2 ms)",
       "Billing sheet rows (10 ms)",
-      "Clients (4 ms)",
-      "VAT codes (5 ms)",
-      "Already invoiced (13 ms)",
-      "Lock exchange rates (ECB) (205 ms)",
-      "Check and price (16 ms)",
+      "Clients (5 ms)",
+      "VAT codes (4 ms)",
+      "Already invoiced (11 ms)",
+      "Lock exchange rates (ECB) (411 ms)",
+      "Check and price (11 ms)",
       "Anything new to invoice? (1 ms)",
-      "Run record: nothing new (8 ms)",
-      "Log run: nothing new (12 ms)",
-      "200: nothing new (2 ms)"
+      "Run record: nothing new (6 ms)",
+      "Log run: nothing new (9 ms)",
+      "200: nothing new (1 ms)"
     ],
     "outcome": {
       "period": "2026-10",
       "as_of": "2026-11-05",
       "new_invoices": 0,
       "held": [
-        "Canyon Row Coffee: row 158: row 158 repeats row 157",
+        "Canyon Row Coffee: row 158: repeats row 157",
         "Granite Lane Capital: row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)",
         "Saltmarsh Foods: row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00",
         "Tidewell Energy: row 46: VAT code GB-20 is not in the VAT table"
@@ -3617,18 +3617,18 @@
     }
   },
   {
-    "execution_id": "360",
+    "execution_id": "1080",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:52.405Z",
-    "node_ms": 27,
+    "started": "2026-12-07T01:26:02.151Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (9 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (10 ms)"
+      "Clock (6 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-05",
@@ -3637,24 +3637,24 @@
     }
   },
   {
-    "execution_id": "361",
+    "execution_id": "1081",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:52.463Z",
-    "node_ms": 83,
+    "started": "2026-12-07T01:26:02.198Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (16 ms)",
-      "Find the invoice (10 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
+      "What happened? (3 ms)",
       "Mark invoice paid (22 ms)"
     ],
     "outcome": {
@@ -3665,25 +3665,25 @@
     }
   },
   {
-    "execution_id": "362",
+    "execution_id": "1082",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:52.671Z",
-    "node_ms": 84,
+    "started": "2026-12-07T01:26:02.392Z",
+    "node_ms": 63,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (17 ms)",
-      "Find the invoice (9 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (4 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (9 ms)",
-      "200: received (2 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (24 ms)"
+      "Mark invoice paid (19 ms)"
     ],
     "outcome": {
       "event_id": "evt_9c4c03b2b36f0af13b6f4199",
@@ -3693,22 +3693,22 @@
     }
   },
   {
-    "execution_id": "363",
+    "execution_id": "1083",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:52.879Z",
-    "node_ms": 79,
+    "started": "2026-12-07T01:26:02.583Z",
+    "node_ms": 96,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (1 ms)",
-      "Seen this event? (16 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (6 ms)",
-      "Already processed? (1 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (11 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (9 ms)",
+      "Store the event (31 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
       "Mark invoice paid (22 ms)"
@@ -3721,18 +3721,18 @@
     }
   },
   {
-    "execution_id": "364",
+    "execution_id": "1084",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.085Z",
-    "node_ms": 41,
+    "started": "2026-12-07T01:26:02.804Z",
+    "node_ms": 34,
     "path": [
       "POST /reminders (1 ms)",
-      "Clock (7 ms)",
-      "Open invoices (12 ms)",
-      "Reminder log (10 ms)",
-      "What is due today (11 ms)"
+      "Clock (10 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-06",
@@ -3741,25 +3741,25 @@
     }
   },
   {
-    "execution_id": "365",
+    "execution_id": "1085",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.153Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:26:02.859Z",
+    "node_ms": 71,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
+      "Seen this event? (12 ms)",
       "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (24 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_1b51920771d2af4d65b8404c",
@@ -3769,18 +3769,18 @@
     }
   },
   {
-    "execution_id": "366",
+    "execution_id": "1086",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.360Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:26:03.056Z",
+    "node_ms": 27,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (10 ms)",
-      "Open invoices (11 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (6 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-07",
@@ -3789,22 +3789,22 @@
     }
   },
   {
-    "execution_id": "367",
+    "execution_id": "1087",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.414Z",
-    "node_ms": 73,
+    "started": "2026-12-07T01:26:03.103Z",
+    "node_ms": 66,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (11 ms)",
-      "Open invoices (10 ms)",
+      "Clock (6 ms)",
+      "Open invoices (14 ms)",
       "Reminder log (4 ms)",
-      "What is due today (10 ms)",
-      "Reminder or digest? (5 ms)",
-      "Send reminder (16 ms)",
-      "Reminder log row (7 ms)",
-      "Log reminder (10 ms)"
+      "What is due today (8 ms)",
+      "Reminder or digest? (4 ms)",
+      "Send reminder (15 ms)",
+      "Reminder log row (6 ms)",
+      "Log reminder (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-08",
@@ -3819,18 +3819,18 @@
     }
   },
   {
-    "execution_id": "368",
+    "execution_id": "1088",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.513Z",
-    "node_ms": 39,
+    "started": "2026-12-07T01:26:03.189Z",
+    "node_ms": 36,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (8 ms)",
-      "Open invoices (10 ms)",
+      "POST /reminders (1 ms)",
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (3 ms)",
-      "What is due today (10 ms)",
+      "What is due today (8 ms)",
       "Reminder or digest? (3 ms)",
       "Send digest (5 ms)"
     ],
@@ -3841,25 +3841,25 @@
     }
   },
   {
-    "execution_id": "369",
+    "execution_id": "1089",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.571Z",
-    "node_ms": 74,
+    "started": "2026-12-07T01:26:03.256Z",
+    "node_ms": 65,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (6 ms)",
-      "Already processed? (1 ms)",
+      "Seen this event? (7 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (20 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_1eed13d10d1a8748bc1c8744",
@@ -3869,25 +3869,25 @@
     }
   },
   {
-    "execution_id": "370",
+    "execution_id": "1090",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.773Z",
-    "node_ms": 61,
+    "started": "2026-12-07T01:26:03.447Z",
+    "node_ms": 65,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (6 ms)",
-      "Find the invoice (7 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (8 ms)",
       "Decide (4 ms)",
       "Already processed? (1 ms)",
       "Payment record (3 ms)",
       "Store the event (7 ms)",
       "200: received (2 ms)",
       "What happened? (2 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (20 ms)"
     ],
     "outcome": {
       "event_id": "evt_7d175b840edd73399cffc15c",
@@ -3897,18 +3897,18 @@
     }
   },
   {
-    "execution_id": "371",
+    "execution_id": "1091",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:53.963Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:26:03.641Z",
+    "node_ms": 27,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (6 ms)",
-      "Open invoices (14 ms)",
+      "POST /reminders (0 ms)",
+      "Clock (5 ms)",
+      "Open invoices (10 ms)",
       "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-10",
@@ -3917,25 +3917,25 @@
     }
   },
   {
-    "execution_id": "372",
+    "execution_id": "1092",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.021Z",
-    "node_ms": 120,
+    "started": "2026-12-07T01:26:03.688Z",
+    "node_ms": 69,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (12 ms)",
-      "Signed by Stripe? (4 ms)",
-      "Seen this event? (13 ms)",
-      "Find the invoice (14 ms)",
-      "Decide (10 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (2 ms)",
+      "Seen this event? (7 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (10 ms)",
-      "Store the event (16 ms)",
-      "200: received (1 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (35 ms)"
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_9f0414c3280c6058b6a0044f",
@@ -3945,25 +3945,25 @@
     }
   },
   {
-    "execution_id": "373",
+    "execution_id": "1093",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.272Z",
-    "node_ms": 79,
+    "started": "2026-12-07T01:26:03.883Z",
+    "node_ms": 73,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (9 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
+      "Payment record (3 ms)",
       "Store the event (9 ms)",
-      "200: received (2 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (25 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_b6f324404dea5c60b5c388b7",
@@ -3973,18 +3973,18 @@
     }
   },
   {
-    "execution_id": "374",
+    "execution_id": "1094",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.477Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:26:04.082Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
+      "Clock (7 ms)",
       "Open invoices (11 ms)",
       "Reminder log (4 ms)",
-      "What is due today (14 ms)"
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-11",
@@ -3993,18 +3993,18 @@
     }
   },
   {
-    "execution_id": "375",
+    "execution_id": "1095",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.542Z",
-    "node_ms": 39,
+    "started": "2026-12-07T01:26:04.132Z",
+    "node_ms": 31,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (10 ms)",
-      "Open invoices (17 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (9 ms)"
+      "Clock (7 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-12",
@@ -4013,18 +4013,18 @@
     }
   },
   {
-    "execution_id": "376",
+    "execution_id": "1096",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.609Z",
-    "node_ms": 24,
+    "started": "2026-12-07T01:26:04.184Z",
+    "node_ms": 36,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (8 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "Clock (14 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (6 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-13",
@@ -4033,25 +4033,25 @@
     }
   },
   {
-    "execution_id": "377",
+    "execution_id": "1097",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.652Z",
-    "node_ms": 73,
+    "started": "2026-12-07T01:26:04.250Z",
+    "node_ms": 85,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (12 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
-      "Store the event (7 ms)",
+      "Payment record (4 ms)",
+      "Store the event (9 ms)",
       "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (28 ms)"
     ],
     "outcome": {
       "event_id": "evt_d03e208b540bca08daf77df6",
@@ -4061,18 +4061,18 @@
     }
   },
   {
-    "execution_id": "378",
+    "execution_id": "1098",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.849Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:26:04.459Z",
+    "node_ms": 26,
     "path": [
-      "POST /reminders (0 ms)",
+      "POST /reminders (1 ms)",
       "Clock (6 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (11 ms)"
+      "Open invoices (9 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-14",
@@ -4081,21 +4081,21 @@
     }
   },
   {
-    "execution_id": "379",
+    "execution_id": "1099",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.904Z",
-    "node_ms": 61,
+    "started": "2026-12-07T01:26:04.506Z",
+    "node_ms": 56,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (4 ms)",
-      "Open invoices (9 ms)",
+      "Clock (5 ms)",
+      "Open invoices (10 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)",
+      "What is due today (7 ms)",
       "Reminder or digest? (3 ms)",
-      "Send reminder (21 ms)",
-      "Reminder log row (6 ms)",
+      "Send reminder (16 ms)",
+      "Reminder log row (5 ms)",
       "Log reminder (6 ms)"
     ],
     "outcome": {
@@ -4109,20 +4109,20 @@
     }
   },
   {
-    "execution_id": "380",
+    "execution_id": "1100",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:54.986Z",
+    "started": "2026-12-07T01:26:04.584Z",
     "node_ms": 37,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (2 ms)",
-      "What is due today (8 ms)",
+      "Clock (4 ms)",
+      "Open invoices (16 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)",
       "Reminder or digest? (3 ms)",
-      "Send digest (5 ms)"
+      "Send digest (4 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-16",
@@ -4131,25 +4131,25 @@
     }
   },
   {
-    "execution_id": "381",
+    "execution_id": "1101",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.049Z",
-    "node_ms": 67,
+    "started": "2026-12-07T01:26:04.641Z",
+    "node_ms": 72,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (5 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (6 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
+      "Payment record (6 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (26 ms)"
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_5a77ee377fe367f256f72280",
@@ -4159,18 +4159,18 @@
     }
   },
   {
-    "execution_id": "382",
+    "execution_id": "1102",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.235Z",
-    "node_ms": 35,
+    "started": "2026-12-07T01:26:04.840Z",
+    "node_ms": 27,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (9 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (5 ms)",
+      "Open invoices (12 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-17",
@@ -4179,25 +4179,25 @@
     }
   },
   {
-    "execution_id": "383",
+    "execution_id": "1103",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.289Z",
-    "node_ms": 110,
+    "started": "2026-12-07T01:26:04.887Z",
+    "node_ms": 111,
     "path": [
       "POST /stripe (1 ms)",
-      "Verify Stripe signature (11 ms)",
+      "Verify Stripe signature (14 ms)",
       "Signed by Stripe? (5 ms)",
-      "Seen this event? (29 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (7 ms)",
+      "Seen this event? (27 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (10 ms)",
       "Already processed? (1 ms)",
-      "Payment record (6 ms)",
-      "Store the event (7 ms)",
-      "200: received (2 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (30 ms)"
+      "Payment record (5 ms)",
+      "Store the event (8 ms)",
+      "200: received (1 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (26 ms)"
     ],
     "outcome": {
       "event_id": "evt_892bad528a850be7a7856918",
@@ -4207,25 +4207,25 @@
     }
   },
   {
-    "execution_id": "384",
+    "execution_id": "1104",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.519Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:26:05.122Z",
+    "node_ms": 84,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
+      "Verify Stripe signature (8 ms)",
+      "Signed by Stripe? (1 ms)",
+      "Seen this event? (13 ms)",
       "Find the invoice (11 ms)",
       "Decide (5 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (4 ms)",
-      "Store the event (9 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "Already processed? (0 ms)",
+      "Payment record (5 ms)",
+      "Store the event (10 ms)",
+      "200: received (2 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_e1622df7523a1d786b5fa46d",
@@ -4235,18 +4235,18 @@
     }
   },
   {
-    "execution_id": "385",
+    "execution_id": "1105",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.723Z",
+    "started": "2026-12-07T01:26:05.334Z",
     "node_ms": 29,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (11 ms)",
+      "Clock (5 ms)",
+      "Open invoices (13 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-18",
@@ -4255,25 +4255,25 @@
     }
   },
   {
-    "execution_id": "386",
+    "execution_id": "1106",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.787Z",
-    "node_ms": 81,
+    "started": "2026-12-07T01:26:05.382Z",
+    "node_ms": 73,
     "path": [
-      "POST /stripe (0 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (14 ms)",
+      "POST /stripe (1 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (7 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
       "Store the event (7 ms)",
-      "200: received (2 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (28 ms)"
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_b959e823c9682bd17beeecd8",
@@ -4283,16 +4283,16 @@
     }
   },
   {
-    "execution_id": "387",
+    "execution_id": "1107",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:55.996Z",
-    "node_ms": 30,
+    "started": "2026-12-07T01:26:05.580Z",
+    "node_ms": 26,
     "path": [
       "POST /reminders (0 ms)",
       "Clock (6 ms)",
-      "Open invoices (13 ms)",
+      "Open invoices (9 ms)",
       "Reminder log (4 ms)",
       "What is due today (7 ms)"
     ],
@@ -4303,25 +4303,25 @@
     }
   },
   {
-    "execution_id": "388",
+    "execution_id": "1108",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.045Z",
-    "node_ms": 76,
+    "started": "2026-12-07T01:26:05.626Z",
+    "node_ms": 82,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (13 ms)",
+      "Find the invoice (14 ms)",
       "Decide (6 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (3 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
       "Store the event (8 ms)",
       "200: received (2 ms)",
-      "What happened? (4 ms)",
-      "Mark invoice paid (27 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_b2d1dbd0ee41c5f476f627bb",
@@ -4331,18 +4331,18 @@
     }
   },
   {
-    "execution_id": "389",
+    "execution_id": "1109",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.251Z",
-    "node_ms": 36,
+    "started": "2026-12-07T01:26:05.841Z",
+    "node_ms": 40,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (11 ms)",
-      "Open invoices (14 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (8 ms)"
+      "Clock (5 ms)",
+      "Open invoices (19 ms)",
+      "Reminder log (9 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-20",
@@ -4351,16 +4351,16 @@
     }
   },
   {
-    "execution_id": "390",
+    "execution_id": "1110",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.309Z",
-    "node_ms": 27,
+    "started": "2026-12-07T01:26:05.908Z",
+    "node_ms": 28,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (11 ms)",
+      "Clock (7 ms)",
+      "Open invoices (10 ms)",
       "Reminder log (3 ms)",
       "What is due today (8 ms)"
     ],
@@ -4371,25 +4371,25 @@
     }
   },
   {
-    "execution_id": "391",
+    "execution_id": "1111",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.359Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:26:05.956Z",
+    "node_ms": 74,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (10 ms)",
+      "Verify Stripe signature (8 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (9 ms)",
-      "Decide (5 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
       "Payment record (3 ms)",
       "Store the event (8 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_a78ef71664eeeef10c5b62a7",
@@ -4399,25 +4399,25 @@
     }
   },
   {
-    "execution_id": "392",
+    "execution_id": "1112",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.560Z",
+    "started": "2026-12-07T01:26:06.157Z",
     "node_ms": 73,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (13 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (3 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (4 ms)",
+      "Store the event (6 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_266742ff57cb1b29a2ae5ca8",
@@ -4427,23 +4427,23 @@
     }
   },
   {
-    "execution_id": "393",
+    "execution_id": "1113",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.760Z",
-    "node_ms": 76,
+    "started": "2026-12-07T01:26:06.347Z",
+    "node_ms": 78,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
       "Seen this event? (13 ms)",
       "Find the invoice (8 ms)",
-      "Decide (4 ms)",
-      "Already processed? (0 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (8 ms)",
-      "200: received (2 ms)",
+      "Store the event (10 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
       "Mark invoice paid (24 ms)"
     ],
@@ -4455,18 +4455,18 @@
     }
   },
   {
-    "execution_id": "394",
+    "execution_id": "1114",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:56.961Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:26:06.548Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (15 ms)",
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (4 ms)",
-      "What is due today (7 ms)"
+      "What is due today (10 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-22",
@@ -4475,22 +4475,22 @@
     }
   },
   {
-    "execution_id": "395",
+    "execution_id": "1115",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.015Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:26:06.599Z",
+    "node_ms": 58,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (18 ms)",
-      "Reminder log (8 ms)",
-      "What is due today (13 ms)",
-      "Reminder or digest? (3 ms)",
-      "Send reminder (7 ms)",
+      "Clock (6 ms)",
+      "Open invoices (13 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (9 ms)",
+      "Reminder or digest? (4 ms)",
+      "Send reminder (8 ms)",
       "Reminder log row (5 ms)",
-      "Log reminder (12 ms)",
+      "Log reminder (6 ms)",
       "Send digest (4 ms)"
     ],
     "outcome": {
@@ -4503,25 +4503,25 @@
     }
   },
   {
-    "execution_id": "396",
+    "execution_id": "1116",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.111Z",
-    "node_ms": 69,
+    "started": "2026-12-07T01:26:06.682Z",
+    "node_ms": 63,
     "path": [
       "POST /stripe (0 ms)",
       "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (7 ms)",
+      "Find the invoice (5 ms)",
       "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (7 ms)",
+      "Payment record (4 ms)",
       "Store the event (7 ms)",
       "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_c53ca3462c2ce784afc99973",
@@ -4531,11 +4531,11 @@
     }
   },
   {
-    "execution_id": "397",
+    "execution_id": "1117",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.305Z",
+    "started": "2026-12-07T01:26:06.872Z",
     "node_ms": 21,
     "path": [
       "POST /reminders (0 ms)",
@@ -4551,25 +4551,25 @@
     }
   },
   {
-    "execution_id": "398",
+    "execution_id": "1118",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.347Z",
-    "node_ms": 74,
+    "started": "2026-12-07T01:26:06.913Z",
+    "node_ms": 75,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (10 ms)",
-      "Find the invoice (7 ms)",
-      "Decide (5 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (1 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (6 ms)",
       "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (11 ms)",
-      "200: received (1 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (21 ms)"
+      "Mark invoice paid (23 ms)"
     ],
     "outcome": {
       "event_id": "evt_9d82c68c6f8c8af46c4191ae",
@@ -4579,25 +4579,25 @@
     }
   },
   {
-    "execution_id": "399",
+    "execution_id": "1119",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.549Z",
-    "node_ms": 71,
+    "started": "2026-12-07T01:26:07.109Z",
+    "node_ms": 69,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (9 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (8 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (9 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
+      "Payment record (4 ms)",
       "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (20 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_9ed1bf4e658b7cc7ddbae102",
@@ -4607,25 +4607,25 @@
     }
   },
   {
-    "execution_id": "400",
+    "execution_id": "1120",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.746Z",
-    "node_ms": 73,
+    "started": "2026-12-07T01:26:07.306Z",
+    "node_ms": 71,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
+      "Verify Stripe signature (9 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (15 ms)",
-      "Find the invoice (7 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (8 ms)",
       "Decide (5 ms)",
       "Already processed? (0 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
-      "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (23 ms)"
+      "Payment record (3 ms)",
+      "Store the event (9 ms)",
+      "200: received (2 ms)",
+      "What happened? (4 ms)",
+      "Mark invoice paid (20 ms)"
     ],
     "outcome": {
       "event_id": "evt_dc9dea25677c23b23f70c117",
@@ -4635,18 +4635,18 @@
     }
   },
   {
-    "execution_id": "401",
+    "execution_id": "1121",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:57.942Z",
-    "node_ms": 37,
+    "started": "2026-12-07T01:26:07.508Z",
+    "node_ms": 29,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (18 ms)",
+      "Clock (5 ms)",
+      "Open invoices (13 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-25",
@@ -4655,25 +4655,25 @@
     }
   },
   {
-    "execution_id": "402",
+    "execution_id": "1122",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.004Z",
-    "node_ms": 78,
+    "started": "2026-12-07T01:26:07.559Z",
+    "node_ms": 96,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (9 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (5 ms)",
-      "Already processed? (1 ms)",
-      "Payment record (8 ms)",
-      "Store the event (8 ms)",
-      "200: received (2 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (7 ms)",
+      "Decide (4 ms)",
+      "Already processed? (0 ms)",
+      "Payment record (5 ms)",
+      "Store the event (31 ms)",
+      "200: received (1 ms)",
       "What happened? (3 ms)",
-      "Mark invoice paid (24 ms)"
+      "Mark invoice paid (25 ms)"
     ],
     "outcome": {
       "event_id": "evt_fc72ef879fa34e37ea3e1cad",
@@ -4683,18 +4683,18 @@
     }
   },
   {
-    "execution_id": "403",
+    "execution_id": "1123",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.215Z",
-    "node_ms": 45,
+    "started": "2026-12-07T01:26:07.783Z",
+    "node_ms": 32,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (9 ms)",
-      "Open invoices (21 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (11 ms)"
+      "Clock (10 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (3 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-26",
@@ -4703,25 +4703,25 @@
     }
   },
   {
-    "execution_id": "404",
+    "execution_id": "1124",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.283Z",
-    "node_ms": 95,
+    "started": "2026-12-07T01:26:07.834Z",
+    "node_ms": 76,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (13 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
-      "Find the invoice (10 ms)",
-      "Decide (7 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (6 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (5 ms)",
-      "Store the event (10 ms)",
+      "Payment record (4 ms)",
+      "Store the event (7 ms)",
       "200: received (1 ms)",
-      "What happened? (5 ms)",
-      "Mark invoice paid (33 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (29 ms)"
     ],
     "outcome": {
       "event_id": "evt_e7993003a5e8e184f5e0ca27",
@@ -4731,18 +4731,18 @@
     }
   },
   {
-    "execution_id": "405",
+    "execution_id": "1125",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.527Z",
-    "node_ms": 55,
+    "started": "2026-12-07T01:26:08.029Z",
+    "node_ms": 28,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (10 ms)",
-      "Open invoices (26 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (13 ms)"
+      "POST /reminders (0 ms)",
+      "Clock (6 ms)",
+      "Open invoices (11 ms)",
+      "Reminder log (4 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-27",
@@ -4751,25 +4751,25 @@
     }
   },
   {
-    "execution_id": "406",
+    "execution_id": "1126",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.612Z",
-    "node_ms": 112,
+    "started": "2026-12-07T01:26:08.078Z",
+    "node_ms": 92,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (11 ms)",
-      "Signed by Stripe? (6 ms)",
-      "Seen this event? (15 ms)",
-      "Find the invoice (10 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (9 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (14 ms)",
+      "Find the invoice (16 ms)",
       "Decide (6 ms)",
       "Already processed? (1 ms)",
       "Payment record (5 ms)",
-      "Store the event (17 ms)",
+      "Store the event (9 ms)",
       "200: received (2 ms)",
-      "What happened? (5 ms)",
-      "Mark invoice paid (33 ms)"
+      "What happened? (3 ms)",
+      "Mark invoice paid (24 ms)"
     ],
     "outcome": {
       "event_id": "evt_7dfed61c940c2b9e8508d27b",
@@ -4779,18 +4779,18 @@
     }
   },
   {
-    "execution_id": "407",
+    "execution_id": "1127",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.860Z",
-    "node_ms": 32,
+    "started": "2026-12-07T01:26:08.291Z",
+    "node_ms": 35,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "Clock (5 ms)",
+      "Open invoices (18 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-28",
@@ -4799,25 +4799,25 @@
     }
   },
   {
-    "execution_id": "408",
+    "execution_id": "1128",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:58.920Z",
-    "node_ms": 131,
+    "started": "2026-12-07T01:26:08.347Z",
+    "node_ms": 70,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (12 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (15 ms)",
-      "Find the invoice (13 ms)",
-      "Decide (7 ms)",
-      "Already processed? (2 ms)",
-      "Payment record (5 ms)",
-      "Store the event (22 ms)",
-      "200: received (2 ms)",
-      "What happened? (10 ms)",
-      "Mark invoice paid (41 ms)"
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (3 ms)",
+      "Store the event (7 ms)",
+      "200: received (1 ms)",
+      "What happened? (3 ms)",
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_417206f8a3ded2763a2e6095",
@@ -4827,22 +4827,22 @@
     }
   },
   {
-    "execution_id": "409",
+    "execution_id": "1129",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.184Z",
-    "node_ms": 89,
+    "started": "2026-12-07T01:26:08.544Z",
+    "node_ms": 77,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (12 ms)",
+      "Verify Stripe signature (6 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (12 ms)",
-      "Find the invoice (6 ms)",
-      "Decide (7 ms)",
-      "Already processed? (2 ms)",
-      "Payment record (5 ms)",
-      "Store the event (10 ms)",
+      "Seen this event? (10 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (5 ms)",
+      "Already processed? (0 ms)",
+      "Payment record (4 ms)",
+      "Store the event (9 ms)",
       "200: received (2 ms)",
       "What happened? (4 ms)",
       "Mark invoice paid (27 ms)"
@@ -4855,18 +4855,18 @@
     }
   },
   {
-    "execution_id": "410",
+    "execution_id": "1130",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.405Z",
-    "node_ms": 28,
+    "started": "2026-12-07T01:26:08.750Z",
+    "node_ms": 29,
     "path": [
-      "POST /reminders (0 ms)",
-      "Clock (5 ms)",
-      "Open invoices (13 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (7 ms)"
+      "POST /reminders (1 ms)",
+      "Clock (4 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (6 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-29",
@@ -4875,25 +4875,25 @@
     }
   },
   {
-    "execution_id": "411",
+    "execution_id": "1131",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.466Z",
-    "node_ms": 91,
+    "started": "2026-12-07T01:26:08.799Z",
+    "node_ms": 98,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (14 ms)",
+      "Verify Stripe signature (7 ms)",
       "Signed by Stripe? (2 ms)",
-      "Seen this event? (8 ms)",
+      "Seen this event? (15 ms)",
       "Find the invoice (10 ms)",
-      "Decide (7 ms)",
-      "Already processed? (1 ms)",
+      "Decide (4 ms)",
+      "Already processed? (0 ms)",
       "Payment record (5 ms)",
-      "Store the event (10 ms)",
-      "200: received (1 ms)",
+      "Store the event (12 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (29 ms)"
+      "Mark invoice paid (37 ms)"
     ],
     "outcome": {
       "event_id": "evt_73df3d078dcfa213d01c96a1",
@@ -4903,25 +4903,25 @@
     }
   },
   {
-    "execution_id": "412",
+    "execution_id": "1132",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.695Z",
-    "node_ms": 70,
+    "started": "2026-12-07T01:26:09.021Z",
+    "node_ms": 69,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (6 ms)",
-      "Find the invoice (6 ms)",
-      "Decide (6 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (11 ms)",
+      "Find the invoice (8 ms)",
+      "Decide (4 ms)",
       "Already processed? (1 ms)",
-      "Payment record (7 ms)",
-      "Store the event (8 ms)",
+      "Payment record (4 ms)",
+      "Store the event (6 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
-      "Mark invoice paid (22 ms)"
+      "What happened? (4 ms)",
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_fdd14e89dbf167c108a79906",
@@ -4931,20 +4931,20 @@
     }
   },
   {
-    "execution_id": "413",
+    "execution_id": "1133",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.890Z",
-    "node_ms": 34,
+    "started": "2026-12-07T01:26:09.218Z",
+    "node_ms": 39,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (7 ms)",
-      "Open invoices (7 ms)",
-      "Reminder log (3 ms)",
-      "What is due today (9 ms)",
-      "Reminder or digest? (2 ms)",
-      "Send digest (6 ms)"
+      "Clock (6 ms)",
+      "Open invoices (10 ms)",
+      "Reminder log (2 ms)",
+      "What is due today (10 ms)",
+      "Reminder or digest? (4 ms)",
+      "Send digest (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-30",
@@ -4953,25 +4953,25 @@
     }
   },
   {
-    "execution_id": "414",
+    "execution_id": "1134",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:04:59.946Z",
-    "node_ms": 77,
+    "started": "2026-12-07T01:26:09.279Z",
+    "node_ms": 83,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (7 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (6 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (4 ms)",
-      "Store the event (8 ms)",
-      "200: received (1 ms)",
+      "Verify Stripe signature (7 ms)",
+      "Signed by Stripe? (3 ms)",
+      "Seen this event? (8 ms)",
+      "Find the invoice (9 ms)",
+      "Decide (7 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (5 ms)",
+      "Store the event (7 ms)",
+      "200: received (2 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (29 ms)"
+      "Mark invoice paid (30 ms)"
     ],
     "outcome": {
       "event_id": "evt_fd4d3f0905496f50535abe68",
@@ -4981,21 +4981,21 @@
     }
   },
   {
-    "execution_id": "415",
+    "execution_id": "1135",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.142Z",
-    "node_ms": 57,
+    "started": "2026-12-07T01:26:09.488Z",
+    "node_ms": 59,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (8 ms)",
-      "Open invoices (10 ms)",
+      "Clock (6 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (5 ms)",
-      "What is due today (9 ms)",
-      "Reminder or digest? (3 ms)",
-      "Send reminder (8 ms)",
-      "Reminder log row (6 ms)",
+      "What is due today (11 ms)",
+      "Reminder or digest? (4 ms)",
+      "Send reminder (9 ms)",
+      "Reminder log row (5 ms)",
       "Log reminder (8 ms)"
     ],
     "outcome": {
@@ -5008,24 +5008,24 @@
     }
   },
   {
-    "execution_id": "416",
+    "execution_id": "1136",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.218Z",
-    "node_ms": 81,
+    "started": "2026-12-07T01:26:09.567Z",
+    "node_ms": 79,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (6 ms)",
-      "Signed by Stripe? (3 ms)",
-      "Seen this event? (19 ms)",
-      "Find the invoice (10 ms)",
+      "Verify Stripe signature (5 ms)",
+      "Signed by Stripe? (1 ms)",
+      "Seen this event? (12 ms)",
+      "Find the invoice (12 ms)",
       "Decide (5 ms)",
       "Already processed? (1 ms)",
-      "Payment record (3 ms)",
-      "Store the event (9 ms)",
+      "Payment record (5 ms)",
+      "Store the event (11 ms)",
       "200: received (1 ms)",
-      "What happened? (3 ms)",
+      "What happened? (5 ms)",
       "Mark invoice paid (21 ms)"
     ],
     "outcome": {
@@ -5036,18 +5036,18 @@
     }
   },
   {
-    "execution_id": "417",
+    "execution_id": "1137",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.425Z",
-    "node_ms": 31,
+    "started": "2026-12-07T01:26:09.771Z",
+    "node_ms": 32,
     "path": [
-      "POST /reminders (1 ms)",
-      "Clock (6 ms)",
-      "Open invoices (11 ms)",
-      "Reminder log (4 ms)",
-      "What is due today (9 ms)"
+      "POST /reminders (0 ms)",
+      "Clock (5 ms)",
+      "Open invoices (14 ms)",
+      "Reminder log (5 ms)",
+      "What is due today (8 ms)"
     ],
     "outcome": {
       "as_of": "2026-12-02",
@@ -5056,25 +5056,25 @@
     }
   },
   {
-    "execution_id": "418",
+    "execution_id": "1138",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.483Z",
-    "node_ms": 72,
+    "started": "2026-12-07T01:26:09.827Z",
+    "node_ms": 66,
     "path": [
       "POST /stripe (0 ms)",
-      "Verify Stripe signature (8 ms)",
-      "Signed by Stripe? (2 ms)",
+      "Verify Stripe signature (5 ms)",
+      "Signed by Stripe? (1 ms)",
       "Seen this event? (9 ms)",
       "Find the invoice (8 ms)",
       "Decide (5 ms)",
-      "Already processed? (0 ms)",
-      "Payment record (4 ms)",
-      "Store the event (7 ms)",
+      "Already processed? (1 ms)",
+      "Payment record (3 ms)",
+      "Store the event (8 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (24 ms)"
+      "Mark invoice paid (21 ms)"
     ],
     "outcome": {
       "event_id": "evt_e4c856d036125dec4e3ca402",
@@ -5084,25 +5084,25 @@
     }
   },
   {
-    "execution_id": "419",
+    "execution_id": "1139",
     "workflow": "Stripe payments",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.682Z",
-    "node_ms": 74,
+    "started": "2026-12-07T01:26:10.021Z",
+    "node_ms": 75,
     "path": [
-      "POST /stripe (1 ms)",
-      "Verify Stripe signature (7 ms)",
-      "Signed by Stripe? (2 ms)",
-      "Seen this event? (11 ms)",
-      "Find the invoice (8 ms)",
-      "Decide (6 ms)",
-      "Already processed? (0 ms)",
+      "POST /stripe (0 ms)",
+      "Verify Stripe signature (6 ms)",
+      "Signed by Stripe? (4 ms)",
+      "Seen this event? (9 ms)",
+      "Find the invoice (10 ms)",
+      "Decide (5 ms)",
+      "Already processed? (1 ms)",
       "Payment record (4 ms)",
-      "Store the event (7 ms)",
+      "Store the event (9 ms)",
       "200: received (1 ms)",
       "What happened? (4 ms)",
-      "Mark invoice paid (23 ms)"
+      "Mark invoice paid (22 ms)"
     ],
     "outcome": {
       "event_id": "evt_91f825bc86179ee57454773d",
@@ -5112,18 +5112,18 @@
     }
   },
   {
-    "execution_id": "420",
+    "execution_id": "1140",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.880Z",
-    "node_ms": 33,
+    "started": "2026-12-07T01:26:10.219Z",
+    "node_ms": 30,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
+      "Clock (7 ms)",
       "Open invoices (12 ms)",
-      "Reminder log (5 ms)",
-      "What is due today (10 ms)"
+      "Reminder log (4 ms)",
+      "What is due today (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-12-03",
@@ -5132,18 +5132,18 @@
     }
   },
   {
-    "execution_id": "421",
+    "execution_id": "1141",
     "workflow": "Reminders",
     "status": "success",
     "mode": "webhook",
-    "started": "2026-12-07T01:05:00.938Z",
-    "node_ms": 26,
+    "started": "2026-12-07T01:26:10.270Z",
+    "node_ms": 29,
     "path": [
       "POST /reminders (0 ms)",
-      "Clock (6 ms)",
-      "Open invoices (8 ms)",
+      "Clock (5 ms)",
+      "Open invoices (11 ms)",
       "Reminder log (4 ms)",
-      "What is due today (8 ms)"
+      "What is due today (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-12-04",

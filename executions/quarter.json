@@ -3,7 +3,7 @@
     "from": "2026-09-01",
     "to": "2026-12-04",
     "days": 95,
-    "seconds": 43
+    "seconds": 42
   },
   "runs": [
     {
@@ -11,11 +11,11 @@
       "period": "2026-08",
       "response": 202,
       "status": "sent",
-      "run_id": "2026-08@2026-09-01#218",
+      "run_id": "2026-08@2026-09-01#938",
       "invoices": 36,
       "already_invoiced": 0,
       "decision": "approve",
-      "execution_id": "218",
+      "execution_id": "938",
       "execution_status": "success",
       "first_no": "MF-0001",
       "last_no": "MF-0036",
@@ -26,11 +26,11 @@
       "period": "2026-09",
       "response": 202,
       "status": "declined",
-      "run_id": "2026-09@2026-10-01#272",
+      "run_id": "2026-09@2026-10-01#992",
       "invoices": 36,
       "already_invoiced": 0,
       "decision": "decline",
-      "execution_id": "272",
+      "execution_id": "992",
       "execution_status": "success",
       "first_no": "",
       "last_no": "",
@@ -41,11 +41,11 @@
       "period": "2026-09",
       "response": 202,
       "status": "sent",
-      "run_id": "2026-09@2026-10-02#275",
+      "run_id": "2026-09@2026-10-02#995",
       "invoices": 37,
       "already_invoiced": 0,
       "decision": "approve",
-      "execution_id": "275",
+      "execution_id": "995",
       "execution_status": "success",
       "first_no": "MF-0037",
       "last_no": "MF-0073",
@@ -56,11 +56,11 @@
       "period": "2026-10",
       "response": 202,
       "status": "sent",
-      "run_id": "2026-10@2026-11-02#345",
+      "run_id": "2026-10@2026-11-02#1065",
       "invoices": 36,
       "already_invoiced": 0,
       "decision": "approve",
-      "execution_id": "345",
+      "execution_id": "1065",
       "execution_status": "success",
       "first_no": "MF-0074",
       "last_no": "MF-0109",
@@ -68,7 +68,7 @@
         {
           "client": "Canyon Row Coffee",
           "reasons": [
-            "row 158: row 158 repeats row 157"
+            "row 158: repeats row 157"
           ]
         },
         {
@@ -102,11 +102,11 @@
       "period": "2026-10",
       "response": 202,
       "status": "sent",
-      "run_id": "2026-10@2026-11-03#350",
+      "run_id": "2026-10@2026-11-03#1070",
       "invoices": 1,
       "already_invoiced": 36,
       "decision": "approve",
-      "execution_id": "350",
+      "execution_id": "1070",
       "execution_status": "success",
       "first_no": "MF-0110",
       "last_no": "MF-0110",
@@ -114,7 +114,7 @@
         {
           "client": "Canyon Row Coffee",
           "reasons": [
-            "row 158: row 158 repeats row 157"
+            "row 158: repeats row 157"
           ]
         },
         {
@@ -142,7 +142,7 @@
       "period": "2026-10",
       "response": 200,
       "status": "nothing_new",
-      "run_id": "2026-10@2026-11-04#357",
+      "run_id": "2026-10@2026-11-04#1077",
       "already_invoiced": 37,
       "first_no": "",
       "last_no": "",
@@ -150,7 +150,7 @@
         {
           "client": "Canyon Row Coffee",
           "reasons": [
-            "row 158: row 158 repeats row 157"
+            "row 158: repeats row 157"
           ]
         },
         {
@@ -178,7 +178,7 @@
       "period": "2026-10",
       "response": 200,
       "status": "nothing_new",
-      "run_id": "2026-10@2026-11-05#359",
+      "run_id": "2026-10@2026-11-05#1079",
       "already_invoiced": 37,
       "first_no": "",
       "last_no": "",
@@ -186,7 +186,7 @@
         {
           "client": "Canyon Row Coffee",
           "reasons": [
-            "row 158: row 158 repeats row 157"
+            "row 158: repeats row 157"
           ]
         },
         {
@@ -271,7 +271,7 @@
       "held": {
         "on": "2026-11-02",
         "client": "Canyon Row Coffee",
-        "reason": "row 158 repeats row 157"
+        "reason": "repeats row 157"
       }
     },
     {
