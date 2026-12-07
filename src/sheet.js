@@ -67,7 +67,7 @@ export function readSheet(rows, { clients, vatCodes }) {
     if (!vatCodes.has(vat_code)) problem(`VAT code ${vat_code || '(blank)'} is not in the VAT table`);
 
     const fingerprint = [key, description.toLowerCase(), r.qty, r.rate].join('|');
-    if (seen.has(fingerprint)) problem(`row ${row} repeats row ${seen.get(fingerprint)}`);
+    if (seen.has(fingerprint)) problem(`repeats row ${seen.get(fingerprint)}`);
     else seen.set(fingerprint, row);
 
     group.lines.push({ row, description, qty_milli, rate_cents, discount_bp, vat_code, sheet_total_cents, paid_cents });

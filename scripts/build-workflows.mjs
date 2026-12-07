@@ -157,6 +157,30 @@ const email = (name, position, { to, subject, html, attachments }, extra = {}) =
 const sticky = (content, position, width, height, color = 7) =>
   node(`Note ${seq + 1}`, 'n8n-nodes-base.stickyNote', 1, position, { content, width, height, color });
 
+const ROW = 640; // vertical distance between rows of one workflow
+const LANE = 200; // a branch sits this far below its row's main line
+
+/**
+ * Lays nodes out on a grid and puts a sticky note behind each row, so the
+ * canvas reads top to bottom in stages. spec: name -> [col, row, lane]
+ * (lane 0 = main line, 1 = branch below, -0.5 / 0.5 = stacked triggers).
+ */
+function layout(nodes, spec, bands) {
+  for (const n of nodes) {
+    const at = spec[n.name];
+    if (!at) throw new Error(`no position for ${n.name}`);
+    const [col, row, lane = 0] = at;
+    n.position = [col * X, row * ROW + lane * LANE];
+  }
+  const notes = bands.map(([row, fromCol, toCol, content, color = 7], i) => {
+    const top = row * ROW - 250;
+    const n = sticky(content, [fromCol * X - 90, top], (toCol - fromCol + 1) * X + 60, 250 + LANE + 140, color);
+    n.name = `Stage ${i + 1}`;
+    return n;
+  });
+  return [...notes, ...nodes];
+}
+
 function connect(...chain) {
   // connect('A', 'B', 'C') or connect(['IF', 1], 'X')
   const out = [];
@@ -185,8 +209,6 @@ const X = 240; // column width
 function invoiceRun() {
   seq = 0;
   const n = [
-    sticky('## Invoice run\nBills one month from the **billing_sheet** Data Table. Every row is checked, totals are computed in integer cents and tied to the sheet, rows that fail are **held with a reason**, and nothing is numbered or sent until finance approves one email.\n\nRe-running a month is safe: an invoice is keyed by client + month + stage, and keys already invoiced are skipped.', [-40, -420], 700, 300, 7),
-    sticky('### 1 · Start\nScheduled on the 1st at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}`. Only one run may wait for approval at a time.', [-40, -100], 700, 160, 5),
     schedule('1st of the month, 07:00', [0, 140], '0 7 1 * *'),
     webhook('POST /invoice-run', [0, 340], 'invoice-run', 'POST', 'responseNode'),
     code('Run settings', [X, 240], ['dates'], `
@@ -200,14 +222,12 @@ return [{ json: { run_id: \`\${period}@\${as_of}#\${$execution.id}\`, period, as
     ifNode('Another run waiting?', [3 * X, 240], `={{ $('Runs waiting for approval').all().some(i => i.json.run_id) }}`),
     respond('409: a run is waiting', [4 * X, 60], 409, `={{ { error: 'Run ' + $('Runs waiting for approval').all().find(i => i.json.run_id).json.run_id + ' is still waiting for approval. Approve or decline it first.' } }}`),
 
-    sticky('### 2 · Read\nThe month\'s sheet rows, the clients and VAT tables, what is already invoiced for the month, and the ECB rates for the run date (Frankfurter). The rates are locked: they are stored with the run and every number in it uses them.', [4 * X - 40, 380], 5 * X, 160, 5),
     dtGet('Billing sheet rows', [4 * X, 240], 'billing_sheet', [['period', `={{ $('Run settings').first().json.period }}`]]),
     dtGet('Clients', [5 * X, 240], 'clients', null),
     dtGet('VAT codes', [6 * X, 240], 'vat_codes', null),
     dtGet('Already invoiced', [7 * X, 240], 'invoices', [['period', `={{ $('Run settings').first().json.period }}`]]),
     http('Lock exchange rates (ECB)', [8 * X, 240], { method: 'GET', url: `={{ ($env.FX_API_URL || 'https://api.frankfurter.dev/v1') + '/' + $('Run settings').first().json.as_of + '?base=GBP&symbols=USD,EUR' }}` }, { executeOnce: true }),
 
-    sticky('### 3 · Check and price\n`src/plan.js`: validate every row, group into invoices, price lines and VAT in cents, tie each line to the sheet\'s own total, check card prepayments, skip keys already invoiced.', [9 * X - 40, 380], 2 * X + 80, 160, 5),
     code('Check and price', [9 * X, 240], ['config', 'plan'], `
 const rows = $('Billing sheet rows').all().map((i) => i.json).filter((r) => r.row !== undefined);
 const clients = $('Clients').all().map((i) => i.json).filter((r) => r.client_id);
@@ -230,7 +250,6 @@ function runRow(p, status) {
     dtInsert('Log run: nothing new', [12 * X, 60], 'runs'),
     respond('200: nothing new', [13 * X, 60], 200, `={{ { status: 'nothing_new', run_id: $json.run_id, held: $json.held_count, already_invoiced: $json.skipped_count } }}`),
 
-    sticky('### 4 · Ask finance\nOne email: counts and totals per currency, every held row with its reason, a link to all drafts in one PDF. **Approve** resumes this same execution; **Decline** ends it. No invoice has a number yet.', [11 * X - 40, 380], 5 * X + 80, 160, 5),
     code('Run record: awaiting approval', [11 * X, 240], [], `
 const p = $('Check and price').first().json;
 return [{ json: { run_id: p.run.run_id, period: p.run.period, as_of: p.run.as_of, status: 'awaiting_approval', new_count: p.invoices.length, held_count: p.held.length, skipped_count: p.skipped.length,
@@ -263,7 +282,6 @@ return [{ json: { subject: \`Approve \${plan.invoices.length} invoices for \${pl
     ifNode('Approved?', [17 * X, 240], '={{ $json.data?.approved === true }}'),
     dtUpdate('Log run: declined', [18 * X, 60], 'runs', [['run_id', `={{ $('Check and price').first().json.run.run_id }}`]], { status: `={{ $json.data?.approved === false ? 'declined' : 'expired' }}`, decided_at: '={{ $now.toISO() }}' }),
 
-    sticky('### 5 · Number, render, send\nNumbers are assigned **only here**, after approval, continuing from the highest number in the invoices table, so drafts, held rows and declined runs never leave gaps. Each invoice row stores the exact document it was rendered from.', [18 * X - 40, 380], 7 * X + 80, 160, 5),
     dtGet('Highest invoice number', [18 * X, 240], 'invoices', null, {}, { returnAll: false, limit: 1, orderBy: true, orderByColumn: 'number', orderByDirection: 'DESC' }),
     code('Number invoices', [19 * X, 240], ['config', 'numbering'], `
 const last = Number($('Highest invoice number').first().json.number ?? 0);
@@ -312,14 +330,54 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
   // "Run summary" must run once, after every invoice is marked.
   n.find((x) => x.name === 'Run summary').executeOnce = true;
   n.find((x) => x.name === 'Log run: sent').executeOnce = true;
-  return workflow('Invoice run · check, approve, number, send', n, links);
+  const at = {
+    '1st of the month, 07:00': [0, 0, -0.5],
+    'POST /invoice-run': [0, 0, 0.5],
+    'Run settings': [1, 0],
+    'Runs waiting for approval': [2, 0],
+    'Another run waiting?': [3, 0],
+    '409: a run is waiting': [4, 0, 1],
+    'Billing sheet rows': [4, 0],
+    Clients: [5, 0],
+    'VAT codes': [6, 0],
+    'Already invoiced': [7, 0],
+    'Lock exchange rates (ECB)': [8, 0],
+    'Check and price': [9, 0],
+    'Anything new to invoice?': [10, 0],
+    'Run record: nothing new': [11, 0, 1],
+    'Log run: nothing new': [12, 0, 1],
+    '200: nothing new': [13, 0, 1],
+    'Run record: awaiting approval': [0, 1],
+    'Log run: awaiting approval': [1, 1],
+    '202: waiting for approval': [2, 1],
+    'Render drafts (one PDF)': [3, 1],
+    'Approval email': [4, 1],
+    'Ask finance to approve': [5, 1],
+    'Approved?': [6, 1],
+    'Log run: declined': [7, 1, 1],
+    'Highest invoice number': [0, 2],
+    'Number invoices': [1, 2],
+    'Save invoices': [2, 2],
+    'Render invoice PDF': [3, 2],
+    'Invoice email': [4, 2],
+    'Email the client': [5, 2],
+    'Mark sent': [6, 2],
+    'Run summary': [7, 2],
+    'Log run: sent': [8, 2],
+  };
+  const bands = [
+    [0, 0, 13, '## 1 · Read and check\nOn the 1st at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}`. Reads the month\'s **billing_sheet** rows, the clients and VAT tables and what is already invoiced, locks the ECB exchange rates for the run, then `src/plan.js` checks every row, prices in integer cents, ties each line to the sheet\'s own total and **holds** any invoice with a problem, with the reason. Keys already invoiced (client + month + stage) are skipped, so a re-run never bills twice.'],
+    [1, 0, 7, '## 2 · Ask finance\nOne email: totals per currency, every held row and why, and all drafts in one PDF. **Approve** resumes this same execution; **Decline** ends it. Nothing has a number yet. Only one run can wait for approval at a time.'],
+    [2, 0, 8, '## 3 · Number, render, send\nNumbers are assigned only here, after approval, from the highest number already issued, so drafts, held rows and declined runs never leave a gap. Each invoice row keeps the exact document it was rendered from.'],
+  ];
+  const nodes = layout(n, at, bands);
+  return workflow('Invoice run · check, approve, number, send', nodes, links);
 }
 
 // ------------------------------------------------------------ 2. payments
 function payments() {
   seq = 100;
   const n = [
-    sticky('## Stripe payments\n`invoice.paid` events mark invoices paid. The signature is checked on the raw body (`src/stripe.js`), each event id is processed once, and the event is stored **before** the 200 goes back, so a failure after that point is never lost: it is in the payments table and the error workflow emails finance.\n\nAn amount or currency that does not match the invoice, or an unknown invoice number, marks nothing and emails finance.', [-40, -380], 760, 280, 7),
     webhook('POST /stripe', [0, 240], 'stripe/invoice-run', 'POST', 'responseNode', { rawBody: true }),
     code('Verify Stripe signature', [X, 240], ['stripe'], `
 const raw = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');
@@ -364,14 +422,33 @@ return [{ json: paymentAlertEmail($('Decide').first().json) }];
   ];
   // The switch reads the stored event, not the insert's output.
   n.find((x) => x.name === 'What happened?').parameters.rules.values.forEach((v) => (v.conditions.conditions[0].leftValue = `={{ $('Payment record').item.json.outcome }}`));
-  return workflow('Stripe payments · verify, record once, mark paid', n, links);
+  const at = {
+    'POST /stripe': [0, 0],
+    'Verify Stripe signature': [1, 0],
+    'Signed by Stripe?': [2, 0],
+    '400: bad signature': [3, 0, 1],
+    'Seen this event?': [3, 0],
+    'Find the invoice': [4, 0],
+    Decide: [5, 0],
+    'Already processed?': [6, 0],
+    '200: duplicate': [7, 0, 1],
+    'Payment record': [7, 0],
+    'Store the event': [8, 0],
+    '200: received': [9, 0],
+    'What happened?': [10, 0],
+    'Mark invoice paid': [11, 0],
+    'Payment alert': [11, 0, 1],
+    'Email finance': [12, 0, 1],
+  };
+  const bands = [[0, 0, 12, '## Stripe payments\n`invoice.paid` marks an invoice paid. The signature is checked on the raw body (`src/stripe.js`), each event id is handled once, and the event is stored **before** the 200 goes back, so nothing is lost if a later step fails. A wrong amount or currency, or an unknown invoice number, marks nothing and emails finance.']];
+  const nodes = layout(n, at, bands);
+  return workflow('Stripe payments · verify, record once, mark paid', nodes, links);
 }
 
 // ------------------------------------------------------------ 3. reminders
 function reminders() {
   seq = 200;
   const n = [
-    sticky('## Reminders and the Monday digest\nDaily at 08:00. Reminders at 7, 14 and 30 days past due (`src/reminders.js`): never the same stage twice for the same due date, only the latest stage if two are due at once, nothing once paid, and a moved due date starts the stages again. Mondays, finance gets the overdue list.\n\n`POST /webhook/reminders {"as_of":"2026-11-09"}` runs it for a given day.', [-40, -380], 760, 280, 7),
     schedule('Every day, 08:00', [0, 140], '0 8 * * *'),
     webhook('POST /reminders', [0, 340], 'reminders', 'POST', 'lastNode'),
     code('Clock', [X, 240], ['dates'], `
@@ -405,7 +482,22 @@ return $input.all().map((_, i) => ({ json: $('What is due today').itemMatching(i
     ...connect(['Reminder or digest?', 0], 'Send reminder', 'Reminder log row', 'Log reminder'),
     ...connect(['Reminder or digest?', 1], 'Send digest'),
   ];
-  return workflow('Reminders · 7, 14, 30 days past due, and the Monday digest', n, links);
+  const at = {
+    'Every day, 08:00': [0, 0, -0.5],
+    'POST /reminders': [0, 0, 0.5],
+    Clock: [1, 0],
+    'Open invoices': [2, 0],
+    'Reminder log': [3, 0],
+    'What is due today': [4, 0],
+    'Reminder or digest?': [5, 0],
+    'Send reminder': [6, 0],
+    'Reminder log row': [7, 0],
+    'Log reminder': [8, 0],
+    'Send digest': [6, 0, 1],
+  };
+  const bands = [[0, 0, 8, '## Reminders and the Monday digest\nDaily at 08:00, or `POST /webhook/reminders {"as_of":"2026-11-09"}`. Reminders at 7, 14 and 30 days past due (`src/reminders.js`): never the same stage twice for one due date, only the latest stage after downtime, nothing once paid, and a moved due date starts again. Mondays, finance gets the overdue list.']];
+  const nodes = layout(n, at, bands);
+  return workflow('Reminders · 7, 14, 30 days past due, and the Monday digest', nodes, links);
 }
 
 // ------------------------------------------------------------ 4. errors

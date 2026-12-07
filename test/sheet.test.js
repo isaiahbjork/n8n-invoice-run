@@ -22,7 +22,7 @@ test('each kind of bad row says what is wrong and where', () => {
 });
 
 test('a repeated row is caught, case-insensitively, wherever it sits', () => {
-  assert.deepEqual(reasons([row({ row: 7 }), row({ row: 3, description: 'design RETAINER' })]), ['7: row 7 repeats row 3']);
+  assert.deepEqual(reasons([row({ row: 7 }), row({ row: 3, description: 'design RETAINER' })]), ['7: repeats row 3']);
   // the same work in another month is not a repeat
   assert.deepEqual(reasons([row({ row: 3 }), row({ row: 7, period: '2026-11' })]), []);
 });
