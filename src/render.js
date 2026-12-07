@@ -240,7 +240,7 @@ export function approvalHtml(plan, draftsUrl) {
     held.length ? `<div style="font-weight:600;margin-top:10px">Held, not invoiced</div><table style="border-collapse:collapse;width:100%">${heldRows}</table>` : '',
     skipped.length ? `<p style="color:#7e8186;font-size:12px">${skipped.length} already invoiced on an earlier run, skipped.</p>` : '',
     `<p style="margin:12px 0 0"><a href="${esc(draftsUrl)}" style="color:#24493b;font-weight:600">Open all ${invoices.length + resend.length} drafts (PDF)</a></p>`,
-    `<p style="color:#7e8186;font-size:12px;margin:6px 0 0">Approving numbers these invoices and emails them to clients. Declining sends nothing and uses no numbers.</p>`,
+    `<p style="color:#7e8186;font-size:12px;margin:6px 0 0">Approve to number these invoices and email them to clients. Decline sends nothing and uses no numbers.</p>`,
     `</div>`,
   ].join('');
 }

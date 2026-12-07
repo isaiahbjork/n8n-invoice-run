@@ -18,8 +18,9 @@ const STAGE_ORDER = ['deposit', 'progress', 'final', 'retainer', 'adhoc', 'works
  * @param {any[]} input.vatCodes                           vat_codes table
  * @param {any[]} input.existing                           invoices table rows for the period
  * @param {import('./fx.js').RateLock} input.lock
+ * @param {any[]} [input.unsent]                         invoices from any month numbered by a failed run, never sent
  */
-export function planRun({ run, rows, clients, vatCodes, existing, lock }) {
+export function planRun({ run, rows, clients, vatCodes, existing, lock, unsent = [] }) {
   const clientMap = new Map(clients.map((c) => [String(c.client_id), c]));
   const vatMap = new Map(vatCodes.map((v) => [String(v.code), { ...v, rate_bp: Number(v.rate_bp) }]));
   const invoiced = new Map(existing.filter((e) => e.key).map((e) => [e.key, e]));
@@ -88,6 +89,14 @@ export function planRun({ run, rows, clients, vatCodes, existing, lock }) {
       paid_cents: prepaid ? paid_cents : 0,
     });
   }
+
+  // Invoices from any month that a failed run numbered but never sent go out on this run.
+  for (const u of unsent) {
+    if (!u.invoice_no || resend.some((r) => r.invoice_no === u.invoice_no)) continue;
+    const { id, createdAt, updatedAt, ...row } = u;
+    resend.push(row);
+  }
+  resend.sort((a, b) => Number(a.number) - Number(b.number));
 
   invoices.sort((a, b) => a.client_name.localeCompare(b.client_name) || STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage));
   held.sort((a, b) => a.client_name.localeCompare(b.client_name));

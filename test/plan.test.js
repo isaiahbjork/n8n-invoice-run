@@ -68,3 +68,10 @@ test('a row added or changed after the invoice went out is held, naming the invo
   const changed = planRun({ run, rows: [row({ rate: '4800.00', line_total: '4800.00' })], clients, vatCodes, existing, lock });
   assert.equal(changed.held[0].reasons[0].reason, 'changed after MF-0074 was issued; correct it with a credit note');
 });
+
+test('invoices from another month left unsent by a failed run go out on the next run', () => {
+  const unsent = [{ id: 3, key: 'C-002|2026-09|retainer', invoice_no: 'MF-0071', number: 71, status: 'numbered', doc: '{}' }];
+  const p = planRun({ run, rows: [row({})], clients, vatCodes, existing: [], lock, unsent });
+  assert.equal(p.invoices.length, 1);
+  assert.deepEqual(p.resend.map((r) => r.invoice_no), ['MF-0071']);
+});
