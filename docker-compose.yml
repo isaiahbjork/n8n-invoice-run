@@ -1,0 +1,29 @@
+# n8n + Mailpit for the invoice run. The PDF service runs on the host
+# (npm run pdf) because it reuses Playwright's Chromium; n8n reaches it at
+# host.docker.internal. scripts/up.sh starts the same thing with docker run.
+services:
+  n8n:
+    image: n8nio/n8n:3.4.4
+    container_name: invoice-run-n8n
+    ports: ["46678:5678"]
+    environment:
+      - GENERIC_TIMEZONE=Europe/London
+      - TZ=Europe/London
+      - WEBHOOK_URL=http://localhost:46678/
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - NODE_FUNCTION_ALLOW_BUILTIN=crypto
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - N8N_SECURE_COOKIE=false
+      - PDF_SERVICE_URL=http://host.docker.internal:46790
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-whsec_invoice_run_local_test_secret}
+      - FINANCE_EMAIL=${FINANCE_EMAIL:-finance@marlowfinch.test}
+      - INVOICE_FROM=Marlow Finch accounts <accounts@marlowfinch.test>
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["n8n_data:/home/node/.n8n"]
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: invoice-run-mailpit
+    ports: ["46725:8025"]
+volumes:
+  n8n_data:
