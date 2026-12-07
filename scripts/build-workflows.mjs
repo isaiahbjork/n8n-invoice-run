@@ -64,8 +64,17 @@ function code(name, position, modules, body, extra = {}) {
   return node(name, 'n8n-nodes-base.code', 2, position, mode ? { mode, jsCode } : { jsCode }, rest);
 }
 
-const webhook = (name, position, path, method, responseMode, options = {}, extra = {}) =>
-  node(name, 'n8n-nodes-base.webhook', 2.1, position, { httpMethod: method, path, responseMode, ...(responseMode === 'lastNode' ? { responseData: 'noData' } : {}), options }, { webhookId: `invoice-run-${path.replace(/\W+/g, '-')}`, ...extra });
+// Webhooks that start runs take a shared header token (an n8n Header Auth
+// credential, created by provision.mjs); Stripe's webhook is checked by signature instead.
+const webhook = (name, position, path, method, responseMode, options = {}, extra = {}, auth = false) =>
+  node(
+    name,
+    'n8n-nodes-base.webhook',
+    2.1,
+    position,
+    { httpMethod: method, path, ...(auth ? { authentication: 'headerAuth' } : {}), responseMode, ...(responseMode === 'lastNode' ? { responseData: 'noData' } : {}), options },
+    { webhookId: `invoice-run-${path.replace(/\W+/g, '-')}`, ...extra },
+  );
 
 const schedule = (name, position, cron) =>
   node(name, 'n8n-nodes-base.scheduleTrigger', 1.2, position, { rule: { interval: [{ field: 'cronExpression', expression: cron }] } });
@@ -128,7 +137,7 @@ function switchNode(name, position, expression, outputs) {
 const respond = (name, position, code, body) =>
   node(name, 'n8n-nodes-base.respondToWebhook', 1.4, position, { respondWith: 'json', responseBody: body, options: { responseCode: code } });
 
-function http(name, position, { method = 'POST', url, jsonBody, file }, extra = {}) {
+function http(name, position, { method = 'POST', url, jsonBody, file, pdf }, extra = {}) {
   return node(
     name,
     'n8n-nodes-base.httpRequest',
@@ -137,6 +146,7 @@ function http(name, position, { method = 'POST', url, jsonBody, file }, extra = 
     {
       method,
       url,
+      ...(pdf ? { sendHeaders: true, headerParameters: { parameters: [{ name: 'x-pdf-token', value: '={{ $env.PDF_TOKEN }}' }] } } : {}),
       ...(jsonBody ? { sendBody: true, specifyBody: 'json', jsonBody } : {}),
       options: { timeout: 60000, ...(file ? { response: { response: { responseFormat: 'file', outputPropertyName: file } } } : {}) },
     },
@@ -209,17 +219,26 @@ const X = 240; // column width
 function invoiceRun() {
   seq = 0;
   const n = [
-    schedule('1st of the month, 07:00', [0, 140], '0 7 1 * *'),
-    webhook('POST /invoice-run', [0, 340], 'invoice-run', 'POST', 'responseNode'),
+    schedule('First weekday, 07:00', [0, 140], '0 7 1-3 * *'),
+    webhook('POST /invoice-run', [0, 340], 'invoice-run', 'POST', 'responseNode', {}, {}, true),
     code('Run settings', [X, 240], ['dates'], `
 const body = $json.body ?? {};
-const as_of = assertDate(body.as_of ?? $now.setZone('Europe/London').toISODate());
+const today = $now.setZone('Europe/London').toISODate();
+const as_of = assertDate(body.as_of ?? today);
+if (as_of > today) throw new Error(\`as_of \${as_of} is after today (\${today}); a run can be dated today or earlier\`);
+// The schedule fires on the 1st to 3rd; only the first weekday of the month bills.
+if (!body.as_of && !isFirstWeekday(as_of)) return [];
 const period = body.period ?? previousPeriod(as_of);
 periodLabel(period); // throws on a bad period
 return [{ json: { run_id: \`\${period}@\${as_of}#\${$execution.id}\`, period, as_of, execution_id: String($execution.id) } }];
 `),
     dtGet('Runs waiting for approval', [2 * X, 240], 'runs', [['status', 'awaiting_approval']]),
     ifNode('Another run waiting?', [3 * X, 240], `={{ $('Runs waiting for approval').all().some(i => i.json.run_id) }}`),
+    email('Tell finance: run blocked', [4 * X, 60], {
+      to: `={{ $env.FINANCE_EMAIL || 'finance@marlowfinch.test' }}`,
+      subject: `={{ 'Billing run for ' + $('Run settings').first().json.period + ' did not start' }}`,
+      html: `={{ '<p>The billing run for ' + $('Run settings').first().json.period + ' did not start, because run <strong>' + $('Runs waiting for approval').all().find(i => i.json.run_id).json.run_id + '</strong> is still waiting for approval.</p><p>Approve or decline that run, then start this one again.</p>' }}`,
+    }),
     respond('409: a run is waiting', [4 * X, 60], 409, `={{ { error: 'Run ' + $('Runs waiting for approval').all().find(i => i.json.run_id).json.run_id + ' is still waiting for approval. Approve or decline it first.' } }}`),
 
     dtGet('Billing sheet rows', [4 * X, 240], 'billing_sheet', [['period', `={{ $('Run settings').first().json.period }}`]]),
@@ -237,12 +256,12 @@ const lock = lockRates($('Lock exchange rates (ECB)').first().json, CONFIG.curre
 const plan = planRun({ run: $('Run settings').first().json, rows, clients, vatCodes, existing, lock });
 return [{ json: plan }];
 `),
-    ifNode('Anything new to invoice?', [10 * X, 240], '={{ $json.invoices.length > 0 }}'),
+    ifNode('Anything new to invoice?', [10 * X, 240], '={{ $json.invoices.length + $json.resend.length > 0 }}'),
     code('Run record: nothing new', [11 * X, 60], ['money'], `
 const p = $('Check and price').first().json;
 return [{ json: runRow(p, 'nothing_new') }];
 function runRow(p, status) {
-  return { run_id: p.run.run_id, period: p.run.period, as_of: p.run.as_of, status, new_count: p.invoices.length, held_count: p.held.length, skipped_count: p.skipped.length,
+  return { run_id: p.run.run_id, period: p.run.period, as_of: p.run.as_of, status, new_count: p.invoices.length, resend_count: p.resend.length, held_count: p.held.length, skipped_count: p.skipped.length,
     base_total_cents: p.totals.base_cents, rate_date: p.run.lock.rate_date, rates: Object.entries(p.run.lock.rates).map(([c, r]) => c + ' ' + r).join(', '),
     held_json: JSON.stringify(p.held), first_no: '', last_no: '', decided_at: '', execution_id: p.run.execution_id };
 }
@@ -252,16 +271,17 @@ function runRow(p, status) {
 
     code('Run record: awaiting approval', [11 * X, 240], [], `
 const p = $('Check and price').first().json;
-return [{ json: { run_id: p.run.run_id, period: p.run.period, as_of: p.run.as_of, status: 'awaiting_approval', new_count: p.invoices.length, held_count: p.held.length, skipped_count: p.skipped.length,
+return [{ json: { run_id: p.run.run_id, period: p.run.period, as_of: p.run.as_of, status: 'awaiting_approval', new_count: p.invoices.length, resend_count: p.resend.length, held_count: p.held.length, skipped_count: p.skipped.length,
   base_total_cents: p.totals.base_cents, rate_date: p.run.lock.rate_date, rates: Object.entries(p.run.lock.rates).map(([c, r]) => c + ' ' + r).join(', '),
   held_json: JSON.stringify(p.held), first_no: '', last_no: '', decided_at: '', execution_id: p.run.execution_id } }];
 `),
     dtInsert('Log run: awaiting approval', [12 * X, 240], 'runs'),
-    respond('202: waiting for approval', [13 * X, 240], 202, `={{ { status: 'awaiting_approval', run_id: $json.run_id, invoices: $json.new_count, held: $json.held_count, already_invoiced: $json.skipped_count } }}`),
-    http('Render drafts (one PDF)', [14 * X, 240], { url: `={{ $env.PDF_SERVICE_URL + '/drafts' }}`, jsonBody: `={{ JSON.stringify({ run_id: $('Check and price').first().json.run.run_id, invoices: $('Check and price').first().json.invoices }) }}` }),
+    respond('202: waiting for approval', [13 * X, 240], 202, `={{ { status: 'awaiting_approval', run_id: $json.run_id, invoices: $json.new_count, unsent_from_earlier: $json.resend_count, held: $json.held_count, already_invoiced: $json.skipped_count } }}`),
+    http('Render drafts (one PDF)', [14 * X, 240], { pdf: true, url: `={{ $env.PDF_SERVICE_URL + '/drafts' }}`, jsonBody: `={{ JSON.stringify({ run_id: $('Check and price').first().json.run.run_id, invoices: [...$('Check and price').first().json.invoices, ...$('Check and price').first().json.resend.map((r) => JSON.parse(r.doc))] }) }}` }),
     code('Approval email', [15 * X, 240], ['render'], `
 const plan = $('Check and price').first().json;
-return [{ json: { subject: \`Approve \${plan.invoices.length} invoices for \${plan.run.period_label}\${plan.held.length ? \` (\${plan.held.length} held)\` : ''}\`, html: approvalHtml(plan, $json.url) } }];
+const count = plan.invoices.length + plan.resend.length;
+return [{ json: { subject: \`Approve \${count} invoice\${count === 1 ? '' : 's'} for \${plan.run.period_label}\${plan.held.length ? \` (\${plan.held.length} held)\` : ''}\`, html: approvalHtml(plan, $json.url) } }];
 `),
     node(
       'Ask finance to approve',
@@ -293,10 +313,18 @@ return assignNumbers(plan.invoices, last, CONFIG.invoicePrefix).map((inv) => ({
     net_cents: inv.net_cents, vat_cents: inv.vat_cents, total_cents: inv.total_cents, base_cents: inv.base_cents, rate_date: plan.run.lock.rate_date,
     status: 'numbered', paid_cents: inv.paid_cents, paid_on: inv.prepaid ? inv.issue_date : '', sent_at: '', doc: JSON.stringify(inv),
   },
-}));
+})).concat(plan.resend.map((row) => ({ json: row }))); // numbered on an earlier run, never sent: same number
 `),
-    dtInsert('Save invoices', [20 * X, 240], 'invoices'),
-    http('Render invoice PDF', [21 * X, 240], { url: `={{ $env.PDF_SERVICE_URL + '/render' }}`, jsonBody: `={{ JSON.stringify({ invoice: { ...JSON.parse($json.doc), invoice_no: $json.invoice_no } }) }}`, file: 'pdf' }),
+    node('Save invoices', 'n8n-nodes-base.dataTable', 1.1, [20 * X, 240], {
+      resource: 'row',
+      operation: 'upsert',
+      dataTableId: table('invoices'),
+      matchType: 'allConditions',
+      filters: conditions([['invoice_no', '={{ $json.invoice_no }}']]),
+      columns: { mappingMode: 'autoMapInputData', value: {}, matchingColumns: [], schema: [] },
+      options: {},
+    }),
+    http('Render invoice PDF', [21 * X, 240], { pdf: true, url: `={{ $env.PDF_SERVICE_URL + '/render' }}`, jsonBody: `={{ JSON.stringify({ invoice: { ...JSON.parse($json.doc), invoice_no: $json.invoice_no } }) }}`, file: 'pdf' }),
     code(
       'Invoice email',
       [22 * X, 240],
@@ -312,15 +340,15 @@ return { json: { invoice_no: row.invoice_no, to: row.email, subject, html, statu
     email('Email the client', [23 * X, 240], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}', attachments: 'pdf' }),
     dtUpdate('Mark sent', [24 * X, 240], 'invoices', [['invoice_no', `={{ $('Invoice email').item.json.invoice_no }}`]], { status: `={{ $('Invoice email').item.json.status }}`, sent_at: '={{ $now.toISO() }}' }),
     code('Run summary', [25 * X, 240], [], `
-const sent = $('Number invoices').all().map((i) => i.json);
+const sent = $('Number invoices').all().map((i) => i.json).sort((a, b) => a.number - b.number);
 return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no: sent[0].invoice_no, last_no: sent[sent.length - 1].invoice_no, sent: sent.length } }];
 `),
     dtUpdate('Log run: sent', [26 * X, 240], 'runs', [['run_id', '={{ $json.run_id }}']], { status: 'sent', first_no: '={{ $json.first_no }}', last_no: '={{ $json.last_no }}', decided_at: '={{ $now.toISO() }}' }),
   ];
   const links = [
-    ...connect('1st of the month, 07:00', 'Run settings'),
+    ...connect('First weekday, 07:00', 'Run settings'),
     ...connect('POST /invoice-run', 'Run settings', 'Runs waiting for approval', 'Another run waiting?'),
-    ...connect(['Another run waiting?', 0], '409: a run is waiting'),
+    ...connect(['Another run waiting?', 0], 'Tell finance: run blocked', '409: a run is waiting'),
     ...connect(['Another run waiting?', 1], 'Billing sheet rows', 'Clients', 'VAT codes', 'Already invoiced', 'Lock exchange rates (ECB)', 'Check and price', 'Anything new to invoice?'),
     ...connect(['Anything new to invoice?', 1], 'Run record: nothing new', 'Log run: nothing new', '200: nothing new'),
     ...connect(['Anything new to invoice?', 0], 'Run record: awaiting approval', 'Log run: awaiting approval', '202: waiting for approval', 'Render drafts (one PDF)', 'Approval email', 'Ask finance to approve', 'Approved?'),
@@ -331,12 +359,13 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
   n.find((x) => x.name === 'Run summary').executeOnce = true;
   n.find((x) => x.name === 'Log run: sent').executeOnce = true;
   const at = {
-    '1st of the month, 07:00': [0, 0, -0.5],
+    'First weekday, 07:00': [0, 0, -0.5],
     'POST /invoice-run': [0, 0, 0.5],
     'Run settings': [1, 0],
     'Runs waiting for approval': [2, 0],
     'Another run waiting?': [3, 0],
-    '409: a run is waiting': [4, 0, 1],
+    'Tell finance: run blocked': [4, 0, 1],
+    '409: a run is waiting': [5, 0, 1],
     'Billing sheet rows': [4, 0],
     Clients: [5, 0],
     'VAT codes': [6, 0],
@@ -366,7 +395,7 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
     'Log run: sent': [8, 2],
   };
   const bands = [
-    [0, 0, 13, '## 1 · Read and check\nOn the 1st at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}`. Reads the month\'s **billing_sheet** rows, the clients and VAT tables and what is already invoiced, locks the ECB exchange rates for the run, then `src/plan.js` checks every row, prices in integer cents, ties each line to the sheet\'s own total and **holds** any invoice with a problem, with the reason. Keys already invoiced (client + month + stage) are skipped, so a re-run never bills twice.'],
+    [0, 0, 13, '## 1 · Read and check\nOn the first weekday of the month at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}` with the X-Run-Token header. Reads the month\'s **billing_sheet** rows, the clients and VAT tables and what is already invoiced, locks the ECB exchange rates for the run, then `src/plan.js` checks every row, prices in integer cents, ties each line to the sheet\'s own total and **holds** any invoice with a problem, with the reason. Keys already invoiced (client + month + stage) are skipped, so a re-run never bills twice.'],
     [1, 0, 7, '## 2 · Ask finance\nOne email: totals per currency, every held row and why, and all drafts in one PDF. **Approve** resumes this same execution; **Decline** ends it. Nothing has a number yet. Only one run can wait for approval at a time.'],
     [2, 0, 8, '## 3 · Number, render, send\nNumbers are assigned only here, after approval, from the highest number already issued, so drafts, held rows and declined runs never leave a gap. Each invoice row keeps the exact document it was rendered from.'],
   ];
@@ -450,9 +479,12 @@ function reminders() {
   seq = 200;
   const n = [
     schedule('Every day, 08:00', [0, 140], '0 8 * * *'),
-    webhook('POST /reminders', [0, 340], 'reminders', 'POST', 'lastNode'),
+    webhook('POST /reminders', [0, 340], 'reminders', 'POST', 'lastNode', {}, {}, true),
     code('Clock', [X, 240], ['dates'], `
-const as_of = assertDate($json.body?.as_of ?? $now.setZone('Europe/London').toISODate());
+const today = $now.setZone('Europe/London').toISODate();
+const as_of = assertDate($json.body?.as_of ?? today);
+// A future date would send reminders early and mark stages as done.
+if (as_of > today) throw new Error(\`as_of \${as_of} is after today (\${today})\`);
 return [{ json: { as_of } }];
 `),
     dtGet('Open invoices', [2 * X, 240], 'invoices', [['status', 'sent']]),
@@ -495,7 +527,7 @@ return $input.all().map((_, i) => ({ json: $('What is due today').itemMatching(i
     'Log reminder': [8, 0],
     'Send digest': [6, 0, 1],
   };
-  const bands = [[0, 0, 8, '## Reminders and the Monday digest\nDaily at 08:00, or `POST /webhook/reminders {"as_of":"2026-11-09"}`. Reminders at 7, 14 and 30 days past due (`src/reminders.js`): never the same stage twice for one due date, only the latest stage after downtime, nothing once paid, and a moved due date starts again. Mondays, finance gets the overdue list.']];
+  const bands = [[0, 0, 8, '## Reminders and the Monday digest\nDaily at 08:00, or `POST /webhook/reminders {"as_of":"2026-11-09"}` with the X-Run-Token header. Reminders at 7, 14 and 30 days past due (`src/reminders.js`): never the same stage twice for one due date, only the latest stage after downtime, nothing once paid, and a moved due date starts again. Mondays, finance gets the overdue list.']];
   const nodes = layout(n, at, bands);
   return workflow('Reminders · 7, 14, 30 days past due, and the Monday digest', nodes, links);
 }
@@ -512,8 +544,10 @@ const msg = e.execution?.error?.message ?? 'no message';
 return [{ json: { subject: \`Invoice automation failed: \${e.workflow?.name} at "\${node}"\`, html: \`<p><strong>\${e.workflow?.name}</strong> stopped at <strong>\${node}</strong>.</p><p>\${String(msg).replace(/</g, '&lt;')}</p><p><a href="\${e.execution?.url ?? ''}">Open the execution</a></p>\` } }];
 `),
     email('Email finance', [2 * X, 0], { to: `={{ $env.FINANCE_EMAIL || 'finance@marlowfinch.test' }}`, subject: '={{ $json.subject }}', html: '={{ $json.html }}' }),
+    // A billing run that failed must not hold the "one run waiting" slot. No row matches for the other workflows.
+    dtUpdate('Mark the run failed', [3 * X, 0], 'runs', [['execution_id', `={{ String($('On any failure').first().json.execution.id) }}`]], { status: 'failed', decided_at: '={{ $now.toISO() }}' }),
   ];
-  return workflow('Invoice automation · error alerts', n, connect('On any failure', 'Alert', 'Email finance'));
+  return workflow('Invoice automation · error alerts', n, connect('On any failure', 'Alert', 'Email finance', 'Mark the run failed'));
 }
 
 const outputs = {

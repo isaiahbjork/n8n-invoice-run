@@ -9,7 +9,7 @@ export const TABLES = {
   vat_codes: { code: s, rate_bp: n, label: s, note: s },
   billing_sheet: { row: n, period: s, client_id: s, stage: s, description: s, qty: s, rate: s, vat_code: s, discount_pct: s, line_total: s, paid: s },
   // written by the workflows
-  runs: { run_id: s, period: s, as_of: s, status: s, new_count: n, held_count: n, skipped_count: n, base_total_cents: n, rate_date: s, rates: s, held_json: s, first_no: s, last_no: s, decided_at: s, execution_id: s },
+  runs: { run_id: s, period: s, as_of: s, status: s, new_count: n, resend_count: n, held_count: n, skipped_count: n, base_total_cents: n, rate_date: s, rates: s, held_json: s, first_no: s, last_no: s, decided_at: s, execution_id: s },
   invoices: {
     number: n, invoice_no: s, key: s, run_id: s, client_id: s, client_name: s, contact: s, email: s, currency: s, period: s, stage: s,
     issue_date: s, due_date: s, net_cents: n, vat_cents: n, total_cents: n, base_cents: n, rate_date: s, status: s, paid_cents: n, paid_on: s, sent_at: s, doc: s,
