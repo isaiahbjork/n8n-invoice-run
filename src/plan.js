@@ -27,13 +27,23 @@ export function planRun({ run, rows, clients, vatCodes, existing, lock }) {
   const invoices = [];
   const held = [];
   const skipped = [];
+  const resend = [];
 
   for (const group of readSheet(rows, { clients: clientMap, vatCodes: vatMap })) {
     const client = clientMap.get(group.client_id);
     const name = client?.name ?? group.client_id;
     const already = invoiced.get(group.key);
     if (already) {
-      skipped.push({ key: group.key, client_name: name, invoice_no: already.invoice_no });
+      if (already.status === 'numbered') {
+        // Approved and numbered on an earlier run, but never sent (that run failed
+        // after numbering). It goes out on this run with the same number.
+        const { id, createdAt, updatedAt, ...row } = already;
+        resend.push(row);
+        continue;
+      }
+      const changes = changedSince(group, already);
+      if (changes.length) held.push({ key: group.key, client_name: name, stage: group.stage, invoice_no: already.invoice_no, reasons: changes });
+      else skipped.push({ key: group.key, client_name: name, invoice_no: already.invoice_no });
       continue;
     }
     if (group.problems.length) {
@@ -92,8 +102,31 @@ export function planRun({ run, rows, clients, vatCodes, existing, lock }) {
   return {
     run: { ...run, period_label: periodLabel(run.period), lock },
     invoices,
+    resend,
     held,
     skipped,
     totals: { byCurrency, base_cents: invoices.reduce((a, i) => a + i.base_cents, 0), base: lock.base },
   };
+}
+
+/**
+ * Rows added to, or edited in, an invoice that has already gone out. They are
+ * never billed silently and never dropped silently: they are held, naming the
+ * invoice, for a person to bill on a new invoice or a credit note.
+ */
+function changedSince(group, issued) {
+  let lines = [];
+  try {
+    lines = JSON.parse(issued.doc || '{}').lines ?? [];
+  } catch {}
+  const byRow = new Map(lines.map((l) => [l.row, l]));
+  const reasons = [];
+  for (const l of group.lines) {
+    const was = byRow.get(l.row);
+    if (!was) reasons.push({ row: l.row, reason: `added after ${issued.invoice_no} was issued; bill it separately` });
+    else if (['description', 'qty_milli', 'rate_cents', 'discount_bp', 'vat_code'].some((k) => was[k] !== l[k])) {
+      reasons.push({ row: l.row, reason: `changed after ${issued.invoice_no} was issued; correct it with a credit note` });
+    }
+  }
+  return reasons;
 }

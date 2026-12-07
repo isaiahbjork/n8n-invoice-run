@@ -28,7 +28,8 @@ test('prices, dates and converts a clean month', () => {
 });
 
 test('keys already invoiced are skipped, so re-running a month is safe', () => {
-  const p = planRun({ run, rows: [row({})], clients, vatCodes, existing: [{ key: 'C-001|2026-10|retainer', invoice_no: 'MF-0012' }], lock });
+  const issued = planRun({ run, rows: [row({})], clients, vatCodes, existing: [], lock }).invoices[0];
+  const p = planRun({ run, rows: [row({})], clients, vatCodes, existing: [{ key: 'C-001|2026-10|retainer', invoice_no: 'MF-0012', status: 'sent', doc: JSON.stringify(issued) }], lock });
   assert.equal(p.invoices.length, 0);
   assert.deepEqual(p.skipped, [{ key: 'C-001|2026-10|retainer', client_name: 'Halden Optics Ltd', invoice_no: 'MF-0012' }]);
 });
@@ -47,4 +48,23 @@ test('a card prepayment must equal the invoice total', () => {
   const bad = planRun({ run, rows: workshop('1680.00'), clients, vatCodes, existing: [], lock });
   assert.equal(bad.invoices.length, 0);
   assert.equal(bad.held[0].reasons[0].reason, 'paid £1,680.00 by card, but the invoice comes to £1,728.00');
+});
+
+test('an invoice numbered but never sent goes out again with the same number', () => {
+  const existing = [{ id: 7, key: 'C-001|2026-10|retainer', invoice_no: 'MF-0110', number: 110, status: 'numbered', doc: '{}' }];
+  const p = planRun({ run, rows: [row({})], clients, vatCodes, existing, lock });
+  assert.equal(p.invoices.length, 0);
+  assert.deepEqual(p.resend.map((r) => [r.invoice_no, r.number, r.id]), [['MF-0110', 110, undefined]]);
+});
+
+test('a row added or changed after the invoice went out is held, naming the invoice', () => {
+  const issued = planRun({ run, rows: [row({})], clients, vatCodes, existing: [], lock }).invoices[0];
+  const existing = [{ key: issued.key, invoice_no: 'MF-0074', status: 'sent', doc: JSON.stringify(issued) }];
+  const same = planRun({ run, rows: [row({})], clients, vatCodes, existing, lock });
+  assert.equal(same.held.length, 0);
+  assert.equal(same.skipped.length, 1);
+  const added = planRun({ run, rows: [row({}), row({ row: 9, description: 'Late hours', qty: '4', rate: '95.00', line_total: '380.00' })], clients, vatCodes, existing, lock });
+  assert.deepEqual(added.held[0].reasons, [{ row: 9, reason: 'added after MF-0074 was issued; bill it separately' }]);
+  const changed = planRun({ run, rows: [row({ rate: '4800.00', line_total: '4800.00' })], clients, vatCodes, existing, lock });
+  assert.equal(changed.held[0].reasons[0].reason, 'changed after MF-0074 was issued; correct it with a credit note');
 });

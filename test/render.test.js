@@ -40,6 +40,6 @@ test('the approval body is one line, so n8n does not break it apart', () => {
   };
   const html = approvalHtml(plan, 'http://localhost:46790/drafts/r.pdf');
   assert.doesNotMatch(html, /\n/);
-  assert.match(html, /1 invoice ready, 1 held/);
+  assert.match(html, /1 new invoice ready, 1 held/);
   assert.match(html, /row 46: VAT code GB-20 is not in the VAT table/);
 });

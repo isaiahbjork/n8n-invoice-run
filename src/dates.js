@@ -44,3 +44,13 @@ export function formatDate(date) {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${d} ${months[m - 1]} ${y}`;
 }
+
+/** True on the first Monday-to-Friday day of the month: the run's schedule fires on the 1st to 3rd and only proceeds on this one. */
+export function isFirstWeekday(date) {
+  const d = Number(assertDate(date).slice(8, 10));
+  for (let day = 1; day <= d; day++) {
+    const wd = weekday(`${date.slice(0, 8)}${String(day).padStart(2, '0')}`);
+    if (wd !== 0 && wd !== 6) return day === d;
+  }
+  return false;
+}

@@ -216,6 +216,7 @@ export function paymentAlertEmail(p) {
  */
 export function approvalHtml(plan, draftsUrl) {
   const { run, invoices, held, skipped, totals } = plan;
+  const resend = plan.resend ?? [];
   const lock = run.lock;
   const s = 'text-align:left;font-size:13px;color:#2b2d30;line-height:1.5';
   const td = 'padding:4px 8px 4px 0;border-bottom:1px solid #eceef2;text-align:left;vertical-align:top';
@@ -232,12 +233,13 @@ export function approvalHtml(plan, draftsUrl) {
   return [
     `<div style="${s}">`,
     `<div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7e8186">Billing run &middot; ${esc(run.period_label)}</div>`,
-    `<div style="font-size:18px;font-weight:600;margin:4px 0 10px">${invoices.length} invoice${invoices.length === 1 ? '' : 's'} ready${held.length ? `, ${held.length} held` : ''}</div>`,
+    `<div style="font-size:18px;font-weight:600;margin:4px 0 10px">${invoices.length} new invoice${invoices.length === 1 ? '' : 's'} ready${held.length ? `, ${held.length} held` : ''}</div>`,
     `<table style="border-collapse:collapse;width:100%">${cur}<tr><td style="${td}"><strong>Total in ${totals.base}</strong></td><td style="${tdR}"><strong>${formatMoney(totals.base_cents, totals.base)}</strong></td></tr></table>`,
     `<p style="color:#7e8186;font-size:12px;margin:6px 0 12px">Rates locked for this run: 1 ${lock.base} = ${rates} (ECB, ${formatDate(lock.rate_date)}).</p>`,
+    resend.length ? `<p style="margin:10px 0 0">Plus ${resend.length} approved on an earlier run that did not go out; they keep their numbers: ${resend.map((r) => esc(r.invoice_no)).join(', ')}.</p>` : '',
     held.length ? `<div style="font-weight:600;margin-top:10px">Held, not invoiced</div><table style="border-collapse:collapse;width:100%">${heldRows}</table>` : '',
     skipped.length ? `<p style="color:#7e8186;font-size:12px">${skipped.length} already invoiced on an earlier run, skipped.</p>` : '',
-    `<p style="margin:12px 0 0"><a href="${esc(draftsUrl)}" style="color:#24493b;font-weight:600">Open all ${invoices.length} drafts (PDF)</a></p>`,
+    `<p style="margin:12px 0 0"><a href="${esc(draftsUrl)}" style="color:#24493b;font-weight:600">Open all ${invoices.length + resend.length} drafts (PDF)</a></p>`,
     `<p style="color:#7e8186;font-size:12px;margin:6px 0 0">Approving numbers these invoices and emails them to clients. Declining sends nothing and uses no numbers.</p>`,
     `</div>`,
   ].join('');
