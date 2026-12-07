@@ -23,7 +23,7 @@ What maps cleanly, what needs code, and what does not exist. Written against the
 |---|---|---|---|
 | Webhook with raw body | Webhooks > Custom webhook | Webhooks by Zapier > Catch Raw Hook | Use the raw-body variant in Zapier; the signature is over the exact bytes. |
 | **Verify Stripe signature** | A custom function or code module, or Make's Stripe > Watch Events (which handles it for you) | Code by Zapier, or Stripe > New Event trigger | The native Stripe triggers verify for you. With a generic webhook it **needs code** (`src/stripe.js`). |
-| Seen this event? / store the event | Data store > Get a record / Add a record | Zapier Tables > Find Record / Create Record | Clean. Zapier has no "answer the webhook now, keep working" step: the 200 goes back when the Zap finishes. |
+| Seen this event? / store the event | Data store > Get a record / Add a record | Zapier Tables > Find Record / Create Record | Clean. Zapier's Catch Hook answers 200 as soon as the request arrives, before any step runs, so a bad signature cannot be refused with a 400; the Zap can only stop. Make's webhook can reply with a status via Webhooks > Webhook response. |
 | Decide, mark paid, alert | Router, Data store update, email | Paths, Tables update, Gmail | Clean once the decision logic is a code step. |
 
 ## Reminders and the digest

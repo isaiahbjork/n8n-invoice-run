@@ -73,12 +73,12 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <p class="k">Open source · n8n 3.4.4 · recorded run</p>
 <h1>Invoices checked to the cent, approved, <em>sent and chased.</em></h1>
 <p class="lede">Four n8n workflows for monthly invoicing. A billing sheet goes in; every line is priced in integer cents and tied to the sheet; any invoice with a bad row is held, with the reason; finance approves one email; then each client gets a numbered PDF. Stripe payments mark invoices paid, and reminders go out at 7, 14 and 30 days.</p>
-<p class="cta"><a href="https://github.com/isaiahbjork/n8n-invoice-run">Code on GitHub</a><a href="#quarter">The recorded quarter</a><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/executions/executions.json">All 204 executions</a></p>
+<p class="cta"><a href="https://github.com/isaiahbjork/n8n-invoice-run">Code on GitHub</a><a href="#quarter">The recorded quarter</a><a href="https://github.com/isaiahbjork/n8n-invoice-run/blob/main/executions/executions.json">All 206 executions</a></p>
 <figure class="hero"><video src="media/demo.mp4" poster="media/demo.jpg" controls playsinline preload="none"></video>
-<figcaption>46 s · the October run in n8n and Mailpit, unedited apart from the cuts and captions</figcaption></figure>
+<figcaption>46 s · screen recording of the October run in n8n and Mailpit, with captions</figcaption></figure>
 <div class="stats">
 <div><b>110 invoices</b><span>MF-0001 to MF-0110: no gaps, none created twice over 3 re-runs</span></div>
-<div><b>148 of 148</b><span>invoiced lines tie to the billing sheet to the cent</span></div>
+<div><b>148 of 148</b><span>invoiced lines equal the sheet's own total, to the cent</span></div>
 <div><b>5 of 5</b><span>planted sheet errors held, each with the row and the reason</span></div>
 <div><b>25 of 25</b><span>reminders sent on the day they fell due; none after payment</span></div>
 </div>
@@ -94,7 +94,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <li><b>Saltmarsh Foods</b><span>row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00</span></li>
 <li><b>Tidewell Energy</b><span>row 46: VAT code GB-20 is not in the VAT table</span></li>
 </ul></div>
-<figure><img class="shot" src="media/approval.png" alt="The approval email in Mailpit: Billing run, October 2026. 36 invoices ready, 5 held. 9 in USD $76,265.00, 15 in GBP £87,449.76, 12 in EUR €65,829.50, total in GBP £199,301.77. Held, not invoiced, with five reasons. Open all 36 drafts. Decline and Approve and send buttons." loading="lazy"><figcaption>The October approval email, as it arrived in Mailpit</figcaption></figure>
+<figure><img class="shot" src="media/approval.png" alt="The approval email in Mailpit: Billing run, October 2026. 36 new invoices ready, 5 held. 9 in USD $76,265.00, 15 in GBP £87,449.76, 12 in EUR €65,829.50, total in GBP £199,301.77. Held, not invoiced, with five reasons. Open all 36 drafts. Decline and Approve and send buttons." loading="lazy"><figcaption>The October approval email, as it arrived in Mailpit</figcaption></figure>
 </section>
 
 <section class="split flip">
@@ -106,8 +106,8 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 
 <section>
 <p class="k">In n8n</p><h2>The whole run is <em>one execution.</em></h2>
-<p>Read the month, lock the rates, check and price, ask finance, wait for the click, number, render, send. The logic that matters is plain JavaScript in <code>src/</code>, unit-tested outside n8n and inlined into the Code nodes by a build script, so the exported workflow runs in any n8n with nothing extra installed.</p>
-<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Invoice run workflow in the n8n editor: three rows. Read and check, Ask finance, Number, render, send." loading="lazy"><figcaption>workflows/invoice-run.json in the n8n 3.4.4 editor, 33 nodes</figcaption></figure>
+<p>Read the month, lock the rates, check and price, ask finance, wait for the click, number, render, send. The logic that matters is plain JavaScript in <code>src/</code>, unit-tested outside n8n and inlined into the Code nodes by a build script, so the export needs no extra modules in a self-hosted n8n.</p>
+<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Invoice run workflow in the n8n editor: three rows. Read and check, Ask finance, Number, render, send." loading="lazy"><figcaption>workflows/invoice-run.json in the n8n 3.4.4 editor, 34 nodes</figcaption></figure>
 </section>
 
 <section id="quarter">
@@ -117,11 +117,12 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <thead><tr><th>Day</th><th>Month</th><th>What happened</th></tr></thead>
 <tbody>
 <tr><td class="d">1 Sep</td><td class="d">Aug</td><td>36 invoices approved and sent, MF-0001 to MF-0036</td></tr>
-<tr><td class="d">1 Oct</td><td class="d">Sep</td><td>Declined: a timesheet was missing. Nothing numbered.</td></tr>
+<tr><td class="d">1 Oct</td><td class="d">Sep</td><td>A second run started meanwhile is refused (409) and finance is told. Then declined: a timesheet was missing. Nothing numbered.</td></tr>
 <tr><td class="d">2 Oct</td><td class="d">Sep</td><td>Timesheet row added; 37 sent, MF-0037 to MF-0073</td></tr>
 <tr><td class="d">2 Nov</td><td class="d">Oct</td><td>36 sent, MF-0074 to MF-0109; 5 held</td></tr>
-<tr><td class="d">3 Nov</td><td class="d">Oct</td><td>Missing rate filled in; 1 sent, MF-0110. The other 4 stay held.</td></tr>
-<tr><td class="d">4, 5 Nov</td><td class="d">Oct</td><td>Nothing new: 0 invoices</td></tr>
+<tr><td class="d">3 Nov</td><td class="d">Oct</td><td>Missing rate filled in; MF-0110 approved and numbered, then the PDF service is stopped: the run fails, is marked failed, finance is emailed</td></tr>
+<tr><td class="d">4 Nov</td><td class="d">Oct</td><td>MF-0110 sent with the same number</td></tr>
+<tr><td class="d">5 Nov</td><td class="d">Oct</td><td>A row added to MF-0090, already sent, is held, not dropped. Nothing new.</td></tr>
 </tbody></table></div>
 <div class="three">
 <div class="scroll"><table><thead><tr><th>Stripe events</th><th class="n">#</th></tr></thead><tbody>
@@ -138,10 +139,11 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 </tbody></table></div>
 <div class="scroll"><table><thead><tr><th>Email sent</th><th class="n">#</th></tr></thead><tbody>
 <tr><td>Invoices and receipts</td><td class="n">110</td></tr>
-<tr><td>Approval requests</td><td class="n">5</td></tr>
+<tr><td>Approval requests</td><td class="n">6</td></tr>
 <tr><td>Reminders</td><td class="n">25</td></tr>
 <tr><td>Monday digests</td><td class="n">13</td></tr>
 <tr><td>Payment alerts</td><td class="n">2</td></tr>
+<tr><td>Run blocked, run failed</td><td class="n">2</td></tr>
 </tbody></table></div>
 </div>
 <p class="note">One client's due date moves after its first reminder, and its reminders start again from the new date. The quarter's calendar is simulated: each day is one execution with its date set. Names, figures and addresses are illustrative.</p>
@@ -150,10 +152,10 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <section>
 <p class="k">Why it's built this way</p><h2>Where invoicing <em>goes wrong,</em> handled in the flow</h2>
 <div class="why">
-<div><b>Cents, never floats</b><p>2.5 hours at £10.27 is £25.68. In floating point it rounds to £25.67. Every amount here is an integer.</p></div>
-<div><b>A bad row holds the whole invoice</b><p>Part of an invoice is still a wrong document. The reason names the row; fix the sheet and run the month again.</p></div>
-<div><b>Numbers after approval, in one place</b><p>Drafts, held rows and declined runs never take a number, so the sequence has no gaps.</p></div>
-<div><b>Re-runs are keyed</b><p>Client + month + stage. Run a month as often as you like; only what is new is invoiced.</p></div>
+<div><b>Integer cents</b><p>2.5 hours at £10.27 is £25.68. In floating point it rounds to £25.67. Every amount here is an integer.</p></div>
+<div><b>A bad row holds the whole invoice</b><p>The reason names the row. Fix the sheet and run the month again; only the fixed invoice goes out.</p></div>
+<div><b>Numbers after approval, in one place</b><p>Drafts, held rows and declined runs never take a number. A run that fails after numbering is finished by the next, with the same numbers.</p></div>
+<div><b>Re-runs are keyed</b><p>Client + month + stage. Run a month as often as you like; a row added to an invoice already sent is held, not dropped.</p></div>
 <div><b>Payments stored before the 200</b><p>Signature checked on the raw body, each event once, the event recorded before Stripe is told it arrived.</p></div>
 <div><b>Reminders keyed by due date</b><p>Never twice per stage, nothing once paid, and a moved due date starts the stages again.</p></div>
 </div>
