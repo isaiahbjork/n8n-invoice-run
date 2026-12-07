@@ -23,7 +23,8 @@ jobs:
   quarter:
     # The whole sample quarter through a real n8n 3.4.4 in Docker: 7 billing runs,
     # ~100 payment events and 95 days of reminders, then every check in play-quarter.mjs.
-    runs-on: ubuntu-latest
+    # Pinned to 24.04: Playwright 1.60's Chromium does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     needs: test
     steps:
       - uses: actions/checkout@v4
