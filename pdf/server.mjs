@@ -4,9 +4,12 @@
 //
 //   POST /render  { invoice }            -> application/pdf (also archived to out/invoices/)
 //   POST /drafts  { run_id, invoices[] } -> { url, pages }  one PDF of every draft, watermarked
-//   GET  /drafts/<file>.pdf, /invoices/<file>.pdf
+//   GET  /drafts/<run>-<random>.pdf      the approver's preview link (unguessable name)
 //   GET  /health
+// POST requests need the x-pdf-token header to equal PDF_TOKEN. Archived
+// invoices are files on disk, never served.
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +22,7 @@ const PORT = Number(process.env.PDF_PORT || 46790);
 const OUT = path.resolve(process.env.PDF_OUT_DIR || path.join(here, '..', 'out'));
 const PUBLIC_URL = process.env.PDF_PUBLIC_URL || `http://localhost:${PORT}`;
 const MAX_BODY = 5 * 1024 * 1024;
+const TOKEN = process.env.PDF_TOKEN || '';
 
 const font = (family, file) =>
   `@font-face { font-family: ${family}; font-weight: 100 900; font-style: normal; src: url(data:font/woff2;base64,${fs.readFileSync(path.join(here, 'fonts', file)).toString('base64')}) format('woff2'); }`;
@@ -79,6 +83,7 @@ export const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, PUBLIC_URL);
     if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true });
+    if (req.method === 'POST' && (!TOKEN || req.headers['x-pdf-token'] !== TOKEN)) return send(res, 401, { error: 'missing or wrong x-pdf-token' });
 
     if (req.method === 'POST' && url.pathname === '/render') {
       const { invoice } = await readJson(req);
@@ -96,13 +101,13 @@ export const server = http.createServer(async (req, res) => {
       if (!run_id || !Array.isArray(invoices) || !invoices.length) throw Object.assign(new Error('need run_id and a non-empty invoices array'), { status: 422 });
       invoices.forEach(checkInvoice);
       const pdf = await toPdf(draftPackHtml(invoices, CONFIG.firm, FONT_CSS));
-      const file = `${safeName(run_id)}.pdf`;
+      const file = `${safeName(run_id)}-${crypto.randomBytes(12).toString('hex')}.pdf`;
       fs.mkdirSync(path.join(OUT, 'drafts'), { recursive: true });
       fs.writeFileSync(path.join(OUT, 'drafts', file), pdf);
       return send(res, 200, { url: `${PUBLIC_URL}/drafts/${file}`, pages: invoices.length });
     }
 
-    const m = req.method === 'GET' && url.pathname.match(/^\/(drafts|invoices)\/([A-Za-z0-9._-]+\.pdf)$/);
+    const m = req.method === 'GET' && url.pathname.match(/^\/(drafts)\/([A-Za-z0-9._-]+-[0-9a-f]{24}\.pdf)$/);
     if (m) {
       const file = path.join(OUT, m[1], m[2]);
       if (!fs.existsSync(file)) return send(res, 404, { error: 'not found' });
