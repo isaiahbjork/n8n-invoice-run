@@ -12,7 +12,8 @@
     {
       "on": "2026-10-01",
       "period": "2026-09",
-      "decision": "decline"
+      "decision": "decline",
+      "also": "start a second run while this one waits (expect 409)"
     },
     {
       "on": "2026-10-02",
@@ -47,6 +48,7 @@
       "on": "2026-11-03",
       "period": "2026-10",
       "decision": "approve",
+      "pdf_outage": true,
       "before": [
         {
           "action": "update",
@@ -67,7 +69,26 @@
     {
       "on": "2026-11-05",
       "period": "2026-10",
-      "decision": "approve"
+      "decision": "approve",
+      "before": [
+        {
+          "action": "insert",
+          "row": {
+            "row": 160,
+            "period": "2026-10",
+            "client_id": "C-001",
+            "stage": "retainer",
+            "description": "Additional design hours (late timesheet)",
+            "qty": "4",
+            "rate": "95.00",
+            "vat_code": "GB-STD",
+            "discount_pct": "",
+            "line_total": "380.00",
+            "paid": ""
+          },
+          "note": "a late row for an October invoice already sent"
+        }
+      ]
     }
   ],
   "planted": [

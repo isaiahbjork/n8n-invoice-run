@@ -7,8 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lineNet } from '../src/totals.js';
-import { toCents, toMilli, toBasisPoints } from '../src/money.js';
+import { toCents } from '../src/money.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = (f) => path.join(root, 'data', f);
@@ -121,10 +120,13 @@ function add(c, period, stage, description, qty, rate, extra = {}) {
   rows.push(r);
   return r;
 }
+// The sheet's own line total, worked the way a spreadsheet does it:
+// =ROUND(qty * rate * (1 - discount / 100), 2), floating point with decimal
+// rounding. Independent of src/totals.js, which the run checks it against.
 function sheetTotal(r) {
   if (!r.rate) return '';
-  const cents = lineNet({ qty_milli: toMilli(r.qty), rate_cents: toCents(r.rate), discount_bp: toBasisPoints(r.discount_pct) ?? 0 });
-  return (cents / 100).toFixed(2);
+  const x = Number(r.qty) * Number(r.rate) * (1 - Number(r.discount_pct || 0) / 100);
+  return (Math.round(Number((x * 100).toFixed(6))) / 100).toFixed(2);
 }
 
 const PERIODS = ['2026-08', '2026-09', '2026-10'];
@@ -216,18 +218,25 @@ lateRow.line_total = sheetTotal(lateRow);
 // Make sure the late client has nothing else billed in September, so the row creates its own invoice.
 for (let i = rows.length - 1; i >= 0; i--) if (rows[i].period === '2026-09' && rows[i].client_id === lateClient.client_id) rows.splice(i, 1);
 
+// A row added in November to an October invoice that has already gone out.
+const halden = byName('Halden Optics Ltd');
+const addedRow = { row: rowNo++, period: '2026-10', client_id: halden.client_id, stage: 'retainer', description: 'Additional design hours (late timesheet)', qty: '4', rate: HOUR.GBP, vat_code: 'GB-STD', discount_pct: '', line_total: '', paid: '' };
+addedRow.line_total = sheetTotal(addedRow);
+
 // --------------------------------------------------------------- timeline
 // Billing runs. The September run is declined (a timesheet is missing), the
 // timesheet is added, and the run is repeated the next morning. October is
 // re-run three times: once after fixing the missing rate, then twice more.
+// On 3 Nov the PDF service is stopped after the approval email goes out, so that
+// run fails after numbering MF-0110; the next run sends MF-0110 with the same number.
 const runs = [
   { on: '2026-09-01', period: '2026-08', decision: 'approve' },
-  { on: '2026-10-01', period: '2026-09', decision: 'decline' },
+  { on: '2026-10-01', period: '2026-09', decision: 'decline', also: 'start a second run while this one waits (expect 409)' },
   { on: '2026-10-02', period: '2026-09', decision: 'approve', before: [{ action: 'insert', row: lateRow, note: 'late timesheet added' }] },
   { on: '2026-11-02', period: '2026-10', decision: 'approve' },
-  { on: '2026-11-03', period: '2026-10', decision: 'approve', before: [{ action: 'update', row: planted[0].row, set: planted[0].fix, note: 'missing rate filled in' }] },
+  { on: '2026-11-03', period: '2026-10', decision: 'approve', pdf_outage: true, before: [{ action: 'update', row: planted[0].row, set: planted[0].fix, note: 'missing rate filled in' }] },
   { on: '2026-11-04', period: '2026-10', decision: 'approve' },
-  { on: '2026-11-05', period: '2026-10', decision: 'approve' },
+  { on: '2026-11-05', period: '2026-10', decision: 'approve', before: [{ action: 'insert', row: addedRow, note: 'a late row for an October invoice already sent' }] },
 ];
 
 // When each client pays, relative to the due date (days). Drawn once per

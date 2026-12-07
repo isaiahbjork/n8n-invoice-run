@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { root, env } from './lib/env.mjs';
 import { api, login, tables, mail, settle, N8N } from './lib/n8n.mjs';
 import { signPayload } from '../src/stripe.js';
@@ -32,6 +33,7 @@ const BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36
 const quarter = JSON.parse(fs.readFileSync(path.join(root, 'data', 'quarter.json'), 'utf8'));
 const ids = JSON.parse(fs.readFileSync(path.join(root, 'out', 'workflow-ids.json'), 'utf8'));
 const secret = env.STRIPE_WEBHOOK_SECRET;
+const RUN = { 'x-run-token': env.RUN_WEBHOOK_TOKEN };
 const t0 = Date.now();
 
 await login();
@@ -58,20 +60,41 @@ async function waitIdle(workflowId) {
   throw new Error(`workflow ${workflowId} still running`);
 }
 
-async function decide(executionId, approve) {
+async function approvalLink(executionId, approve) {
   for (let i = 0; i < 100; i++) {
     for (const m of await mail.list('subject:Approve')) {
       const full = await mail.get(m.ID);
       const link = full.HTML.match(new RegExp(`href="([^"]*/webhook-waiting/${executionId}/[^"]*approved=${approve}[^"]*)"`));
-      if (link) {
-        const r = await fetch(link[1].replace(/&amp;/g, '&'), { headers: { 'user-agent': BROWSER } });
-        if (!r.ok) throw new Error(`approval link answered ${r.status}`);
-        return settle(executionId, { timeoutMs: 180000 });
-      }
+      if (link) return link[1].replace(/&amp;/g, '&');
     }
     await new Promise((r) => setTimeout(r, 200));
   }
   throw new Error(`no approval email for execution ${executionId}`);
+}
+
+async function decide(executionId, approve, beforeClick) {
+  const link = await approvalLink(executionId, approve);
+  if (beforeClick) await beforeClick();
+  const r = await fetch(link, { headers: { 'user-agent': BROWSER } });
+  if (!r.ok) throw new Error(`approval link answered ${r.status}`);
+  return settle(executionId, { timeoutMs: 180000 });
+}
+
+// The PDF service runs on the host (scripts/up.sh starts it and writes its pid).
+const pidFile = path.join(root, 'out', 'pdf.pid');
+function stopPdf() {
+  process.kill(Number(fs.readFileSync(pidFile, 'utf8')), 'SIGTERM');
+}
+async function startPdf() {
+  const log = fs.openSync(path.join(root, 'out', 'pdf.log'), 'a');
+  const child = spawn(process.execPath, [path.join(root, 'pdf', 'server.mjs')], { detached: true, stdio: ['ignore', log, log], env: { ...process.env, PDF_PORT: env.PDF_PORT, PDF_TOKEN: env.PDF_TOKEN } });
+  child.unref();
+  fs.writeFileSync(pidFile, String(child.pid));
+  for (let i = 0; i < 100; i++) {
+    if (await fetch(`http://localhost:${env.PDF_PORT}/health`).then((r) => r.ok).catch(() => false)) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error('PDF service did not come back');
 }
 
 const eventId = (seed) => `evt_${crypto.createHash('sha256').update(seed).digest('hex').slice(0, 24)}`;
@@ -143,14 +166,33 @@ for (let day = from; day <= until; day = addDays(day, 1)) {
       if (edit.action === 'update') await dt.update('billing_sheet', { row: edit.row }, edit.set);
       say(day, `sheet: ${edit.note} (row ${edit.action === 'insert' ? edit.row.row : edit.row})`);
     }
-    const res = await hook('invoice-run', { period: run.period, as_of: day });
+    const res = await hook('invoice-run', { period: run.period, as_of: day }, RUN);
     const entry = { on: day, period: run.period, response: res.status, ...res.json };
     if (res.status === 202) {
       const executionId = res.json.run_id.split('#')[1];
-      const done = await decide(executionId, run.decision === 'approve');
+      if (run.also) {
+        // A second run while this one waits for approval: refused, and finance is told.
+        const second = await hook('invoice-run', { period: run.period, as_of: day }, RUN);
+        await waitIdle(ids.run);
+        entry.second_run = { response: second.status, ...second.json };
+        say(day, `second run while one waits: ${second.status} ${second.json?.error ?? ''}`);
+      }
+      // On the outage day the PDF service stops after the approval email has gone out.
+      const outage = run.pdf_outage
+        ? async () => {
+            stopPdf();
+            say(day, 'PDF service stopped before approval');
+          }
+        : undefined;
+      const done = await decide(executionId, run.decision === 'approve', outage);
       entry.decision = run.decision;
       entry.execution_id = executionId;
       entry.execution_status = done.status;
+      if (run.pdf_outage) {
+        await waitIdle(ids.error);
+        await startPdf();
+        say(day, `run execution ${done.status}; PDF service started again`);
+      }
     }
     const row = (await dt.rows('runs')).find((r) => r.run_id === entry.run_id);
     Object.assign(entry, { status: row?.status, first_no: row?.first_no, last_no: row?.last_no, held: JSON.parse(row?.held_json || '[]') });
@@ -196,7 +238,7 @@ for (let day = from; day <= until; day = addDays(day, 1)) {
   }
 
   // 4. reminders (the webhook answers when the run has finished)
-  const r = await hook('reminders', { as_of: day });
+  const r = await hook('reminders', { as_of: day }, RUN);
   if (r.status !== 200) throw new Error(`reminders ${day}: ${r.status} ${r.text.slice(0, 200)}`);
 }
 console.log(`played ${daysBetween(from, until) + 1} days in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
@@ -271,7 +313,14 @@ const report = {
   },
   tie_out: { lines, tied_to_the_cent: tied },
   planted,
-  reruns_of_october: runs.filter((r) => r.period === '2026-10').slice(1).map((r) => ({ on: r.on, new_invoices: r.invoices ?? 0, already_invoiced: r.already_invoiced, status: r.status })),
+  reruns_of_october: runs.filter((r) => r.period === '2026-10').slice(1).map((r) => ({ on: r.on, new_invoices: r.invoices ?? 0, unsent_from_earlier: r.unsent_from_earlier ?? 0, already_invoiced: r.already_invoiced, status: r.status, numbered: r.first_no ? `${r.first_no}..${r.last_no}` : '' })),
+  blocked_second_run: runs.find((r) => r.second_run)?.second_run ?? null,
+  failed_run: (() => {
+    const r = runs.find((x) => x.status === 'failed');
+    return r ? { on: r.on, execution_id: r.execution_id, execution_status: r.execution_status, status: r.status } : null;
+  })(),
+  added_after_issue: runs.flatMap((r) => r.held.filter((h) => h.invoice_no).map((h) => ({ on: r.on, client: h.client_name, invoice_no: h.invoice_no, reasons: h.reasons.map((x) => `row ${x.row}: ${x.reason}`) }))),
+  unsent_at_end: invoices.filter((i) => i.status === 'numbered').length,
   payments: {
     deliveries,
     stored_events: payments.length,
@@ -290,12 +339,23 @@ const report = {
     digests: subjectCount(/^Overdue invoices/),
     payment_alerts: subjectCount(/^A payment/),
     failure_alerts: subjectCount(/^Invoice automation failed/),
+    blocked_run_notices: subjectCount(/did not start$/),
   },
 };
 fs.mkdirSync(path.join(root, 'executions'), { recursive: true });
 fs.writeFileSync(path.join(root, 'executions', 'quarter.json'), JSON.stringify(report, null, 2) + '\n');
 
-const ok = !numberProblems.length && report.invoices.duplicate_keys === 0 && tied === lines && planted.every((p) => p.held) && !missing.length && !extra.length;
+const ok =
+  !numberProblems.length &&
+  report.invoices.duplicate_keys === 0 &&
+  tied === lines &&
+  planted.every((p) => p.held) &&
+  !missing.length &&
+  !extra.length &&
+  report.unsent_at_end === 0 &&
+  report.blocked_second_run?.response === 409 &&
+  report.failed_run?.status === 'failed' &&
+  report.added_after_issue.length === 1;
 console.log(
   [
     `invoices ${report.invoices.issued} (${report.invoices.first}..${report.invoices.last}), number problems ${numberProblems.length}, duplicate keys ${report.invoices.duplicate_keys}`,
@@ -303,6 +363,7 @@ console.log(
     `planted errors held ${planted.filter((p) => p.held).length}/${planted.length}`,
     `payments ${JSON.stringify(report.payments.outcomes)}, forged rejected ${report.payments.rejected_signatures}`,
     `reminders sent ${actual.length}, expected ${expected.length}, missing ${missing.length}, extra ${extra.length}`,
+    `second run while one waits: ${report.blocked_second_run?.response}; failed run marked ${report.failed_run?.status}, unsent at end ${report.unsent_at_end}; rows added after issue held ${report.added_after_issue.length}`,
     `mail ${JSON.stringify(report.mail)}`,
     ok ? 'ALL CHECKS PASS' : 'CHECKS FAILED',
   ].join('\n'),
