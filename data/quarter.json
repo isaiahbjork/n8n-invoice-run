@@ -1,0 +1,571 @@
+{
+  "calendar": {
+    "from": "2026-09-01",
+    "to": "2026-12-04"
+  },
+  "runs": [
+    {
+      "on": "2026-09-01",
+      "period": "2026-08",
+      "decision": "approve"
+    },
+    {
+      "on": "2026-10-01",
+      "period": "2026-09",
+      "decision": "decline"
+    },
+    {
+      "on": "2026-10-02",
+      "period": "2026-09",
+      "decision": "approve",
+      "before": [
+        {
+          "action": "insert",
+          "row": {
+            "row": 159,
+            "period": "2026-09",
+            "client_id": "C-024",
+            "stage": "adhoc",
+            "description": "Product design days",
+            "qty": "3",
+            "rate": "1100.00",
+            "vat_code": "OS",
+            "discount_pct": "",
+            "line_total": "3300.00",
+            "paid": ""
+          },
+          "note": "late timesheet added"
+        }
+      ]
+    },
+    {
+      "on": "2026-11-02",
+      "period": "2026-10",
+      "decision": "approve"
+    },
+    {
+      "on": "2026-11-03",
+      "period": "2026-10",
+      "decision": "approve",
+      "before": [
+        {
+          "action": "update",
+          "row": 156,
+          "set": {
+            "rate": "450.00",
+            "line_total": "1800.00"
+          },
+          "note": "missing rate filled in"
+        }
+      ]
+    },
+    {
+      "on": "2026-11-04",
+      "period": "2026-10",
+      "decision": "approve"
+    },
+    {
+      "on": "2026-11-05",
+      "period": "2026-10",
+      "decision": "approve"
+    }
+  ],
+  "planted": [
+    {
+      "row": 156,
+      "client": "Ollerton Logistics",
+      "error": "missing rate",
+      "fixed_on": "2026-11-03",
+      "fix": {
+        "rate": "450.00",
+        "line_total": "1800.00"
+      }
+    },
+    {
+      "row": 46,
+      "client": "Tidewell Energy",
+      "error": "unknown VAT code"
+    },
+    {
+      "row": 154,
+      "client": "Saltmarsh Foods",
+      "error": "paid amount does not match"
+    },
+    {
+      "row": 158,
+      "client": "Canyon Row Coffee",
+      "error": "duplicated row"
+    },
+    {
+      "row": 85,
+      "client": "Granite Lane Capital",
+      "error": "line total does not match the sheet"
+    }
+  ],
+  "payments": [
+    {
+      "key": "C-001|2026-08|retainer",
+      "days_after_due": 6
+    },
+    {
+      "key": "C-001|2026-09|retainer",
+      "days_after_due": 0
+    },
+    {
+      "key": "C-001|2026-10|retainer",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-002|2026-08|deposit",
+      "days_after_due": 10
+    },
+    {
+      "key": "C-002|2026-09|progress",
+      "days_after_due": 37
+    },
+    {
+      "key": "C-002|2026-10|final",
+      "days_after_due": -10
+    },
+    {
+      "key": "C-003|2026-08|adhoc",
+      "days_after_due": 18
+    },
+    {
+      "key": "C-003|2026-09|adhoc",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-003|2026-10|adhoc",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-004|2026-08|retainer",
+      "days_after_due": -10
+    },
+    {
+      "key": "C-004|2026-09|retainer",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-004|2026-10|retainer",
+      "days_after_due": 4
+    },
+    {
+      "key": "C-005|2026-08|deposit",
+      "days_after_due": -5
+    },
+    {
+      "key": "C-005|2026-09|progress",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-005|2026-10|final",
+      "days_after_due": 11
+    },
+    {
+      "key": "C-006|2026-08|retainer",
+      "days_after_due": -3
+    },
+    {
+      "key": "C-006|2026-09|retainer",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-006|2026-10|retainer",
+      "days_after_due": -5
+    },
+    {
+      "key": "C-007|2026-08|adhoc",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-008|2026-08|deposit",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-008|2026-09|progress",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-008|2026-10|final",
+      "days_after_due": -3
+    },
+    {
+      "key": "C-009|2026-08|retainer",
+      "days_after_due": 40
+    },
+    {
+      "key": "C-009|2026-09|retainer",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-009|2026-10|retainer",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-010|2026-08|deposit",
+      "days_after_due": -1
+    },
+    {
+      "key": "C-010|2026-09|progress",
+      "days_after_due": 4
+    },
+    {
+      "key": "C-010|2026-10|final",
+      "days_after_due": 6
+    },
+    {
+      "key": "C-011|2026-09|adhoc",
+      "days_after_due": 0
+    },
+    {
+      "key": "C-011|2026-10|adhoc",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-012|2026-08|retainer",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-012|2026-09|retainer",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-012|2026-10|retainer",
+      "days_after_due": -5
+    },
+    {
+      "key": "C-013|2026-08|deposit",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-013|2026-09|progress",
+      "days_after_due": -3
+    },
+    {
+      "key": "C-013|2026-10|final",
+      "days_after_due": -5
+    },
+    {
+      "key": "C-014|2026-08|adhoc",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-014|2026-09|adhoc",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-014|2026-10|adhoc",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-015|2026-08|retainer",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-015|2026-09|retainer",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-015|2026-10|retainer",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-016|2026-08|deposit",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-016|2026-09|progress",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-016|2026-10|final",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-017|2026-08|retainer",
+      "days_after_due": 18
+    },
+    {
+      "key": "C-017|2026-09|retainer",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-017|2026-10|retainer",
+      "days_after_due": 13
+    },
+    {
+      "key": "C-018|2026-09|deposit",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-018|2026-10|progress",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-019|2026-09|adhoc",
+      "days_after_due": -8
+    },
+    {
+      "key": "C-019|2026-10|adhoc",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-020|2026-08|deposit",
+      "days_after_due": -4
+    },
+    {
+      "key": "C-020|2026-09|progress",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-020|2026-10|final",
+      "days_after_due": -1
+    },
+    {
+      "key": "C-021|2026-08|retainer",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-021|2026-09|retainer",
+      "days_after_due": -1
+    },
+    {
+      "key": "C-021|2026-10|retainer",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-022|2026-08|deposit",
+      "days_after_due": 18
+    },
+    {
+      "key": "C-022|2026-09|progress",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-022|2026-10|final",
+      "days_after_due": -3
+    },
+    {
+      "key": "C-023|2026-08|retainer",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-023|2026-09|retainer",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-023|2026-10|retainer",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-024|2026-08|adhoc",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-024|2026-09|adhoc",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-024|2026-10|adhoc",
+      "days_after_due": 15
+    },
+    {
+      "key": "C-025|2026-08|deposit",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-025|2026-09|progress",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-025|2026-10|final",
+      "days_after_due": 13
+    },
+    {
+      "key": "C-026|2026-08|retainer",
+      "days_after_due": 10
+    },
+    {
+      "key": "C-026|2026-09|retainer",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-026|2026-10|retainer",
+      "days_after_due": -10
+    },
+    {
+      "key": "C-027|2026-08|adhoc",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-028|2026-09|deposit",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-028|2026-10|progress",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-029|2026-08|retainer",
+      "days_after_due": 4
+    },
+    {
+      "key": "C-029|2026-09|retainer",
+      "days_after_due": -5
+    },
+    {
+      "key": "C-029|2026-10|retainer",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-030|2026-08|deposit",
+      "days_after_due": 0
+    },
+    {
+      "key": "C-030|2026-09|progress",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-030|2026-10|final",
+      "days_after_due": -8
+    },
+    {
+      "key": "C-031|2026-08|adhoc",
+      "days_after_due": -1
+    },
+    {
+      "key": "C-031|2026-10|adhoc",
+      "days_after_due": 0
+    },
+    {
+      "key": "C-032|2026-08|deposit",
+      "days_after_due": 3
+    },
+    {
+      "key": "C-032|2026-09|progress",
+      "days_after_due": 2
+    },
+    {
+      "key": "C-032|2026-10|final",
+      "days_after_due": 13
+    },
+    {
+      "key": "C-033|2026-08|retainer",
+      "days_after_due": -1
+    },
+    {
+      "key": "C-033|2026-09|retainer",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-033|2026-10|retainer",
+      "days_after_due": 6
+    },
+    {
+      "key": "C-034|2026-08|deposit",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-034|2026-09|progress",
+      "days_after_due": 9
+    },
+    {
+      "key": "C-034|2026-10|final",
+      "days_after_due": -6
+    },
+    {
+      "key": "C-035|2026-08|adhoc",
+      "days_after_due": -4
+    },
+    {
+      "key": "C-035|2026-09|adhoc",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-035|2026-10|adhoc",
+      "days_after_due": 12
+    },
+    {
+      "key": "C-036|2026-08|deposit",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-036|2026-09|progress",
+      "days_after_due": 13
+    },
+    {
+      "key": "C-036|2026-10|final",
+      "days_after_due": 33
+    },
+    {
+      "key": "C-037|2026-08|retainer",
+      "days_after_due": 8
+    },
+    {
+      "key": "C-037|2026-09|retainer",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-037|2026-10|retainer",
+      "days_after_due": 1
+    },
+    {
+      "key": "C-038|2026-08|deposit",
+      "days_after_due": 5
+    },
+    {
+      "key": "C-038|2026-09|progress",
+      "days_after_due": 40
+    },
+    {
+      "key": "C-038|2026-10|final",
+      "days_after_due": 8
+    },
+    {
+      "key": "C-039|2026-08|adhoc",
+      "days_after_due": 8
+    },
+    {
+      "key": "C-039|2026-09|adhoc",
+      "days_after_due": -2
+    },
+    {
+      "key": "C-039|2026-10|adhoc",
+      "days_after_due": -9
+    },
+    {
+      "key": "C-040|2026-08|deposit",
+      "days_after_due": -7
+    },
+    {
+      "key": "C-040|2026-09|progress",
+      "days_after_due": 29
+    },
+    {
+      "key": "C-040|2026-10|final",
+      "days_after_due": 21
+    }
+  ],
+  "special": {
+    "duplicate_deliveries": 2,
+    "bad_signature": 1,
+    "amount_mismatch": {
+      "client": "Pellow Furniture",
+      "note": "Stripe invoice created by hand without VAT; corrected invoice paid two days later"
+    },
+    "unknown_invoice": {
+      "invoice_no": "INV-2291",
+      "on": "2026-10-20",
+      "amount_cents": 64000,
+      "currency": "gbp"
+    },
+    "due_date_move": {
+      "client": "Quayside Lettings",
+      "period": "2026-08",
+      "on": "2026-09-24",
+      "new_due_date": "2026-10-09"
+    }
+  }
+}

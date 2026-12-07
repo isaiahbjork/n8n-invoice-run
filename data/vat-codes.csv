@@ -1,0 +1,5 @@
+code,rate_bp,label,note
+GB-STD,2000,20%,
+GB-ZERO,0,0%,Printed matter is zero-rated for UK VAT.
+RC,0,0% RC,"Reverse charge: services supplied to a business customer in the EU, outside the scope of UK VAT. The customer accounts for VAT in their own country."
+OS,0,0% OS,Outside the scope of UK VAT (services supplied to a business customer outside the UK).

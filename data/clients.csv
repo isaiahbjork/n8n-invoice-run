@@ -1,0 +1,41 @@
+client_id,name,contact,email,currency,terms_days,address,tax_id
+C-001,Halden Optics Ltd,Priya Raman,priya@haldenoptics.test,GBP,30,84 Harbour Row|Bristol BS1 6QH|United Kingdom,
+C-002,Brightwell Analytics,Tom Ashby,tom@brightwellanalytics.test,GBP,30,35 Station Road|Bristol BS1 6QH|United Kingdom,
+C-003,Cask and Lantern Brewing,Ellie Marsh,ellie@caskandlanternbrewing.test,GBP,14,16 Market Place|Leeds LS1 4DT|United Kingdom,
+C-004,Northgate Housing Trust,Dev Kapoor,dev@northgatehousingtrust.test,GBP,30,88 Market Place|Bristol BS1 6QH|United Kingdom,
+C-005,Pellow Furniture,Hannah Pellow,hannah@pellowfurniture.test,GBP,14,66 Canal Street|Brighton BN1 1GE|United Kingdom,
+C-006,Ashcombe Dental Group,Marcus Lee,marcus@ashcombedentalgroup.test,GBP,14,38 Mill Lane|Leeds LS1 4DT|United Kingdom,
+C-007,Ferro Cycles,Jo Ferreira,jo@ferrocycles.test,GBP,30,36 Mill Lane|London EC2A 4NE|United Kingdom,
+C-008,Larchmont Legal LLP,Sarah Quist,sarah@larchmontlegal.test,GBP,30,62 Bridge Street|Edinburgh EH1 1QS|United Kingdom,
+C-009,Quayside Lettings,Owen Pryce,owen@quaysidelettings.test,GBP,14,53 Market Place|Manchester M4 1HN|United Kingdom,
+C-010,Rowan Health Clinics,Amara Nwosu,amara@rowanhealthclinics.test,GBP,14,43 Kings Yard|Manchester M4 1HN|United Kingdom,
+C-011,Saltmarsh Foods,Gemma Hale,gemma@saltmarshfoods.test,GBP,30,28 Orchard Way|Edinburgh EH1 1QS|United Kingdom,
+C-012,Tidewell Energy,Rob Kerr,rob@tidewellenergy.test,GBP,14,25 Orchard Way|Bristol BS1 6QH|United Kingdom,
+C-013,Wexcombe Schools Trust,Fiona Bell,fiona@wexcombeschoolstrust.test,GBP,14,46 Station Road|Bristol BS1 6QH|United Kingdom,
+C-014,Ollerton Logistics,Sam Ollerton,sam@ollertonlogistics.test,GBP,14,35 Mill Lane|Leeds LS1 4DT|United Kingdom,
+C-015,Kestle Audio,Luca Kestle,luca@kestleaudio.test,GBP,14,52 Canal Street|Leeds LS1 4DT|United Kingdom,
+C-016,Greyfield Partners,Nadia Greer,nadia@greyfieldpartners.test,GBP,14,84 Harbour Row|Leeds LS1 4DT|United Kingdom,
+C-017,Arbor Peak Software,Jenna Ortiz,jenna@arborpeaksoftware.test,USD,30,"56 Canal Street|Oakland, CA 94607|United States",
+C-018,Bluefin Freight,Carlos Mendes,carlos@bluefinfreight.test,USD,30,"54 Station Road|Austin, TX 78701|United States",
+C-019,Canyon Row Coffee,Maya Patel,maya@canyonrowcoffee.test,USD,30,"56 Harbour Row|Austin, TX 78701|United States",
+C-020,Delmar Health Systems,Brian Cho,brian@delmarhealthsystems.test,USD,30,"35 Kings Yard|Portland, OR 97209|United States",
+C-021,Elmstead Robotics,Kara Lindqvist,kara@elmsteadrobotics.test,USD,30,"45 Kings Yard|Chicago, IL 60607|United States",
+C-022,Foxglove Apparel,Dana Whitfield,dana@foxgloveapparel.test,USD,30,"34 Harbour Row|Chicago, IL 60607|United States",
+C-023,Granite Lane Capital,Victor Hale,victor@granitelanecapital.test,USD,30,"15 Harbour Row|Austin, TX 78701|United States",
+C-024,Harbor and Vine Hotels,Grace Kim,grace@harborandvinehotels.test,USD,30,"33 Market Place|Denver, CO 80202|United States",
+C-025,Teller Ridge Labs,Omar Haddad,omar@tellerridgelabs.test,USD,30,"86 Market Place|Oakland, CA 94607|United States",
+C-026,Juniper Bay Realty,Leah Brooks,leah@juniperbayrealty.test,USD,30,"51 Canal Street|Austin, TX 78701|United States",
+C-027,Quill and Ladder Learning,Ben Adler,ben@quillandladderlearning.test,USD,30,"34 Bridge Street|Austin, TX 78701|United States",
+C-028,Sunmesa Solar,Rosa Ibarra,rosa@sunmesasolar.test,USD,30,"47 Canal Street|Austin, TX 78701|United States",
+C-029,Atelier Brunel,Camille Brunel,camille@atelierbrunel.test,EUR,14,61 Canal Street|75011 Paris|France,FR223414851
+C-030,Bergmann Messtechnik GmbH,Jonas Bergmann,jonas@bergmannmesstechnik.test,EUR,30,73 Canal Street|20457 Hamburg|Germany,DE193403506
+C-031,Casa Lumen SL,Lucia Ortega,lucia@casalumen.test,EUR,30,79 Kings Yard|08003 Barcelona|Spain,ES152863388
+C-032,De Vries Mobiliteit BV,Sanne de Vries,sanne@devriesmobiliteit.test,EUR,30,57 Harbour Row|1015 Amsterdam|Netherlands,NL808018169
+C-033,Elbkontor GmbH,Felix Wagner,felix@elbkontor.test,EUR,30,44 Station Road|10997 Berlin|Germany,DE396358137
+C-034,Grafton Hall Ltd,Aoife Byrne,aoife@graftonhall.test,EUR,30,88 Mill Lane|Dublin D02 X285|Ireland,IE168462143
+C-035,Hoffmann und Sohn KG,Klara Hoffmann,klara@hoffmannundsohn.test,EUR,14,22 Kings Yard|10997 Berlin|Germany,DE116027446
+C-036,Isola Verde Srl,Marco Rinaldi,marco@isolaverde.test,EUR,30,27 Mill Lane|20121 Milano|Italy,IT351484827
+C-037,Kaskade Studio BV,Pieter Bos,pieter@kaskadestudio.test,EUR,30,64 Kings Yard|1015 Amsterdam|Netherlands,NL118966028
+C-038,Lumiere Optique SAS,Julien Faure,julien@lumiereoptique.test,EUR,30,59 Station Road|75011 Paris|France,FR456197381
+C-039,Mirabel Vinhos Lda,Ines Carvalho,ines@mirabelvinhos.test,EUR,14,58 Harbour Row|4050 Porto|Portugal,PT819736681
+C-040,Nordlicht Medien GmbH,Lena Schulz,lena@nordlichtmedien.test,EUR,30,37 Kings Yard|10997 Berlin|Germany,DE985412654

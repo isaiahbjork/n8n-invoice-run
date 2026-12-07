@@ -1,0 +1,1174 @@
+{
+  "played": {
+    "from": "2026-09-01",
+    "to": "2026-12-04",
+    "days": 95,
+    "seconds": 43
+  },
+  "runs": [
+    {
+      "on": "2026-09-01",
+      "period": "2026-08",
+      "response": 202,
+      "status": "sent",
+      "run_id": "2026-08@2026-09-01#218",
+      "invoices": 36,
+      "already_invoiced": 0,
+      "decision": "approve",
+      "execution_id": "218",
+      "execution_status": "success",
+      "first_no": "MF-0001",
+      "last_no": "MF-0036",
+      "held": []
+    },
+    {
+      "on": "2026-10-01",
+      "period": "2026-09",
+      "response": 202,
+      "status": "declined",
+      "run_id": "2026-09@2026-10-01#272",
+      "invoices": 36,
+      "already_invoiced": 0,
+      "decision": "decline",
+      "execution_id": "272",
+      "execution_status": "success",
+      "first_no": "",
+      "last_no": "",
+      "held": []
+    },
+    {
+      "on": "2026-10-02",
+      "period": "2026-09",
+      "response": 202,
+      "status": "sent",
+      "run_id": "2026-09@2026-10-02#275",
+      "invoices": 37,
+      "already_invoiced": 0,
+      "decision": "approve",
+      "execution_id": "275",
+      "execution_status": "success",
+      "first_no": "MF-0037",
+      "last_no": "MF-0073",
+      "held": []
+    },
+    {
+      "on": "2026-11-02",
+      "period": "2026-10",
+      "response": 202,
+      "status": "sent",
+      "run_id": "2026-10@2026-11-02#345",
+      "invoices": 36,
+      "already_invoiced": 0,
+      "decision": "approve",
+      "execution_id": "345",
+      "execution_status": "success",
+      "first_no": "MF-0074",
+      "last_no": "MF-0109",
+      "held": [
+        {
+          "client": "Canyon Row Coffee",
+          "reasons": [
+            "row 158: row 158 repeats row 157"
+          ]
+        },
+        {
+          "client": "Granite Lane Capital",
+          "reasons": [
+            "row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"
+          ]
+        },
+        {
+          "client": "Ollerton Logistics",
+          "reasons": [
+            "row 156: no rate for \"Remote usability sessions\""
+          ]
+        },
+        {
+          "client": "Saltmarsh Foods",
+          "reasons": [
+            "row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00"
+          ]
+        },
+        {
+          "client": "Tidewell Energy",
+          "reasons": [
+            "row 46: VAT code GB-20 is not in the VAT table"
+          ]
+        }
+      ]
+    },
+    {
+      "on": "2026-11-03",
+      "period": "2026-10",
+      "response": 202,
+      "status": "sent",
+      "run_id": "2026-10@2026-11-03#350",
+      "invoices": 1,
+      "already_invoiced": 36,
+      "decision": "approve",
+      "execution_id": "350",
+      "execution_status": "success",
+      "first_no": "MF-0110",
+      "last_no": "MF-0110",
+      "held": [
+        {
+          "client": "Canyon Row Coffee",
+          "reasons": [
+            "row 158: row 158 repeats row 157"
+          ]
+        },
+        {
+          "client": "Granite Lane Capital",
+          "reasons": [
+            "row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"
+          ]
+        },
+        {
+          "client": "Saltmarsh Foods",
+          "reasons": [
+            "row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00"
+          ]
+        },
+        {
+          "client": "Tidewell Energy",
+          "reasons": [
+            "row 46: VAT code GB-20 is not in the VAT table"
+          ]
+        }
+      ]
+    },
+    {
+      "on": "2026-11-04",
+      "period": "2026-10",
+      "response": 200,
+      "status": "nothing_new",
+      "run_id": "2026-10@2026-11-04#357",
+      "already_invoiced": 37,
+      "first_no": "",
+      "last_no": "",
+      "held": [
+        {
+          "client": "Canyon Row Coffee",
+          "reasons": [
+            "row 158: row 158 repeats row 157"
+          ]
+        },
+        {
+          "client": "Granite Lane Capital",
+          "reasons": [
+            "row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"
+          ]
+        },
+        {
+          "client": "Saltmarsh Foods",
+          "reasons": [
+            "row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00"
+          ]
+        },
+        {
+          "client": "Tidewell Energy",
+          "reasons": [
+            "row 46: VAT code GB-20 is not in the VAT table"
+          ]
+        }
+      ]
+    },
+    {
+      "on": "2026-11-05",
+      "period": "2026-10",
+      "response": 200,
+      "status": "nothing_new",
+      "run_id": "2026-10@2026-11-05#359",
+      "already_invoiced": 37,
+      "first_no": "",
+      "last_no": "",
+      "held": [
+        {
+          "client": "Canyon Row Coffee",
+          "reasons": [
+            "row 158: row 158 repeats row 157"
+          ]
+        },
+        {
+          "client": "Granite Lane Capital",
+          "reasons": [
+            "row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"
+          ]
+        },
+        {
+          "client": "Saltmarsh Foods",
+          "reasons": [
+            "row 154: paid £1,680.00 by card, but the invoice comes to £1,728.00"
+          ]
+        },
+        {
+          "client": "Tidewell Energy",
+          "reasons": [
+            "row 46: VAT code GB-20 is not in the VAT table"
+          ]
+        }
+      ]
+    }
+  ],
+  "invoices": {
+    "issued": 110,
+    "first": "MF-0001",
+    "last": "MF-0110",
+    "number_problems": [],
+    "duplicate_keys": 0,
+    "prepaid": 2,
+    "by_currency": {
+      "GBP": 46,
+      "USD": 29,
+      "EUR": 35
+    }
+  },
+  "tie_out": {
+    "lines": 148,
+    "tied_to_the_cent": 148
+  },
+  "planted": [
+    {
+      "row": 156,
+      "client": "Ollerton Logistics",
+      "error": "missing rate",
+      "fixed_on": "2026-11-03",
+      "fix": {
+        "rate": "450.00",
+        "line_total": "1800.00"
+      },
+      "held": {
+        "on": "2026-11-02",
+        "client": "Ollerton Logistics",
+        "reason": "no rate for \"Remote usability sessions\""
+      },
+      "invoiced_after_fix": true
+    },
+    {
+      "row": 46,
+      "client": "Tidewell Energy",
+      "error": "unknown VAT code",
+      "held": {
+        "on": "2026-11-02",
+        "client": "Tidewell Energy",
+        "reason": "VAT code GB-20 is not in the VAT table"
+      }
+    },
+    {
+      "row": 154,
+      "client": "Saltmarsh Foods",
+      "error": "paid amount does not match",
+      "held": {
+        "on": "2026-11-02",
+        "client": "Saltmarsh Foods",
+        "reason": "paid £1,680.00 by card, but the invoice comes to £1,728.00"
+      }
+    },
+    {
+      "row": 158,
+      "client": "Canyon Row Coffee",
+      "error": "duplicated row",
+      "held": {
+        "on": "2026-11-02",
+        "client": "Canyon Row Coffee",
+        "reason": "row 158 repeats row 157"
+      }
+    },
+    {
+      "row": 85,
+      "client": "Granite Lane Capital",
+      "error": "line total does not match the sheet",
+      "held": {
+        "on": "2026-11-02",
+        "client": "Granite Lane Capital",
+        "reason": "sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"
+      }
+    }
+  ],
+  "reruns_of_october": [
+    {
+      "on": "2026-11-03",
+      "new_invoices": 1,
+      "already_invoiced": 36,
+      "status": "sent"
+    },
+    {
+      "on": "2026-11-04",
+      "new_invoices": 0,
+      "already_invoiced": 37,
+      "status": "nothing_new"
+    },
+    {
+      "on": "2026-11-05",
+      "new_invoices": 0,
+      "already_invoiced": 37,
+      "status": "nothing_new"
+    }
+  ],
+  "payments": {
+    "deliveries": [
+      {
+        "on": "2026-09-06",
+        "event_id": "evt_634ab41003d51a01f27da65e",
+        "invoice_no": "MF-0029",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-08",
+        "event_id": "evt_f1479875ee3909af67c3ec85",
+        "invoice_no": "MF-0016",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-09",
+        "event_id": "evt_c1c73ecc727d176cedda20a5",
+        "invoice_no": "MF-0036",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-10",
+        "event_id": "evt_2e82edf7cffb440508ccaa53",
+        "invoice_no": "MF-0030",
+        "kind": "mismatch",
+        "status": 200,
+        "outcome": "amount_mismatch"
+      },
+      {
+        "on": "2026-09-11",
+        "event_id": "evt_da0fa5f1fec5dde7a7bbcc6f",
+        "invoice_no": "MF-0019",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-12",
+        "event_id": "evt_3c2121dd66f0d70e075a544e",
+        "invoice_no": "MF-0002",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-12",
+        "event_id": "evt_8aa8e80c9853e6a447366e71",
+        "invoice_no": "MF-0030",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-13",
+        "event_id": "evt_b1a99782c3330a79b92e9129",
+        "invoice_no": "MF-0023",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-13",
+        "event_id": "evt_d195eeb68461eec146c0d99c",
+        "invoice_no": "MF-0035",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-14",
+        "event_id": "evt_d2ecfe3f139d9311857d9ced",
+        "invoice_no": "MF-0033",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-19",
+        "event_id": "evt_92731f0e7a3e6bd86c63c780",
+        "invoice_no": "MF-0003",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-21",
+        "event_id": "evt_a1d01d4e5b961c1652173030",
+        "invoice_no": "MF-0028",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-21",
+        "event_id": "evt_a1d01d4e5b961c1652173030",
+        "invoice_no": "MF-0028",
+        "kind": "retry of the same event",
+        "status": 200,
+        "outcome": "duplicate"
+      },
+      {
+        "on": "2026-09-22",
+        "event_id": "evt_9919ba306b86b23a204eeb07",
+        "invoice_no": "MF-0024",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-22",
+        "event_id": "evt_9919ba306b86b23a204eeb07",
+        "invoice_no": "MF-0024",
+        "kind": "retry of the same event",
+        "status": 200,
+        "outcome": "duplicate"
+      },
+      {
+        "on": "2026-09-23",
+        "event_id": "evt_a48667403e720a3dc3648de9",
+        "invoice_no": "MF-0026",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-24",
+        "event_id": "evt_8a8d38e997487083c7dfb76e",
+        "invoice_no": "MF-0014",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-24",
+        "event_id": "evt_acbf684a46f1ceedbae96595",
+        "invoice_no": "MF-0027",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-25",
+        "event_id": "evt_bc2da1e3e7db815fcd8d7d6e",
+        "invoice_no": "MF-0034",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-27",
+        "event_id": "evt_bb3003c1d24298886c64308c",
+        "invoice_no": "MF-0009",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-29",
+        "event_id": "evt_cb39cc27fb63de9ac4e66b07",
+        "invoice_no": "MF-0018",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-30",
+        "event_id": "evt_63604b03c2867ec4cdde1cb9",
+        "invoice_no": "MF-0006",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-09-30",
+        "event_id": "evt_05ca46b23ee2deca14901a03",
+        "invoice_no": "MF-0010",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-01",
+        "event_id": "evt_b0a08a83147df8f16fe5ef99",
+        "invoice_no": "MF-0004",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-02",
+        "event_id": "evt_bef069eef5357a2266341a0c",
+        "invoice_no": "MF-0011",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-03",
+        "event_id": "evt_c102f1b2137b9b7e101fb906",
+        "invoice_no": "MF-0007",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-04",
+        "event_id": "evt_4d2f36451660587be35ba727",
+        "invoice_no": "MF-0008",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-04",
+        "event_id": "evt_c5f262fbf036d520d237fc8f",
+        "invoice_no": "MF-0012",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-04",
+        "event_id": "evt_51395e6f7224fb2842f8b1e4",
+        "invoice_no": "MF-0015",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-06",
+        "event_id": "evt_8d2d5e58ce29175a3dbd52c6",
+        "invoice_no": "MF-0020",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-06",
+        "event_id": "evt_ac920c0bd79bac2b8bcfadbf",
+        "invoice_no": "MF-0025",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-06",
+        "event_id": "evt_d553de9ab8567109ed0853c9",
+        "invoice_no": "MF-0032",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-07",
+        "event_id": "evt_6c6bb682760a4e16fa874bad",
+        "invoice_no": "MF-0017",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-07",
+        "event_id": "evt_128321a62f2e843be33399e6",
+        "invoice_no": "MF-0072",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-09",
+        "event_id": "evt_a5dfd85d240e6c3ec83756f4",
+        "invoice_no": "MF-0022",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-10",
+        "event_id": "evt_bbf998262a437d0da0a05605",
+        "invoice_no": "MF-0059",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-10",
+        "event_id": "evt_6bc9a110c43ce033d84a2e24",
+        "invoice_no": "MF-0066",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-10",
+        "event_id": "evt_14c525a6f05e940394a5e83e",
+        "invoice_no": "MF-0067",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-11",
+        "event_id": "evt_6adaed8556b429387d2728e7",
+        "invoice_no": "MF-0005",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-11",
+        "event_id": "evt_568752cce38770910bd000f4",
+        "invoice_no": "MF-0021",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-11",
+        "event_id": "evt_8dc218d487bff2107bcaef08",
+        "invoice_no": "MF-0039",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-13",
+        "event_id": "evt_fa373a650d206dbcd0bdaa52",
+        "invoice_no": "MF-0073",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-14",
+        "event_id": "evt_ba78e9d8cbaac39fd9e9af7e",
+        "invoice_no": "MF-0062",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-14",
+        "event_id": "evt_ccdd35168ab474fa5764a526",
+        "invoice_no": "MF-0001",
+        "kind": "forged signature",
+        "status": 400,
+        "outcome": "signature does not match"
+      },
+      {
+        "on": "2026-10-17",
+        "event_id": "evt_71ca6c0e20d2eac72cc3e0b9",
+        "invoice_no": "MF-0044",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-17",
+        "event_id": "evt_8f2d52169b55ac97dc8a83c8",
+        "invoice_no": "MF-0055",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-18",
+        "event_id": "evt_20ed26913caf3fdf65634d6e",
+        "invoice_no": "MF-0052",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-19",
+        "event_id": "evt_ee239b0187912fd0c9172e05",
+        "invoice_no": "MF-0001",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-19",
+        "event_id": "evt_1b2e3d49f9511ca8ca085f1c",
+        "invoice_no": "MF-0013",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-19",
+        "event_id": "evt_6a62e45e022ea8313e121bac",
+        "invoice_no": "MF-0065",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-20",
+        "event_id": "evt_2968b3039020fc685810df8a",
+        "invoice_no": "MF-0068",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-20",
+        "event_id": "evt_b23a6a8439c0dde5515893e7",
+        "invoice_no": "INV-2291",
+        "kind": "unknown invoice",
+        "status": 200,
+        "outcome": "unknown_invoice"
+      },
+      {
+        "on": "2026-10-21",
+        "event_id": "evt_98e68eca7ab4eb09087bbb1f",
+        "invoice_no": "MF-0038",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-23",
+        "event_id": "evt_725e1d443481927f88d767ba",
+        "invoice_no": "MF-0054",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-24",
+        "event_id": "evt_cfb4d0556e68b165e80bce09",
+        "invoice_no": "MF-0043",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-25",
+        "event_id": "evt_f55154d7e1fb540a6f5d0bb7",
+        "invoice_no": "MF-0031",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-25",
+        "event_id": "evt_aa919472abe3231888bdacec",
+        "invoice_no": "MF-0071",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-30",
+        "event_id": "evt_a5381ff644b9f30cdf8ad3ec",
+        "invoice_no": "MF-0060",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-30",
+        "event_id": "evt_d7d5ee8dd9feaee110649424",
+        "invoice_no": "MF-0070",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-10-31",
+        "event_id": "evt_9b7da1d85212a496988621e5",
+        "invoice_no": "MF-0048",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-01",
+        "event_id": "evt_b38421f04cc0fde9378a0bf3",
+        "invoice_no": "MF-0053",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-01",
+        "event_id": "evt_6b2e9f8ab5656e75475dca24",
+        "invoice_no": "MF-0069",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-02",
+        "event_id": "evt_6708448e01560e429bcdfc3b",
+        "invoice_no": "MF-0037",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-02",
+        "event_id": "evt_8cc472e8d7e1187803a67190",
+        "invoice_no": "MF-0040",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-02",
+        "event_id": "evt_a3a03664f21c6567289290f2",
+        "invoice_no": "MF-0058",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-03",
+        "event_id": "evt_641de0dd476f5911d067c60c",
+        "invoice_no": "MF-0045",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-03",
+        "event_id": "evt_fdd172345a398c9d79f27ffc",
+        "invoice_no": "MF-0049",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-03",
+        "event_id": "evt_bd1beac7c7649143be3507d3",
+        "invoice_no": "MF-0051",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-03",
+        "event_id": "evt_01e3b7ca32649464db2bc926",
+        "invoice_no": "MF-0057",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-03",
+        "event_id": "evt_d4c258e6a3da38d744690f3a",
+        "invoice_no": "MF-0064",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-06",
+        "event_id": "evt_7162b4e166fef9a889c8e03e",
+        "invoice_no": "MF-0041",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-06",
+        "event_id": "evt_9c4c03b2b36f0af13b6f4199",
+        "invoice_no": "MF-0046",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-06",
+        "event_id": "evt_81e50dd8120932e3de45a949",
+        "invoice_no": "MF-0047",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-07",
+        "event_id": "evt_1b51920771d2af4d65b8404c",
+        "invoice_no": "MF-0100",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-10",
+        "event_id": "evt_1eed13d10d1a8748bc1c8744",
+        "invoice_no": "MF-0050",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-10",
+        "event_id": "evt_7d175b840edd73399cffc15c",
+        "invoice_no": "MF-0076",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-11",
+        "event_id": "evt_9f0414c3280c6058b6a0044f",
+        "invoice_no": "MF-0075",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-11",
+        "event_id": "evt_b6f324404dea5c60b5c388b7",
+        "invoice_no": "MF-0109",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-14",
+        "event_id": "evt_d03e208b540bca08daf77df6",
+        "invoice_no": "MF-0056",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-17",
+        "event_id": "evt_5a77ee377fe367f256f72280",
+        "invoice_no": "MF-0089",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-18",
+        "event_id": "evt_892bad528a850be7a7856918",
+        "invoice_no": "MF-0081",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-18",
+        "event_id": "evt_e1622df7523a1d786b5fa46d",
+        "invoice_no": "MF-0096",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-19",
+        "event_id": "evt_b959e823c9682bd17beeecd8",
+        "invoice_no": "MF-0104",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-20",
+        "event_id": "evt_b2d1dbd0ee41c5f476f627bb",
+        "invoice_no": "MF-0110",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-22",
+        "event_id": "evt_a78ef71664eeeef10c5b62a7",
+        "invoice_no": "MF-0079",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-22",
+        "event_id": "evt_266742ff57cb1b29a2ae5ca8",
+        "invoice_no": "MF-0094",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-22",
+        "event_id": "evt_d5580d87970d3f3b41c3ccb3",
+        "invoice_no": "MF-0105",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-24",
+        "event_id": "evt_c53ca3462c2ce784afc99973",
+        "invoice_no": "MF-0077",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-25",
+        "event_id": "evt_9d82c68c6f8c8af46c4191ae",
+        "invoice_no": "MF-0078",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-25",
+        "event_id": "evt_9ed1bf4e658b7cc7ddbae102",
+        "invoice_no": "MF-0090",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-25",
+        "event_id": "evt_dc9dea25677c23b23f70c117",
+        "invoice_no": "MF-0106",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-26",
+        "event_id": "evt_fc72ef879fa34e37ea3e1cad",
+        "invoice_no": "MF-0088",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-27",
+        "event_id": "evt_e7993003a5e8e184f5e0ca27",
+        "invoice_no": "MF-0103",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-28",
+        "event_id": "evt_7dfed61c940c2b9e8508d27b",
+        "invoice_no": "MF-0092",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-29",
+        "event_id": "evt_417206f8a3ded2763a2e6095",
+        "invoice_no": "MF-0087",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-29",
+        "event_id": "evt_da00e3e982521dca420ea24d",
+        "invoice_no": "MF-0098",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-30",
+        "event_id": "evt_73df3d078dcfa213d01c96a1",
+        "invoice_no": "MF-0063",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-11-30",
+        "event_id": "evt_fdd14e89dbf167c108a79906",
+        "invoice_no": "MF-0107",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-12-01",
+        "event_id": "evt_fd4d3f0905496f50535abe68",
+        "invoice_no": "MF-0083",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-12-02",
+        "event_id": "evt_c4fabd281f225fd53a2ae53c",
+        "invoice_no": "MF-0080",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-12-03",
+        "event_id": "evt_e4c856d036125dec4e3ca402",
+        "invoice_no": "MF-0085",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      },
+      {
+        "on": "2026-12-03",
+        "event_id": "evt_91f825bc86179ee57454773d",
+        "invoice_no": "MF-0095",
+        "kind": "pay",
+        "status": 200,
+        "outcome": "applied"
+      }
+    ],
+    "stored_events": 99,
+    "outcomes": {
+      "applied": 97,
+      "amount_mismatch": 1,
+      "unknown_invoice": 1
+    },
+    "rejected_signatures": 1,
+    "unpaid_at_end": 11
+  },
+  "due_date_moves": [
+    {
+      "invoice_no": "MF-0031",
+      "on": "2026-09-24",
+      "from": "2026-09-15",
+      "to": "2026-10-09"
+    }
+  ],
+  "reminders": {
+    "by_stage": {
+      "7": {
+        "expected": 16,
+        "sent": 16
+      },
+      "14": {
+        "expected": 7,
+        "sent": 7
+      },
+      "30": {
+        "expected": 2,
+        "sent": 2
+      }
+    },
+    "expected": 25,
+    "sent": 25,
+    "missing": [],
+    "extra": []
+  },
+  "mail": {
+    "total": 155,
+    "approval_requests": 5,
+    "invoices": 108,
+    "receipts": 2,
+    "reminders": 25,
+    "digests": 13,
+    "payment_alerts": 2,
+    "failure_alerts": 0
+  }
+}
