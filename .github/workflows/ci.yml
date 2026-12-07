@@ -37,7 +37,5 @@ jobs:
         run: npx playwright-core install --with-deps chromium
       - run: ./scripts/up.sh
       - run: npm run quarter
-      - name: Compare with the committed recording
-        run: git diff --stat -- executions/quarter.json || true
       - if: failure()
         run: docker logs invoice-run-n8n | tail -100; cat out/pdf.log

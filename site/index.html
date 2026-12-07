@@ -77,8 +77,8 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <figure class="hero"><video src="media/demo.mp4" poster="media/demo.jpg" controls playsinline preload="none"></video>
 <figcaption>46 s · screen recording of the October run in n8n and Mailpit, with captions</figcaption></figure>
 <div class="stats">
-<div><b>110 invoices</b><span>MF-0001 to MF-0110: no gaps, none created twice over 3 re-runs</span></div>
-<div><b>148 of 148</b><span>invoiced lines equal the sheet's own total, to the cent</span></div>
+<div><b>110 invoices</b><span>MF-0001 to MF-0110: no gaps, none created twice over 3 re-runs of October</span></div>
+<div><b>152 of 152</b><span>invoiced lines equal the sheet's own total, to the cent</span></div>
 <div><b>5 of 5</b><span>planted sheet errors held, each with the row and the reason</span></div>
 <div><b>25 of 25</b><span>reminders sent on the day they fell due; none after payment</span></div>
 </div>
@@ -86,7 +86,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 
 <section class="split">
 <div><p class="k">One approval</p><h2>Finance reads <em>one email.</em></h2>
-<p>Totals per currency, the pounds total at the run's locked ECB rate, every held row with what is wrong, and all drafts in one PDF. Approve resumes the same n8n execution; decline ends it. Nothing has a number until that click.</p>
+<p>Totals per currency, the pounds total at the run's locked ECB rate, every held row with what is wrong, and all drafts in one PDF. Approve resumes the same n8n execution; decline ends it. Invoices are numbered only after approval.</p>
 <ul class="held">
 <li><b>Canyon Row Coffee</b><span>row 158: repeats row 157</span></li>
 <li><b>Granite Lane Capital</b><span>row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)</span></li>
@@ -107,12 +107,12 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <section>
 <p class="k">In n8n</p><h2>The whole run is <em>one execution.</em></h2>
 <p>Read the month, lock the rates, check and price, ask finance, wait for the click, number, render, send. The logic that matters is plain JavaScript in <code>src/</code>, unit-tested outside n8n and inlined into the Code nodes by a build script, so the export needs no extra modules in a self-hosted n8n.</p>
-<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Invoice run workflow in the n8n editor: three rows. Read and check, Ask finance, Number, render, send." loading="lazy"><figcaption>workflows/invoice-run.json in the n8n 3.4.4 editor, 34 nodes</figcaption></figure>
+<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Invoice run workflow in the n8n editor: three rows. Read and check, Ask finance, Number, render, send." loading="lazy"><figcaption>workflows/invoice-run.json in the n8n 3.4.4 editor, 38 nodes</figcaption></figure>
 </section>
 
 <section id="quarter">
 <p class="k">The recorded quarter</p><h2>1 September to 4 December, <em>day by day.</em></h2>
-<p>A script plays the sample quarter through the real workflows: each day's billing run (approved or declined from the email, as a person would), sheet edits, Stripe events and the reminders run. Then it checks the tables and the inbox against expectations worked out from the timeline alone. CI plays it again on every push.</p>
+<p>A script plays the sample quarter through the real workflows: each day's billing run (approved or declined from the email, as a person would), sheet edits, Stripe events and the reminders run. Then it checks the tables and the inbox: numbers with no gaps or repeats, every planted error held, nothing left unsent, and reminders against a day-by-day replay of the timeline. CI plays it again on every push.</p>
 <div class="scroll"><table>
 <thead><tr><th>Day</th><th>Month</th><th>What happened</th></tr></thead>
 <tbody>
@@ -120,7 +120,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <tr><td class="d">1 Oct</td><td class="d">Sep</td><td>A second run started meanwhile is refused (409) and finance is told. Then declined: a timesheet was missing. Nothing numbered.</td></tr>
 <tr><td class="d">2 Oct</td><td class="d">Sep</td><td>Timesheet row added; 37 sent, MF-0037 to MF-0073</td></tr>
 <tr><td class="d">2 Nov</td><td class="d">Oct</td><td>36 sent, MF-0074 to MF-0109; 5 held</td></tr>
-<tr><td class="d">3 Nov</td><td class="d">Oct</td><td>Missing rate filled in; MF-0110 approved and numbered, then the PDF service is stopped: the run fails, is marked failed, finance is emailed</td></tr>
+<tr><td class="d">3 Nov</td><td class="d">Oct</td><td>Missing rate filled in. The PDF service is stopped while the approval waits; after approval the run numbers MF-0110 and fails at the PDF. Marked failed, finance emailed.</td></tr>
 <tr><td class="d">4 Nov</td><td class="d">Oct</td><td>MF-0110 sent with the same number</td></tr>
 <tr><td class="d">5 Nov</td><td class="d">Oct</td><td>A row added to MF-0090, already sent, is held, not dropped. Nothing new.</td></tr>
 </tbody></table></div>
@@ -154,10 +154,10 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <div class="why">
 <div><b>Integer cents</b><p>2.5 hours at £10.27 is £25.68. In floating point it rounds to £25.67. Every amount here is an integer.</p></div>
 <div><b>A bad row holds the whole invoice</b><p>The reason names the row. Fix the sheet and run the month again; only the fixed invoice goes out.</p></div>
-<div><b>Numbers after approval, in one place</b><p>Drafts, held rows and declined runs never take a number. A run that fails after numbering is finished by the next, with the same numbers.</p></div>
+<div><b>Numbers after approval, in one place</b><p>Drafts, held rows and declined runs never take a number. Invoices a failed run numbered go out on the next run, of any month, with the same numbers.</p></div>
 <div><b>Re-runs are keyed</b><p>Client + month + stage. Run a month as often as you like; a row added to an invoice already sent is held, not dropped.</p></div>
 <div><b>Payments stored before the 200</b><p>Signature checked on the raw body, each event once, the event recorded before Stripe is told it arrived.</p></div>
-<div><b>Reminders keyed by due date</b><p>Never twice per stage, nothing once paid, and a moved due date starts the stages again.</p></div>
+<div><b>Reminders keyed by due date</b><p>One per stage, nothing once paid, and a moved due date starts the stages again. A reminder that fails to send is tried again the next day.</p></div>
 </div>
 </section>
 

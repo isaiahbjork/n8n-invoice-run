@@ -8,12 +8,12 @@ Monthly invoicing in n8n that a finance person can trust: every line checked to 
 
 **[Recorded run](https://isaiahbjork.github.io/n8n-invoice-run/)** (the sample quarter, with the approval email, an invoice and every number below) · [Video, 46 s](site/media/demo.mp4) · [Executions](executions/executions.json)
 
-A sample quarter played through a real n8n 3.4.4, one simulated day at a time: **110 invoices, numbered MF-0001 to MF-0110 with no gaps and none created twice across three re-runs, one of them a run that failed halfway; every invoiced line (148 of 148) equals the total the billing sheet's own formula gives, to the cent; all 5 planted sheet errors held with their reason; 25 of 25 reminders sent on the day they fell due, and none after payment.** CI plays the same quarter on every push.
+A sample quarter played through a real n8n 3.4.4, one simulated day at a time: **110 invoices, numbered MF-0001 to MF-0110 with no gaps and none created twice across three re-runs of October, one of them a run that failed halfway; every invoiced line (152 of 152) equals the total the billing sheet's own formula gives, to the cent, including four where floating-point maths would be a cent out; all 5 planted sheet errors held with their reason; 25 of 25 reminders sent on the day they fell due, and none after payment.** CI plays the same quarter on every push.
 
 - Each month's rows are validated and priced in integer cents before anything is created. A missing rate, an unknown VAT code, a repeated row, a line total that differs from the sheet's, or a card prepayment that differs from the invoice holds that client's invoice, with the row and the reason. The rest go ahead.
 - Finance gets one approval email: totals per currency, the held rows, and every draft in one PDF. Approve resumes the same n8n execution; decline ends it. Nothing is numbered or sent before that click.
 - Numbers are assigned in one node, after approval. Each invoice is keyed by client, month and stage, so running a month again creates only the invoices that do not exist yet; a row added to an invoice already sent is held, not dropped.
-- Stripe `invoice.paid` webhooks mark invoices paid (signature checked, each event once). Reminders go out at 7, 14 and 30 days past due, never twice, and start again if a due date moves. Finance gets an overdue list every Monday.
+- Stripe `invoice.paid` webhooks mark invoices paid (signature checked, each event once). Reminders go out at 7, 14 and 30 days past due, once per stage, and start again if a due date moves. Finance gets an overdue list every Monday.
 
 The sample business is a London design studio billing 40 clients in pounds, dollars and euros: retainers, staged projects (deposit, progress, final), project days and card-paid workshops. Names, figures and addresses are illustrative.
 
@@ -30,7 +30,7 @@ npm run quarter   # sets up n8n, plays the sample quarter day by day, checks it,
 
 `npm run quarter` takes about a minute and ends with `ALL CHECKS PASS`. Then open n8n at http://localhost:46678 (the local login is in [`.env.example`](.env.example)) and Mailpit at http://localhost:46725 to read every approval, invoice, reminder and digest it sent.
 
-To run one month by hand (the schedule does this at 07:00 on the first weekday of each month; 1 November 2026 is a Sunday):
+To run one month by hand on a freshly loaded instance (`node scripts/provision.mjs --fresh`; after `npm run quarter` every month is already invoiced and the answer is `200 nothing_new`). The schedule does this at 07:00 on the first weekday of each month; 1 November 2026 is a Sunday.
 
 ```sh
 curl -X POST localhost:46678/webhook/invoice-run -H 'content-type: application/json' \
@@ -62,14 +62,14 @@ Four workflows in [`workflows/`](workflows), credential-free:
 
 | Workflow | Nodes | What it does |
 |---|---|---|
-| [`invoice-run.json`](workflows/invoice-run.json) | 34 | Reads the month, locks the rates, checks and prices, asks finance, then numbers, renders, emails and records. One execution per run, paused while it waits for the approval. |
+| [`invoice-run.json`](workflows/invoice-run.json) | 38 | Reads the month, locks the rates, checks and prices, asks finance, then numbers, renders, emails and records. One execution per run, paused while it waits for the approval. |
 | [`payments.json`](workflows/payments.json) | 16 | Verifies the Stripe signature on the raw body, skips events it has seen, stores the event before answering 200, then marks the invoice paid or emails finance. |
 | [`reminders.json`](workflows/reminders.json) | 11 | Daily: the reminders that are due, sent and logged; on Mondays, the overdue digest. |
 | [`error-alerts.json`](workflows/error-alerts.json) | 4 | The error workflow for the other three: any failure emails finance the workflow, node and message, and a failed billing run is marked `failed` so the next one can start. |
 
 Seven Data Tables hold the state ([`scripts/lib/schema.mjs`](scripts/lib/schema.mjs)): `clients`, `vat_codes` and `billing_sheet`, kept by people; `runs`, `invoices`, `payments` and `reminders`, written by the workflows.
 
-The logic lives in plain JavaScript in [`src/`](src), about 900 lines with comments, unit-tested with no n8n running. [`scripts/build-workflows.mjs`](scripts/build-workflows.mjs) generates the workflow JSON and inlines those files into the Code nodes, so the exports need no extra npm modules in n8n, and the tests cover exactly the code n8n runs. CI fails if the exports are out of date. To import them into your own self-hosted n8n: create the seven Data Tables, an SMTP credential and a Header Auth credential (`X-Run-Token`), run the PDF service, and set `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`, `NODE_FUNCTION_ALLOW_BUILTIN=crypto` and the variables in [`docker-compose.yml`](docker-compose.yml). `scripts/provision.mjs` does all of that against the local instance. n8n Cloud does not allow `$env` or `require('crypto')` in Code nodes, so it would need those values moved into credentials and the signature check moved to the Crypto node.
+The logic lives in plain JavaScript in [`src/`](src), about 900 lines with comments, unit-tested with no n8n running. [`scripts/build-workflows.mjs`](scripts/build-workflows.mjs) generates the workflow JSON and inlines those files into the Code nodes, so the exports need no extra npm modules in n8n, and the tests cover exactly the code n8n runs. CI fails if the exports are out of date. To import them into your own self-hosted n8n: create the seven Data Tables, an SMTP credential and a Header Auth credential (`X-Run-Token`); import `error-alerts.json`, publish it, and choose it as the error workflow in the settings of the other three (without it, a failed run keeps its "waiting" slot and blocks the next one); run the PDF service; and set `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`, `NODE_FUNCTION_ALLOW_BUILTIN=crypto` and the variables in [`docker-compose.yml`](docker-compose.yml). `scripts/provision.mjs` does all of that against the local instance. On n8n Cloud, `$env` is not available, so the settings would move into credentials or a settings node.
 
 | File | What it does |
 |---|---|
@@ -85,11 +85,11 @@ The logic lives in plain JavaScript in [`src/`](src), about 900 lines with comme
 
 ## Why it's built this way
 
-**Integer cents.** 2.5 hours at £10.27 is £25.675, which rounds to £25.68; in floating point it is 25.67499999… and rounds to £25.67. Every amount here is an integer number of cents, quantities are thousandths, rates are basis points, and the one division rounds half away from zero on BigInt. VAT is rounded once per VAT code per invoice. The sample sheet's line totals are worked the way a spreadsheet works them (`ROUND(qty * rate * (1 - discount), 2)`), separately from this code, and every invoiced line matches. A sheet that rounds differently, for example before applying a discount, would be a cent out on some lines, and those invoices would be held.
+**Integer cents.** 6.5 hours at £95.05 is £617.825, which rounds to £617.83; in floating point it is 617.82499999… and rounds to £617.82. The sample sheet has four lines like that. Every amount here is an integer number of cents, quantities are thousandths, rates are basis points, and the one division rounds half away from zero on BigInt. VAT is rounded once per VAT code per invoice. The sample sheet's line totals are worked the way a spreadsheet works them (`ROUND(qty * rate * (1 - discount), 2)`), separately from this code, and every invoiced line matches. A sheet that rounds differently, for example before applying a discount, would be a cent out on some lines, and those invoices would be held.
 
 **A bad row holds the whole invoice, and says why.** Each problem names the row and what is wrong ("row 85: sheet total $6,000.00 does not match $5,400.00 (1 × $6,000.00, less 10%)"), the approval email lists them, and the run stores them. Fix the sheet and run the month again: only the fixed invoice goes out, with the next number.
 
-**Numbers are assigned once, after approval.** Drafts are watermarked and unnumbered. The "Number invoices" node is the only place a number is made, continuing from the highest one issued, so a held row, a declined run or a draft never leaves a gap. In the sample quarter the September run is declined and repeated the next morning, and the sequence carries on from MF-0036 to MF-0037. If a run fails after numbering (the quarter stops the PDF service on 3 November to show it), the error workflow marks the run failed and emails finance, the invoice stays `numbered`, and the next run sends it with the same number.
+**Numbers are assigned once, after approval.** Drafts are watermarked and unnumbered. The "Number invoices" node is the only place a number is made, continuing from the highest one issued, so a held row, a declined run or a draft never leaves a gap. In the sample quarter the September run is declined and repeated the next morning, and the sequence carries on from MF-0036 to MF-0037. If a run fails after numbering (on 3 November the quarter stops the PDF service while the approval waits, so the run numbers MF-0110 and then fails), the error workflow marks the run failed and emails finance, the invoice stays `numbered`, and the next billing run, whichever month it bills, sends it with the same number. A client email that fails on its own goes to the email node's error output, stays `numbered` the same way, and finance gets a list. Node-level retries are off on the client and reminder emails, because n8n retries a node with all of its items and would email the clients who already had theirs.
 
 **Re-runs are keyed.** An invoice's key is client + month + stage (`C-014|2026-10|adhoc`). The plan skips keys already in the invoices table, so the same month can be run any number of times. A row added to, or changed in, an invoice that has already gone out is held with "added after MF-0090 was issued", because it has to be billed on a new invoice or corrected with a credit note by a person. October is run four times in the sample: 36 invoices; then 1, on a run that fails after numbering it; then that same invoice, sent with its number; then nothing new, with the late row held.
 
@@ -105,7 +105,7 @@ The logic lives in plain JavaScript in [`src/`](src), about 900 lines with comme
 
 ## The recorded quarter
 
-[`scripts/play-quarter.mjs`](scripts/play-quarter.mjs) plays 1 September to 4 December 2026 through the real workflows. Each day: any billing run (with the approval opened from the email, as a person would), any edit to the sheet or a due date, that day's Stripe events, then the reminders run. Then it reads the tables and Mailpit and checks them: numbers 1 to n with no repeats, keys unique, every planted error held, nothing left unsent, and reminders against a day-by-day replay of the timeline (due dates and the payments the workflow accepted). The result is [`executions/quarter.json`](executions/quarter.json); n8n's own record of all 206 executions, with the path each one took and every node's time in ms, is [`executions/executions.json`](executions/executions.json).
+[`scripts/play-quarter.mjs`](scripts/play-quarter.mjs) plays 1 September to 4 December 2026 through the real workflows. Each day: any billing run (with the approval opened from the email, as a person would), any edit to the sheet or a due date, that day's Stripe events, then the reminders run. Then it reads the tables and Mailpit and checks them: numbers 1 to n with no repeats, keys unique, every planted error held, nothing left unsent, and reminders against a day-by-day replay of the timeline, using the due dates and the payments the workflow accepted. The result is [`executions/quarter.json`](executions/quarter.json); n8n's own record of all 206 executions, with the path each one took and every node's time in ms, is [`executions/executions.json`](executions/executions.json).
 
 | Day | Month billed | What happened |
 |---|---|---|
@@ -113,7 +113,7 @@ The logic lives in plain JavaScript in [`src/`](src), about 900 lines with comme
 | 1 Oct | September | A second run started while this one waits is refused (409) and finance is told. Then declined (a timesheet was missing). Nothing numbered. |
 | 2 Oct | September | The timesheet row is added; 37 invoices sent, MF-0037 to MF-0073 |
 | 2 Nov | October | 36 sent, MF-0074 to MF-0109; **5 held**: repeated row, line total does not tie, missing rate, card payment does not match, unknown VAT code |
-| 3 Nov | October | Missing rate filled in; 1 invoice approved and numbered MF-0110, then the PDF service is stopped and the run fails. The error workflow marks it failed and emails finance. |
+| 3 Nov | October | Missing rate filled in. The PDF service is stopped while the approval waits; after the approval the run numbers MF-0110 and fails at the PDF. The error workflow marks it failed and emails finance. |
 | 4 Nov | October | MF-0110 sent with its number; nothing new |
 | 5 Nov | October | A row is added to Halden Optics' October invoice, already sent as MF-0090: held, "added after MF-0090 was issued". Nothing new. |
 
@@ -154,6 +154,8 @@ Real, locally: n8n 3.4.4 in Docker and every node in the four workflows, the Dat
 - One run per n8n instance waits for approval at a time. That guard, not a database constraint, is what keeps two approvals from taking the same numbers. Data Tables have no unique index.
 - Numbers run in one sequence (MF-0001, MF-0002 …), not one per year, and there are no credit notes. An invoice that went out wrong is corrected outside this flow.
 - The reminder is logged after the email is sent. If the log write itself failed, the same reminder could go again the next day.
+- Rows are matched to issued invoices by the `row` column. In Google Sheets, inserting or sorting rows renumbers them, so use a stable line id there. A row deleted after its invoice went out is not detected.
+- If the error workflow itself cannot run, a failed run keeps its "waiting" slot; set its row in `runs` to `failed` by hand to unblock billing.
 - Anyone who holds the approval email can approve the run: the links are signed, not tied to a login. Forwarding the email forwards that power.
 - The PDF service is a separate process on the host ([`pdf/server.mjs`](pdf/server.mjs)) and needs Chromium. Rendering requires the `x-pdf-token` header; the only files it serves are draft packs, under unguessable names. The draft link in the approval email points at `localhost`, so in production put the service behind your own host name.
 - The run and reminder webhooks take a header token and refuse dates after today, but anyone with the token can start a run. Keep it in n8n's credentials and nowhere else.
