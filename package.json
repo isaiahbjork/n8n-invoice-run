@@ -1,0 +1,25 @@
+{
+  "name": "n8n-invoice-run",
+  "version": "1.0.0",
+  "description": "n8n workflows that bill a period from a billing sheet: totals checked to the cent, errors held with reasons, one approval, gapless numbers, PDFs, Stripe-shaped payments and reminders.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sample-data": "node scripts/sample-data.mjs",
+    "build": "node scripts/build-workflows.mjs",
+    "up": "./scripts/up.sh",
+    "down": "./scripts/down.sh",
+    "pdf": "node pdf/server.mjs",
+    "provision": "node scripts/provision.mjs",
+    "quarter": "node scripts/provision.mjs --fresh && node scripts/play-quarter.mjs && node scripts/export-executions.mjs",
+    "export": "node scripts/export-executions.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.60.0"
+  }
+}
