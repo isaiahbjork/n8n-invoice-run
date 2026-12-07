@@ -13,7 +13,7 @@
 // timeline: numbers gapless, keys unique, every planted error held, reminders
 // sent exactly when expected.
 //
-//   node scripts/provision.mjs --fresh && node scripts/play-quarter.mjs
+//   node scripts/provision.mjs --fresh && node scripts/play-quarter.mjs [--until 2026-11-01]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -132,7 +132,10 @@ async function schedulePayments() {
 }
 
 const { from, to } = quarter.calendar;
-for (let day = from; day <= to; day = addDays(day, 1)) {
+// --until YYYY-MM-DD stops after that day without checking (used to set up a screen recording).
+const untilArg = process.argv.indexOf('--until');
+const until = untilArg > 0 ? process.argv[untilArg + 1] : to;
+for (let day = from; day <= until; day = addDays(day, 1)) {
   // 1. billing runs
   for (const run of quarter.runs.filter((r) => r.on === day)) {
     for (const edit of run.before ?? []) {
@@ -196,7 +199,8 @@ for (let day = from; day <= to; day = addDays(day, 1)) {
   const r = await hook('reminders', { as_of: day });
   if (r.status !== 200) throw new Error(`reminders ${day}: ${r.status} ${r.text.slice(0, 200)}`);
 }
-console.log(`played ${daysBetween(from, to) + 1} days in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+console.log(`played ${daysBetween(from, until) + 1} days in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+if (until !== to) process.exit(0);
 
 // ------------------------------------------------------------ checks
 const invoices = await dt.rows('invoices');

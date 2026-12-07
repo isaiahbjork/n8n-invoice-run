@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests, the recorded quarter's checks, and the workflow exports
+        run: npm test
+      - name: Workflow exports are generated from src/
+        run: node scripts/build-workflows.mjs --check
+
+  quarter:
+    # The whole sample quarter through a real n8n 3.4.4 in Docker: 7 billing runs,
+    # ~100 payment events and 95 days of reminders, then every check in play-quarter.mjs.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chromium for the PDF service
+        run: npx playwright-core install --with-deps chromium
+      - run: ./scripts/up.sh
+      - run: npm run quarter
+      - name: Compare with the committed recording
+        run: git diff --stat -- executions/quarter.json || true
+      - if: failure()
+        run: docker logs invoice-run-n8n | tail -100; cat out/pdf.log
