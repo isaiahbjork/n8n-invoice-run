@@ -245,6 +245,7 @@ return [{ json: { run_id: \`\${period}@\${as_of}#\${$execution.id}\`, period, as
     dtGet('Clients', [5 * X, 240], 'clients', null),
     dtGet('VAT codes', [6 * X, 240], 'vat_codes', null),
     dtGet('Already invoiced', [7 * X, 240], 'invoices', [['period', `={{ $('Run settings').first().json.period }}`]]),
+    dtGet('Approved, never sent', [7 * X, 240], 'invoices', [['status', 'numbered']]),
     http('Lock exchange rates (ECB)', [8 * X, 240], { method: 'GET', url: `={{ ($env.FX_API_URL || 'https://api.frankfurter.dev/v1') + '/' + $('Run settings').first().json.as_of + '?base=GBP&symbols=USD,EUR' }}` }, { executeOnce: true }),
 
     code('Check and price', [9 * X, 240], ['config', 'plan'], `
@@ -252,8 +253,9 @@ const rows = $('Billing sheet rows').all().map((i) => i.json).filter((r) => r.ro
 const clients = $('Clients').all().map((i) => i.json).filter((r) => r.client_id);
 const vatCodes = $('VAT codes').all().map((i) => i.json).filter((r) => r.code);
 const existing = $('Already invoiced').all().map((i) => i.json).filter((r) => r.key);
+const unsent = $('Approved, never sent').all().map((i) => i.json).filter((r) => r.invoice_no);
 const lock = lockRates($('Lock exchange rates (ECB)').first().json, CONFIG.currencies);
-const plan = planRun({ run: $('Run settings').first().json, rows, clients, vatCodes, existing, lock });
+const plan = planRun({ run: $('Run settings').first().json, rows, clients, vatCodes, existing, lock, unsent });
 return [{ json: plan }];
 `),
     ifNode('Anything new to invoice?', [10 * X, 240], '={{ $json.invoices.length + $json.resend.length > 0 }}'),
@@ -337,7 +339,16 @@ return { json: { invoice_no: row.invoice_no, to: row.email, subject, html, statu
 `,
       { mode: 'runOnceForEachItem' },
     ),
-    email('Email the client', [23 * X, 240], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}', attachments: 'pdf' }),
+    // No node-level retry here: n8n retries a node with all its items, which would email
+    // the clients that already got theirs. A failed send goes to the error output instead,
+    // stays "numbered", and the next run sends it with the same number.
+    email('Email the client', [23 * X, 240], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}', attachments: 'pdf' }, { retryOnFail: false, maxTries: undefined, waitBetweenTries: undefined, onError: 'continueErrorOutput' }),
+    code('Not sent', [24 * X, 420], [], `
+const failed = $input.all().map((_, i) => $('Invoice email').itemMatching(i).json.invoice_no);
+return [{ json: { run_id: $('Check and price').first().json.run.run_id, failed, subject: \`\${failed.length} invoice\${failed.length === 1 ? '' : 's'} approved but not sent: \${failed.join(', ')}\`, html: \`<p>These were approved and numbered, but the email did not go out: <strong>\${failed.join(', ')}</strong>.</p><p>They keep their numbers and go out with the next billing run. Nothing else needs doing.</p>\` } }];
+`, { executeOnce: true }),
+    dtUpdate('Log run: partly sent', [25 * X, 420], 'runs', [['run_id', '={{ $json.run_id }}']], { status: 'partly_sent', decided_at: '={{ $now.toISO() }}' }),
+    email('Tell finance: not sent', [26 * X, 420], { to: `={{ $env.FINANCE_EMAIL || 'finance@marlowfinch.test' }}`, subject: `={{ $('Not sent').first().json.subject }}`, html: `={{ $('Not sent').first().json.html }}` }, { onError: 'continueRegularOutput' }),
     dtUpdate('Mark sent', [24 * X, 240], 'invoices', [['invoice_no', `={{ $('Invoice email').item.json.invoice_no }}`]], { status: `={{ $('Invoice email').item.json.status }}`, sent_at: '={{ $now.toISO() }}' }),
     code('Run summary', [25 * X, 240], [], `
 const sent = $('Number invoices').all().map((i) => i.json).sort((a, b) => a.number - b.number);
@@ -349,11 +360,12 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
     ...connect('First weekday, 07:00', 'Run settings'),
     ...connect('POST /invoice-run', 'Run settings', 'Runs waiting for approval', 'Another run waiting?'),
     ...connect(['Another run waiting?', 0], 'Tell finance: run blocked', '409: a run is waiting'),
-    ...connect(['Another run waiting?', 1], 'Billing sheet rows', 'Clients', 'VAT codes', 'Already invoiced', 'Lock exchange rates (ECB)', 'Check and price', 'Anything new to invoice?'),
+    ...connect(['Another run waiting?', 1], 'Billing sheet rows', 'Clients', 'VAT codes', 'Already invoiced', 'Approved, never sent', 'Lock exchange rates (ECB)', 'Check and price', 'Anything new to invoice?'),
     ...connect(['Anything new to invoice?', 1], 'Run record: nothing new', 'Log run: nothing new', '200: nothing new'),
     ...connect(['Anything new to invoice?', 0], 'Run record: awaiting approval', 'Log run: awaiting approval', '202: waiting for approval', 'Render drafts (one PDF)', 'Approval email', 'Ask finance to approve', 'Approved?'),
     ...connect(['Approved?', 1], 'Log run: declined'),
     ...connect(['Approved?', 0], 'Highest invoice number', 'Number invoices', 'Save invoices', 'Render invoice PDF', 'Invoice email', 'Email the client', 'Mark sent', 'Run summary', 'Log run: sent'),
+    ...connect(['Email the client', 1], 'Not sent', 'Log run: partly sent', 'Tell finance: not sent'),
   ];
   // "Run summary" must run once, after every invoice is marked.
   n.find((x) => x.name === 'Run summary').executeOnce = true;
@@ -370,12 +382,13 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
     Clients: [5, 0],
     'VAT codes': [6, 0],
     'Already invoiced': [7, 0],
-    'Lock exchange rates (ECB)': [8, 0],
-    'Check and price': [9, 0],
-    'Anything new to invoice?': [10, 0],
-    'Run record: nothing new': [11, 0, 1],
-    'Log run: nothing new': [12, 0, 1],
-    '200: nothing new': [13, 0, 1],
+    'Approved, never sent': [8, 0],
+    'Lock exchange rates (ECB)': [9, 0],
+    'Check and price': [10, 0],
+    'Anything new to invoice?': [11, 0],
+    'Run record: nothing new': [12, 0, 1],
+    'Log run: nothing new': [13, 0, 1],
+    '200: nothing new': [14, 0, 1],
     'Run record: awaiting approval': [0, 1],
     'Log run: awaiting approval': [1, 1],
     '202: waiting for approval': [2, 1],
@@ -393,9 +406,12 @@ return [{ json: { run_id: $('Check and price').first().json.run.run_id, first_no
     'Mark sent': [6, 2],
     'Run summary': [7, 2],
     'Log run: sent': [8, 2],
+    'Not sent': [6, 2, 1],
+    'Log run: partly sent': [7, 2, 1],
+    'Tell finance: not sent': [8, 2, 1],
   };
   const bands = [
-    [0, 0, 13, '## 1 · Read and check\nOn the first weekday of the month at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}` with the X-Run-Token header. Reads the month\'s **billing_sheet** rows, the clients and VAT tables and what is already invoiced, locks the ECB exchange rates for the run, then `src/plan.js` checks every row, prices in integer cents, ties each line to the sheet\'s own total and **holds** any invoice with a problem, with the reason. Keys already invoiced (client + month + stage) are skipped, so a re-run never bills twice.'],
+    [0, 0, 14, '## 1 · Read and check\nOn the first weekday of the month at 07:00 London time, or `POST /webhook/invoice-run {"period":"2026-10","as_of":"2026-11-02"}` with the X-Run-Token header. Reads the month\'s **billing_sheet** rows, the clients and VAT tables and what is already invoiced, locks the ECB exchange rates for the run, then `src/plan.js` checks every row, prices in integer cents, ties each line to the sheet\'s own total and **holds** any invoice with a problem, with the reason. Keys already invoiced (client + month + stage) are skipped, so a re-run never bills twice.'],
     [1, 0, 7, '## 2 · Ask finance\nOne email: totals per currency, every held row and why, and all drafts in one PDF. **Approve** resumes this same execution; **Decline** ends it. Nothing has a number yet. Only one run can wait for approval at a time.'],
     [2, 0, 8, '## 3 · Number, render, send\nNumbers are assigned only here, after approval, from the highest number already issued, so drafts, held rows and declined runs never leave a gap. Each invoice row keeps the exact document it was rendered from.'],
   ];
@@ -500,7 +516,8 @@ if (isDigestDay(as_of)) out.push({ json: { kind: 'digest', to: CONFIG.firm.finan
 return out;
 `),
     switchNode('Reminder or digest?', [5 * X, 240], '={{ $json.kind }}', ['reminder', 'digest']),
-    email('Send reminder', [6 * X, 140], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}' }),
+    // A reminder that fails is not logged, so tomorrow's run tries it again. No node retry (see "Email the client").
+    email('Send reminder', [6 * X, 140], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}' }, { retryOnFail: false, maxTries: undefined, waitBetweenTries: undefined, onError: 'continueErrorOutput' }),
     code('Reminder log row', [7 * X, 140], [], `
 // One log row per reminder actually sent, matched back to the plan item it came from.
 return $input.all().map((_, i) => ({ json: $('What is due today').itemMatching(i).json.log }));
@@ -537,17 +554,18 @@ function errors() {
   seq = 300;
   const n = [
     node('On any failure', 'n8n-nodes-base.errorTrigger', 1, [0, 0], {}),
-    code('Alert', [X, 0], [], `
-const e = $json;
+    code('Alert', [2 * X, 0], [], `
+const e = $('On any failure').first().json;
 const node = e.execution?.lastNodeExecuted ?? 'unknown node';
 const msg = e.execution?.error?.message ?? 'no message';
 return [{ json: { subject: \`Invoice automation failed: \${e.workflow?.name} at "\${node}"\`, html: \`<p><strong>\${e.workflow?.name}</strong> stopped at <strong>\${node}</strong>.</p><p>\${String(msg).replace(/</g, '&lt;')}</p><p><a href="\${e.execution?.url ?? ''}">Open the execution</a></p>\` } }];
 `),
-    email('Email finance', [2 * X, 0], { to: `={{ $env.FINANCE_EMAIL || 'finance@marlowfinch.test' }}`, subject: '={{ $json.subject }}', html: '={{ $json.html }}' }),
-    // A billing run that failed must not hold the "one run waiting" slot. No row matches for the other workflows.
-    dtUpdate('Mark the run failed', [3 * X, 0], 'runs', [['execution_id', `={{ String($('On any failure').first().json.execution.id) }}`]], { status: 'failed', decided_at: '={{ $now.toISO() }}' }),
+    // First free the "one run waiting" slot (no row matches for the other workflows), then
+    // email; if the email is what broke, the run is still marked failed.
+    dtUpdate('Mark the run failed', [X, 0], 'runs', [['execution_id', `={{ String($('On any failure').first().json.execution.id) }}`]], { status: 'failed', decided_at: '={{ $now.toISO() }}' }, { alwaysOutputData: true }),
+    email('Email finance', [3 * X, 0], { to: `={{ $env.FINANCE_EMAIL || 'finance@marlowfinch.test' }}`, subject: '={{ $json.subject }}', html: '={{ $json.html }}' }, { onError: 'continueRegularOutput' }),
   ];
-  return workflow('Invoice automation · error alerts', n, connect('On any failure', 'Alert', 'Email finance', 'Mark the run failed'));
+  return workflow('Invoice automation · error alerts', n, connect('On any failure', 'Mark the run failed', 'Alert', 'Email finance'));
 }
 
 const outputs = {
