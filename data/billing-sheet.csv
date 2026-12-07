@@ -154,3 +154,7 @@ row,period,client_id,stage,description,qty,rate,vat_code,discount_pct,line_total
 156,2026-10,C-014,adhoc,Remote usability sessions,4,,GB-STD,,,
 157,2026-10,C-019,adhoc,Product design days,2.5,1100.00,OS,,2750.00,
 158,2026-10,C-019,adhoc,Product design days,2.5,1100.00,OS,,2750.00,
+159,2026-08,C-001,retainer,"Accessibility audit, hours",6.5,95.05,GB-STD,,617.83,
+160,2026-09,C-029,retainer,"Copywriting, hours",3.5,64.35,RC,,225.23,
+161,2026-08,C-033,retainer,"Copywriting, hours",6,64.35,RC,5,366.80,
+162,2026-09,C-017,retainer,"Remote workshop facilitation, hours",1.5,110.35,OS,,165.53,

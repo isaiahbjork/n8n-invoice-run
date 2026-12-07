@@ -211,6 +211,19 @@ const oct = (name, stage) => rows.find((r) => r.period === '2026-10' && r.client
   planted.push({ row: r.row, client: c.name, error: 'line total does not match the sheet' });
 }
 
+// Lines where floating-point maths would lose a cent (x.xx5 exactly, stored as x.xx4999...).
+// They sit on August and September invoices that exist anyway.
+for (const [name, period, stage, description, qty, rate, discount] of [
+  ['Halden Optics Ltd', '2026-08', 'retainer', 'Accessibility audit, hours', 6.5, '95.05', ''], // 617.825 -> 617.83
+  ['Atelier Brunel', '2026-09', 'retainer', 'Copywriting, hours', 3.5, '64.35', ''], // 225.225 -> 225.23
+  ['Elbkontor GmbH', '2026-08', 'retainer', 'Copywriting, hours', 6, '64.35', '5'], // 366.795 -> 366.80
+  ['Arbor Peak Software', '2026-09', 'retainer', 'Remote workshop facilitation, hours', 1.5, '110.35', ''], // 165.525 -> 165.53
+]) {
+  const c = clients.find((x) => x.name === name);
+  if (!rows.some((r) => r.client_id === c.client_id && r.period === period && r.stage === stage)) throw new Error(`no ${stage} invoice for ${name} in ${period}`);
+  add(c, period, stage, description, qty, rate, { discount_pct: discount });
+}
+
 // The September timesheet that arrives a day late (added after the first run is declined).
 const lateClient = byName('Harbor and Vine Hotels');
 const lateRow = { row: rowNo++, period: '2026-09', client_id: lateClient.client_id, stage: 'adhoc', description: 'Product design days', qty: '3', rate: DAY.USD, vat_code: 'OS', discount_pct: '', line_total: '', paid: '' };
